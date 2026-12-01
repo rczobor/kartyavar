@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency: refresh-data
 
@@ -16,8 +16,13 @@ jobs:
   refresh:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    # Holds REFRESH_DEPLOY_KEY and only accepts runs from main, so a workflow on another
+    # branch cannot read the key.
+    environment: data-refresh
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
@@ -28,7 +33,12 @@ jobs:
       - run: pnpm scrape
       # The fresh data must still fit the app's types, or the deploy would fail instead.
       - run: pnpm typecheck
+      # Only admins may update main, so the built-in token cannot push here. GitHub treats a
+      # deploy key's pushes as coming from the admin who added it. Only this step gets the
+      # key, so the installed packages and the scrape never do.
       - name: Commit the refreshed data
+        env:
+          DEPLOY_KEY: ${{ secrets.REFRESH_DEPLOY_KEY }}
         run: |
           git add src/data data/geocache.json
           # A second run on the same day with no changes has nothing to commit.
@@ -36,4 +46,9 @@ jobs:
           git -c user.name="github-actions[bot]" \
               -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
               commit -m "Refresh acceptance places"
-          git push
+          mkdir -p ~/.ssh
+          # GitHub's published host key: https://api.github.com/meta
+          echo "github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl" >> ~/.ssh/known_hosts
+          eval "$(ssh-agent -s)"
+          ssh-add - <<< "$DEPLOY_KEY"
+          git push "git@github.com:$GITHUB_REPOSITORY.git" "HEAD:$GITHUB_REF"
