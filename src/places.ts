@@ -18,6 +18,13 @@ export function fold(text: string): string {
     .toLowerCase()
 }
 
+/** "Óra, ékszer, antik" → "ora-ekszer-antik". Place ids and link parameters are slugs. */
+export function slug(text: string): string {
+  return fold(text)
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '')
+}
+
 /** "10%" → 10, "5-24%" → 24, "10% a napijegyek árából." → 10, no percentage → null. */
 export function discountPercent(discount: string | undefined): number | null {
   const percents = [...(discount ?? '').matchAll(/(\d+(?:[.,]\d+)?)\s*%/g)].map(([, number]) =>

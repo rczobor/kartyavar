@@ -152,7 +152,10 @@ export function MapView({ places, selected, onSelect, onLocate, dark, zoomButton
       mapboxAccessToken={TOKEN}
       mapStyle={theme.style}
       initialViewState={{
-        ...START_VIEW,
+        // Opened from a link to one place: start on it.
+        ...(selected?.coords
+          ? { longitude: selected.coords.lng, latitude: selected.coords.lat, zoom: 16 }
+          : START_VIEW),
         padding: { top: topInset, bottom: bottomInset, left: 0, right: 0 },
       }}
       cursor={hovering ? 'pointer' : undefined}
