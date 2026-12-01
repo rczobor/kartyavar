@@ -1,8 +1,9 @@
 import 'mapbox-gl/dist/mapbox-gl.css'
 import type { ExpressionSpecification, GeolocateControl as MapboxGeolocate, Map as MapboxMap } from 'mapbox-gl'
 import { type Ref, useEffect, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import MapGL, { GeolocateControl, Layer, type MapRef, NavigationControl, Source } from 'react-map-gl/mapbox'
+import MapGL, { GeolocateControl, Layer, type MapRef, Source } from 'react-map-gl/mapbox'
 import { FAMILY_STYLE } from './family.tsx'
+import { type LocateState, MapButtons } from './MapButtons.tsx'
 import type { Coords } from './place.ts'
 import { FAMILIES, type Family, type IndexedPlace } from './places.ts'
 
@@ -136,12 +137,13 @@ type Props = {
   selected: IndexedPlace | undefined
   onSelect: (id: string | null) => void
   onLocate: (coords: Coords) => void
-  onLocateError: (refused: boolean) => void
-  /** Whether the map is following the user's position; the app's own locate button shows it. */
+  /** `firstResult` is true when the search had found nothing yet. */
+  onLocateError: (refused: boolean, firstResult: boolean) => void
+  /** Whether the map is following the user's position; the locate button shows it. */
   onFollowChange: (following: boolean) => void
   dark: boolean
-  /** Shows zoom buttons; phones pinch instead. */
-  zoomButtons: boolean
+  locateState: LocateState
+  desktop: boolean
   /** Whether the desktop side panel takes its share of the width; the map resizes when it changes. */
   panelOpen: boolean
   /** Pixels of the map hidden under the search bar and the list sheet. */
@@ -158,19 +160,23 @@ export function MapView({
   onLocateError,
   onFollowChange,
   dark,
-  zoomButtons,
+  locateState,
+  desktop,
   panelOpen,
   topInset,
   bottomInset,
 }: Props) {
   const mapRef = useRef<MapRef>(null)
   const geolocateRef = useRef<MapboxGeolocate>(null)
+  // From the start of a search for the position until its first result.
+  const awaitingLocation = useRef(false)
   const [loaded, setLoaded] = useState(false)
   const [hovering, setHovering] = useState(false)
   const themeName: ThemeName = dark ? 'dark' : 'light'
   const theme = THEMES[themeName]
 
-  useImperativeHandle(ref, () => ({ locate: () => geolocateRef.current?.trigger() }), [])
+  const locate = () => geolocateRef.current?.trigger()
+  useImperativeHandle(ref, () => ({ locate }), [])
 
   const data = useMemo(
     () => ({
@@ -290,22 +296,38 @@ export function MapView({
         onSelect(typeof id === 'string' ? id : null)
       }}
     >
+      {/* Finds and follows the position and draws the blue dot. The app's own locate button
+          works through it, so its button stays hidden. */}
       <GeolocateControl
         ref={geolocateRef}
-        position="top-right"
+        showButton={false}
+        // The browser's own, plus a note of each new search. The control's start event can't
+        // tell: it also fires when a tap only recentres the map.
+        geolocation={{
+          getCurrentPosition: (...args) => navigator.geolocation.getCurrentPosition(...args),
+          clearWatch: (id) => navigator.geolocation.clearWatch(id),
+          watchPosition: (...args) => {
+            awaitingLocation.current = true
+            return navigator.geolocation.watchPosition(...args)
+          },
+        }}
         positionOptions={{ enableHighAccuracy: true }}
         trackUserLocation
-        onGeolocate={({ coords }) => onLocate({ lat: coords.latitude, lng: coords.longitude })}
+        onGeolocate={({ coords }) => {
+          awaitingLocation.current = false
+          onLocate({ lat: coords.latitude, lng: coords.longitude })
+        }}
         onError={({ code }) => {
           // A refused permission (code 1) switches the control off without its "end" event.
           const refused = code === 1
           if (refused) onFollowChange(false)
-          onLocateError(refused)
+          onLocateError(refused, awaitingLocation.current)
+          awaitingLocation.current = false
         }}
         onTrackUserLocationStart={() => onFollowChange(true)}
         onTrackUserLocationEnd={() => onFollowChange(false)}
       />
-      {zoomButtons && <NavigationControl position="top-right" showCompass={false} />}
+      <MapButtons desktop={desktop} locateState={locateState} onLocateClick={locate} topInset={topInset} />
 
       <Source id="places" type="geojson" data={data}>
         {/* Every place is a dot in its family's colour; a badge with the family's icon sits on
