@@ -50,5 +50,6 @@ jobs:
           # GitHub's published host key: https://api.github.com/meta
           echo "github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl" >> ~/.ssh/known_hosts
           eval "$(ssh-agent -s)"
+          trap 'ssh-agent -k' EXIT
           ssh-add - <<< "$DEPLOY_KEY"
           git push "git@github.com:$GITHUB_REPOSITORY.git" "HEAD:$GITHUB_REF"
