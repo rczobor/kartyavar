@@ -76,6 +76,9 @@ Claude plan, the key must be from the Console organization linked to that plan.
 The site is static files on Cloudflare Workers (`wrangler.jsonc`). Cloudflare builds and
 deploys on every push to `main`, including the weekly data commit.
 
+An app left open loads the new version when someone returns to it after five minutes or more
+(`src/update.ts`).
+
 - Build command: `pnpm build`
 - Deploy command: `npx wrangler deploy`
 - Build variable: `VITE_MAPBOX_TOKEN`, the same public token as in `.env.local`

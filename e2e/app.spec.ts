@@ -1,4 +1,4 @@
-import { expect, type Page, test } from '@playwright/test'
+import { expect, type Page, type Route, test } from '@playwright/test'
 import places from '../src/data/places.json' with { type: 'json' }
 
 // The places change every week, so read names and counts from the page or the data file
@@ -119,4 +119,52 @@ test('the phone sheet expands for a search and resizes by its handle', async ({ 
   await page.mouse.up()
   await expect(handle).toHaveAttribute('aria-expanded', 'false')
   expect(await top()).toBeGreaterThan(half)
+})
+
+test('coming back after a while loads a new version, but not under someone using the page', async ({ page }) => {
+  await search(page).fill('a')
+  await expect(page).toHaveURL('/?q=a')
+  // Stopped, so a check's time limit never runs out and only using the page can cancel it.
+  await page.clock.install()
+  await page.clock.pauseAt(Date.now() + 60_000)
+
+  // Hold the app's checks, so each can be answered by hand. The page itself loads as usual.
+  const checks: Route[] = []
+  await page.route('/', async (route) => {
+    if (route.request().resourceType() === 'fetch') checks.push(route)
+    else await route.continue()
+  })
+  let loads = 0
+  page.on('load', () => (loads += 1))
+
+  // As text, because these files are type-checked without the browser's types.
+  const setHidden = (hidden: boolean) =>
+    page.evaluate(`
+      Object.defineProperty(document, 'hidden', { value: ${hidden}, configurable: true })
+      document.dispatchEvent(new Event('visibilitychange'))
+    `)
+  const leaveFor = async (time: string) => {
+    await setHidden(true)
+    await page.clock.fastForward(time)
+    await setHidden(false)
+  }
+
+  // Too short to check. Only the longer absence after it does.
+  await leaveFor('01:00')
+  await leaveFor('06:00')
+  await expect.poll(() => checks.length).toBe(1)
+  const cancelled = page.waitForEvent('requestfailed')
+  // Like dictation, this changes the text without a key press or a tap.
+  await search(page).fill('b')
+  await cancelled
+
+  await leaveFor('06:00')
+  await expect.poll(() => checks.length).toBe(2)
+  expect(loads).toBe(0)
+  await checks[1].fulfill({
+    contentType: 'text/html',
+    body: '<script type="module" src="/assets/index-new.js"></script>',
+  })
+  await expect.poll(() => loads).toBe(1)
+  await expect(search(page)).toHaveValue('b')
 })
