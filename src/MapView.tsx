@@ -190,11 +190,7 @@ export function MapView({
   // Bring the selected place into the part of the map that isn't covered.
   useEffect(() => {
     const map = mapRef.current
-    if (!map) return
-    if (!selected?.coords) {
-      map.easeTo({ pitch: 0, duration: 600 })
-      return
-    }
+    if (!map || !selected?.coords) return
     map.easeTo({
       center: [selected.coords.lng, selected.coords.lat],
       zoom: Math.max(map.getZoom(), 15.5),
@@ -203,6 +199,13 @@ export function MapView({
       duration: 600,
     })
   }, [selected, topInset, bottomInset])
+
+  // Lie flat again once the place is closed. Apart from the effect above so that resizing
+  // the sheet with nothing open moves no camera: any move stops the map following the user.
+  const tilted = Boolean(selected?.coords)
+  useEffect(() => {
+    if (!tilted) mapRef.current?.easeTo({ pitch: 0, duration: 600 })
+  }, [tilted])
 
   // Light and dark are one style with a different time of day, so switching keeps the pins.
   // The map is created with the scheme of that moment (below); this follows later changes.
