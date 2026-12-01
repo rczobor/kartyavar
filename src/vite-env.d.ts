@@ -8,9 +8,8 @@ declare global {
 }
 
 declare module 'react' {
-  // Custom properties the map's stylesheet overrides read (see index.css).
+  // A custom property the map's stylesheet overrides read (see index.css).
   interface CSSProperties {
-    '--map-top-inset'?: string
     '--map-bottom-inset'?: string
   }
 }

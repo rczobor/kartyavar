@@ -3,13 +3,18 @@
 /* One set of colours for both schemes, so components never need dark: variants. */
 :root {
   color-scheme: light dark;
-  --surface: light-dark(#ffffff, #141a17);
-  --raised: light-dark(#f1f5f2, #1f2823);
-  --ink: light-dark(#16211c, #e8efe9);
-  --muted: light-dark(#5f6b64, #9aa8a0);
-  --line: light-dark(#dfe6e0, #2a3530);
-  --accent: light-dark(#0f6e56, #5dcaa5);
-  --on-accent: light-dark(#ffffff, #04342c);
+  --surface: light-dark(#fdfdfc, #161d19);
+  --raised: light-dark(#eff2ec, #222c26);
+  --ink: light-dark(#1b231e, #e8eee8);
+  --muted: light-dark(#5f6a62, #98a59c);
+  --line: light-dark(#dde2da, #2b372f);
+  /* Colour means category and nothing else: one per family, after the glazed roof tiles
+     of Matthias Church. Controls stay ink on surface. */
+  --food: light-dark(#c2552d, #ea7a52);
+  --shop: light-dark(#b07a14, #e6b03c);
+  --health: light-dark(#2c7a57, #57bd8c);
+  --culture: light-dark(#5a55a3, #a39ff0);
+  --service: light-dark(#7a4a35, #c39378);
 }
 
 @theme inline {
@@ -18,8 +23,17 @@
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-line: var(--line);
-  --color-accent: var(--accent);
-  --color-on-accent: var(--on-accent);
+  --color-food: var(--food);
+  --color-shop: var(--shop);
+  --color-health: var(--health);
+  --color-culture: var(--culture);
+  --color-service: var(--service);
+}
+
+@theme {
+  --font-sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  /* Headings only. */
+  --font-display: 'Bricolage Grotesque Variable', var(--font-sans);
 }
 
 /* In the base layer so utilities such as outline-none can override these. */
@@ -34,7 +48,6 @@
   body {
     background: var(--surface);
     color: var(--ink);
-    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   }
 
   button,
@@ -49,7 +62,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--ink);
     outline-offset: 2px;
   }
 }
@@ -58,12 +71,86 @@
   scrollbar-width: none;
 }
 
-/* Keep the map's own buttons, logo and attribution clear of the search bar and the sheet
-   that float over it on phones. The extra class outranks Mapbox's stylesheet, which loads later. */
-.mapboxgl-map .mapboxgl-ctrl-top-right {
-  top: calc(env(safe-area-inset-top, 0px) + var(--map-top-inset, 0px));
+/* The sort menu is the browser's own <select>, restyled where browsers allow it (Chrome 135,
+   Safari 27). Elsewhere these rules are ignored and it opens the plain system menu, which
+   works the same. Each rule stands alone because one unknown selector voids a whole list. */
+.menu {
+  appearance: base-select;
 }
 
+/* The app draws its own caret. */
+.menu::picker-icon {
+  display: none;
+}
+
+.menu::picker(select) {
+  appearance: base-select;
+  /* Below the button, right edges aligned. */
+  position-area: block-end span-inline-start;
+  margin-top: 0.375rem;
+  padding: 0.375rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.08),
+    0 8px 24px rgb(0 0 0 / 0.16);
+}
+
+.menu option {
+  gap: 0.5rem;
+  padding: 0.625rem 0.875rem 0.625rem 0.625rem;
+  border-radius: 0.625rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.menu option:hover,
+.menu option:focus-visible {
+  background: var(--raised);
+  outline: none;
+}
+
+.menu option:checked {
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .menu::picker(select) {
+    opacity: 0;
+    translate: 0 -0.25rem;
+    transition:
+      opacity 120ms ease-out,
+      translate 120ms ease-out,
+      display 120ms allow-discrete,
+      overlay 120ms allow-discrete;
+  }
+
+  .menu:open::picker(select) {
+    opacity: 1;
+    translate: 0;
+  }
+
+  @starting-style {
+    .menu:open::picker(select) {
+      opacity: 0;
+      translate: 0 -0.25rem;
+    }
+  }
+}
+
+/* Phones have their own locate button beside the search bar, and pinch to zoom. The map's
+   button stays in the page, hidden, because the app's one works through it. The extra class
+   outranks Mapbox's stylesheet, which loads later. */
+@media (width < 48rem) {
+  .mapboxgl-map .mapboxgl-ctrl-top-right {
+    display: none;
+  }
+}
+
+/* Keep the map's logo and attribution clear of the sheet that floats over it on phones. */
 .mapboxgl-map .mapboxgl-ctrl-bottom-left,
 .mapboxgl-map .mapboxgl-ctrl-bottom-right {
   bottom: var(--map-bottom-inset, 0px);

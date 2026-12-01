@@ -1,8 +1,44 @@
 import type { Coords, Place } from './place.ts'
 
+export const FAMILIES = ['food', 'shop', 'health', 'culture', 'service'] as const
+
+/** The source's categories folded into five groups, each with one colour and icon. */
+export type Family = (typeof FAMILIES)[number]
+
+export const CATEGORY_FAMILY: ReadonlyMap<string, Family> = new Map([
+  ['Étterem', 'food'],
+  ['Vendéglátás', 'food'],
+  ['Élelmiszer', 'food'],
+  ['Ajándék', 'shop'],
+  ['Könyv', 'shop'],
+  ['Virág', 'shop'],
+  ['Óra, ékszer, antik', 'shop'],
+  ['Fotó', 'shop'],
+  ['Egészség', 'health'],
+  ['Optika', 'health'],
+  ['Fogászat', 'health'],
+  ['Szépségápolás', 'health'],
+  ['Fürdő', 'health'],
+  ['Kultúra', 'culture'],
+  ['Turizmus', 'culture'],
+  ['Utazás', 'culture'],
+  ['Szolgáltatás', 'service'],
+  ['Informatika', 'service'],
+])
+
+/** A category the source adds later lands in 'service', the catch-all. */
+const familyOf = (category: string): Family => CATEGORY_FAMILY.get(category) ?? 'service'
+
 /** A place plus what the UI derives from it once, at load. */
 export type IndexedPlace = Place & {
-  /** Largest percentage named in the discount text, for sorting and map pins. */
+  /** The category shown for the place: its first specific one, because many places also
+      carry the catch-all "Szolgáltatás". */
+  category: string | undefined
+  /** Family of that category; decides the place's icon and colour. */
+  family: Family
+  /** Every family the place belongs to, for the filter chips. */
+  families: Family[]
+  /** Largest percentage named in the discount text, for sorting. */
   percent: number | null
   /** Lower-cased, accent-free text that search runs against. */
   searchText: string
@@ -44,23 +80,27 @@ export function discountPercent(discount: string | undefined): number | null {
 
 export function indexPlace(place: Place): IndexedPlace {
   const { name, service, address, description, categories } = place
+  const category = categories.find((category) => familyOf(category) !== 'service') ?? categories.at(0)
   return {
     ...place,
+    category,
+    family: category ? familyOf(category) : 'service',
+    families: [...new Set(categories.map(familyOf))],
     percent: discountPercent(place.discount),
     searchText: fold([name, service, address, description, ...categories].filter(Boolean).join(' ')),
   }
 }
 
-/** Every word of the query must appear somewhere in the place; categories are OR-ed. */
+/** Every word of the query must appear somewhere in the place; families are OR-ed. */
 export function filterPlaces(
   places: readonly IndexedPlace[],
-  { query, categories }: { query: string; categories: ReadonlySet<string> },
+  { query, families }: { query: string; families: ReadonlySet<Family> },
 ): IndexedPlace[] {
   const words = queryWords(query)
   return places.filter(
     (place) =>
       words.every((word) => place.searchText.includes(word)) &&
-      (categories.size === 0 || place.categories.some((category) => categories.has(category))),
+      (families.size === 0 || place.families.some((family) => families.has(family))),
   )
 }
 

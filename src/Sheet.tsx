@@ -3,7 +3,7 @@ import { type PointerEvent, type ReactNode, useRef, useState } from 'react'
 export type SheetState = 'peek' | 'half' | 'full'
 
 /** Height of the sheet at 'peek': the handle plus the summary row. */
-export const PEEK_HEIGHT = 104
+export const PEEK_HEIGHT = 88
 
 // 'full' asks for everything; the flex column shrinks it to what the search bar leaves.
 const BASIS: Record<SheetState, string> = { peek: `${PEEK_HEIGHT}px`, half: '50%', full: '100%' }
@@ -66,7 +66,7 @@ export function Sheet({ state, onStateChange, pullUp, children }: Props) {
     <section
       ref={sheetRef}
       style={{ flexBasis: dragHeight ?? BASIS[state] }}
-      className={`pointer-events-auto mt-auto flex min-h-0 shrink flex-col rounded-t-2xl border-t border-line bg-surface shadow-[0_-4px_16px_rgb(0_0_0/0.12)] ${
+      className={`pointer-events-auto mt-auto flex min-h-0 shrink flex-col rounded-t-3xl bg-surface shadow-[0_-1px_0_var(--line),0_-8px_24px_rgb(0_0_0/0.12)] ${
         dragHeight === null ? 'transition-[flex-basis] duration-300 ease-out motion-reduce:transition-none' : ''
       }`}
     >
@@ -84,7 +84,7 @@ export function Sheet({ state, onStateChange, pullUp, children }: Props) {
         }}
         onClick={onHandleClick}
       >
-        <span className="h-1 w-10 rounded-full bg-line" />
+        <span className="h-1.25 w-10 rounded-full bg-line" />
       </button>
       {children}
     </section>
