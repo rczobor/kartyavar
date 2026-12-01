@@ -1,4 +1,5 @@
 import type { Place } from '../src/place.ts'
+import { slug } from '../src/places.ts'
 
 /** What one list entry on the source site carries: no id, category or coordinates. */
 export type ScrapedPlace = Omit<Place, 'id' | 'categories' | 'coords'>
@@ -63,4 +64,24 @@ export function parseCategories(html: string): Category[] {
     id,
     label: label.trim(),
   }))
+}
+
+/**
+ * One id per place, in the order given. A name nobody else has gives a short id. Places
+ * that share a name all get name-plus-address ids: hand fixes are keyed by id, so a
+ * newcomer with an existing name must never take over the older place's id. It changes
+ * both ids instead, which leaves the old fix matching nothing and gets reported.
+ * Exact duplicates, same name and address, are numbered in order.
+ */
+export function assignIds(places: readonly Pick<ScrapedPlace, 'name' | 'address'>[]): string[] {
+  const sameName = new Map<string, number>()
+  for (const { name } of places) sameName.set(slug(name), (sameName.get(slug(name)) ?? 0) + 1)
+
+  const used = new Map<string, number>()
+  return places.map(({ name, address }) => {
+    const base = sameName.get(slug(name)) === 1 ? slug(name) : slug(`${name} ${address ?? ''}`)
+    const count = (used.get(base) ?? 0) + 1
+    used.set(base, count)
+    return count === 1 ? base : `${base}-${count}`
+  })
 }

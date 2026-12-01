@@ -5,6 +5,12 @@ export type Place = {
   /** Slug of the name. Stable only while the source site keeps the name. */
   id: string
   name: string
+  /**
+   * How far the listing can be trusted, when not simply "checked and fine":
+   * "new" was added by the source and nobody has checked it yet; "unsure" was checked and
+   * may no longer exist or honour the card.
+   */
+  status?: 'new' | 'unsure'
   categories: string[]
   address?: string
   service?: string

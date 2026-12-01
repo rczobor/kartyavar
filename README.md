@@ -31,10 +31,20 @@ Rewrites `src/data/places.json` (about a minute; one extra second per new addres
   means the source page is down or has changed. `pnpm scrape --force` overrides it.
 - `data/geocache.json` maps each address to the coordinates the geocoder found, so only
   new addresses are looked up.
-- `data/pin-fixes.json` is where a wrong or missing pin is fixed by hand: add the address
-  exactly as listed, with `lat`, `lng` and a `why`, and rerun. Fixes win over the geocoder.
-  An optional `address` replaces the listed address text when the official list has it wrong.
+- `data/place-fixes.json` is where a mistake in the official list is corrected by hand.
+  Add the place's `id` (as in `src/data/places.json`) with a `why` and any of `coords`,
+  `address`, `categories` and `web`, then rerun. Only the fields given are replaced, and
+  they win over the source and the geocoder. `"web": null` drops a dead link,
+  `"unsure": true` marks a place that may be gone, and `"remove": true` drops a place the
+  list still carries, such as one that has closed.
+- `data/checked.json` lists the ids of places someone has checked. A place the official
+  list adds later is in neither file, so it is published with `status: "new"` and the
+  weekly run opens an issue asking for a check. Add its id here once it is confirmed.
 - How the source site works is described at the top of `scripts/scrape.ts`.
+
+The official list is not well kept, so the refresh never overrides the two hand-kept files:
+it re-reads the list and reapplies them every time. An address fix also moves the pin,
+unless the fix gives `coords` itself.
 
 `.github/workflows/refresh-data.yml` runs the scrape every Monday and commits the result.
 It can also be started by hand from the repository's Actions tab, on `main` only.

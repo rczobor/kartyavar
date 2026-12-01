@@ -9,6 +9,8 @@ on:
 
 permissions:
   contents: read
+  # For the reminder issues about new places.
+  issues: write
 
 concurrency: refresh-data
 
@@ -53,3 +55,9 @@ jobs:
           trap 'ssh-agent -k' EXIT
           ssh-add - <<< "$DEPLOY_KEY"
           git push "git@github.com:$GITHUB_REPOSITORY.git" "HEAD:$GITHUB_REF"
+      # A place the official list adds is published marked "new" until someone checks it.
+      # The issue is the reminder to do that.
+      - name: Ask for a check of new places
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/remind-new-places.sh

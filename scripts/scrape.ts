@@ -11,8 +11,8 @@
 import { readFile, writeFile } from 'node:fs/promises'
 import { setTimeout as sleep } from 'node:timers/promises'
 import type { Coords, Place } from '../src/place.ts'
-import { slug } from '../src/places.ts'
-import { parseCategories, parsePlaces, type ScrapedPlace } from './parse.ts'
+import { placeStatus, toChecked, toPlaceFixes } from './fixes.ts'
+import { assignIds, parseCategories, parsePlaces, type ScrapedPlace } from './parse.ts'
 
 const SOURCE_URL = 'https://keruletkartya.budavar.hu/elfogadohelyek/elfogadohelyek-listaja'
 const USER_AGENT = 'keruletkartya-kereso/1.0 (personal project)'
@@ -21,10 +21,13 @@ const PLACES_FILE = new URL('../src/data/places.json', import.meta.url)
 const META_FILE = new URL('../src/data/meta.json', import.meta.url)
 // Address → coordinates as the geocoder found them, so only new addresses are looked up.
 const GEOCACHE_FILE = new URL('../data/geocache.json', import.meta.url)
-// Listed address → hand-checked coordinates plus the reason, and optionally a corrected
-// address to show. These win over the geocoder, and living in their own file means
-// clearing the cache can't lose them.
-const PIN_FIXES_FILE = new URL('../data/pin-fixes.json', import.meta.url)
+// Place id → hand corrections to what the source lists (pin, address, categories, website),
+// each with its reason. They win over the source and the geocoder, and living in their own
+// file means clearing the cache can't lose them.
+const PLACE_FIXES_FILE = new URL('../data/place-fixes.json', import.meta.url)
+// Ids of places someone has looked at and found in order. A place the source adds later is
+// in neither file, so it is published marked "new" until it has been checked.
+const CHECKED_FILE = new URL('../data/checked.json', import.meta.url)
 // A run that finds far fewer places than last time is more likely a broken or changed
 // source page than a real purge, so it must not replace good data.
 const MIN_KEPT_SHARE = 0.8
@@ -136,49 +139,37 @@ function toGeocache(json: unknown): Map<string, Coords | null> {
   return cache
 }
 
-/** `address` replaces the listed address text, for the cases where the source has it wrong. */
-type PinFix = { coords: Coords; address?: string }
-
-function toPinFixes(json: unknown): Map<string, PinFix> {
-  const fixes = new Map<string, PinFix>()
-  if (json === undefined) return fixes
-  if (!isRecord(json)) throw new Error('data/pin-fixes.json must be an object')
-  for (const [listedAddress, value] of Object.entries(json)) {
-    const coords = toCoords(value)
-    const address = isRecord(value) ? value.address : undefined
-    if (
-      !coords ||
-      !isRecord(value) ||
-      typeof value.why !== 'string' ||
-      (address !== undefined && typeof address !== 'string')
-    )
-      throw new Error(
-        `data/pin-fixes.json: "${listedAddress}" must be {"lat": number, "lng": number, "why": string, "address"?: string}`,
-      )
-    fixes.set(listedAddress, { coords, address })
-  }
-  return fixes
-}
-
 // --- main --------------------------------------------------------------------
 
 const force = process.argv.includes('--force')
 const previous = await readJson(PLACES_FILE)
 const previousCount = Array.isArray(previous) ? previous.length : 0
 const geocache = toGeocache(await readJson(GEOCACHE_FILE))
-const pinFixes = toPinFixes(await readJson(PIN_FIXES_FILE))
 
 const categories = parseCategories(await fetchList())
 if (!categories.length) throw new Error('No categories found: the source page layout has probably changed')
+const { fixes, removed } = toPlaceFixes(
+  await readJson(PLACE_FIXES_FILE),
+  categories.map(({ label }) => label),
+)
+const checked = toChecked(await readJson(CHECKED_FILE))
 
 console.log('Fetching the full list…')
 const collator = new Intl.Collator('hu')
 const scraped = (await fetchPlaces()).sort(
   (a, b) => collator.compare(a.name, b.name) || collator.compare(a.address ?? '', b.address ?? ''),
 )
-if (!force && (scraped.length === 0 || scraped.length < previousCount * MIN_KEPT_SHARE)) {
+const idList = assignIds(scraped)
+const ids = new Set(idList)
+const repeated = idList.find((id, index) => idList.indexOf(id) !== index)
+if (repeated) throw new Error(`Two places ended up with the id "${repeated}"`)
+
+// Compared like with like: the previous file holds only the places that were published,
+// so places removed by hand must not count towards this run either.
+const publishCount = idList.filter((id) => !removed.has(id)).length
+if (!force && (publishCount === 0 || publishCount < previousCount * MIN_KEPT_SHARE)) {
   throw new Error(
-    `Found ${scraped.length} places, down from ${previousCount}. Nothing was written; rerun with --force if this is real.`,
+    `Found ${publishCount} places to publish, down from ${previousCount}. Nothing was written; rerun with --force if this is real.`,
   )
 }
 
@@ -189,18 +180,16 @@ for (const { id, label } of categories) {
   console.log(`  ${label}: ${members.length}`)
 }
 
-const ids = new Set<string>()
 const places: Place[] = []
-for (const place of scraped) {
-  const { name, address, service, discount, phone, email, web, description } = place
+for (const [index, place] of scraped.entries()) {
+  const { name, service, discount, phone, email, web, description } = place
+  const id = idList[index]
+  if (removed.has(id)) continue
 
-  let id = slug(name)
-  if (ids.has(id)) id = slug(`${name} ${address ?? ''}`)
-  if (ids.has(id)) throw new Error(`Two places share the id "${id}"`)
-  ids.add(id)
-
-  const fixed = address ? pinFixes.get(address) : undefined
-  if (address && !fixed && !geocache.has(address)) {
+  const fix = fixes.get(id)
+  // A corrected address also decides where the pin goes, unless the fix gives the pin itself.
+  const address = fix?.address ?? place.address
+  if (address && !fix?.coords && !geocache.has(address)) {
     try {
       const coords = await geocode(address)
       geocache.set(address, coords)
@@ -210,19 +199,21 @@ for (const place of scraped) {
       console.warn(`  geocode failed for ${address}:`, error)
     }
   }
-  const coords = fixed?.coords ?? ((address && geocache.get(address)) || undefined)
+  const coords = fix?.coords ?? ((address && geocache.get(address)) || undefined)
 
   // Fixed key order keeps the JSON diff readable.
   places.push({
     id,
     name,
-    categories: categoriesByPlace.get(placeKey(place)) ?? [],
-    address: fixed?.address ?? address,
+    status: placeStatus(id, fix, checked),
+    categories: fix?.categories ?? categoriesByPlace.get(placeKey(place)) ?? [],
+    address,
     service,
     discount,
     phone,
     email,
-    web,
+    // A fix may replace the link or, with null, drop it.
+    web: fix?.web === undefined ? web : (fix.web ?? undefined),
     description,
     coords,
   })
@@ -237,13 +228,19 @@ await writeFile(META_FILE, `${JSON.stringify({ checkedAt: new Date().toISOString
 const unmapped = places.filter((place) => place.address && !place.coords)
 console.log(`Wrote ${places.length} places, ${places.filter((place) => place.coords).length} with coordinates.`)
 if (unmapped.length) {
-  console.log('Not on the map (add the address to data/pin-fixes.json and rerun):')
-  for (const place of unmapped) console.log(`  ${place.address}`)
+  console.log('Not on the map (give the place "coords" in data/place-fixes.json and rerun):')
+  for (const place of unmapped) console.log(`  ${place.id}: ${place.address}`)
 }
-// The source edits its address text now and then; a fix keyed on the old text silently stops applying.
-const listed = new Set(scraped.map((place) => place.address))
-const unused = [...pinFixes.keys()].filter((address) => !listed.has(address))
+const added = places.filter((place) => place.status === 'new')
+if (added.length) {
+  console.log('New on the official list and not checked yet (add the id to data/checked.json once checked):')
+  for (const place of added) console.log(`  ${place.id}: ${place.name}`)
+}
+// Ids come from names, and the source renames places now and then. A fix keyed on the old
+// name silently stops applying, and a stale checked id would vouch for whatever place takes
+// that name next.
+const unused = [...fixes.keys(), ...removed, ...checked].filter((id) => !ids.has(id))
 if (unused.length) {
-  console.warn('Pin fixes that match no listed address any more (check data/pin-fixes.json):')
-  for (const address of unused) console.warn(`  ${address}`)
+  console.warn('Ids in data/place-fixes.json or data/checked.json that match no listed place any more:')
+  for (const id of unused) console.warn(`  ${id}`)
 }

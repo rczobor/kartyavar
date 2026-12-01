@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="16 -6 224 224">
+  <!-- Our own drawing of the Castle District's three-tower emblem, with the tilted cross of
+       the Hungarian crown. This site is unofficial; it is not the municipality's logo.
+       The browser-tab version: no windows or steps, which would blur at this size, and a
+       taller centre tower. With three level towers the two gaps between them read as eyes
+       above the gate, and a tiny castle becomes a startled robot. -->
+  <style>
+    .ink { fill: #1b231e }
+    @media (prefers-color-scheme: dark) { .ink { fill: #e8eee8 } }
+  </style>
+  <mask id="openings">
+    <rect y="-16" width="256" height="288" fill="#fff"/>
+    <g fill="#000">
+      <path d="M115 200V173a13 13 0 0 1 26 0V200z"/>
+    </g>
+  </mask>
+  <g class="ink" mask="url(#openings)">
+    <!-- the tilted cross -->
+    <g transform="rotate(-18 128 26)"><rect x="121" y="-2" width="14" height="54" rx="3"/><rect x="104" y="14" width="48" height="14" rx="3"/></g>
+    <!-- a tall centre tower between two lower ones, the wall and the ground -->
+    <rect x="98" y="86" width="60" height="116" rx="5"/>
+    <rect x="40" y="124" width="50" height="78" rx="5"/>
+    <rect x="166" y="124" width="50" height="78" rx="5"/>
+    <rect x="98" y="64" width="14" height="28" rx="4"/>
+    <rect x="121" y="64" width="14" height="28" rx="4"/>
+    <rect x="144" y="64" width="14" height="28" rx="4"/>
+    <rect x="40" y="104" width="12" height="28" rx="4"/>
+    <rect x="59" y="104" width="12" height="28" rx="4"/>
+    <rect x="78" y="104" width="12" height="28" rx="4"/>
+    <rect x="166" y="104" width="12" height="28" rx="4"/>
+    <rect x="185" y="104" width="12" height="28" rx="4"/>
+    <rect x="204" y="104" width="12" height="28" rx="4"/>
+    <rect x="84" y="150" width="88" height="52" rx="0"/>
+    <rect x="36" y="198" width="184" height="14" rx="6"/>
+  </g>
+</svg>

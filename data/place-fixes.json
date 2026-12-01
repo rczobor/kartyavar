@@ -1,0 +1,156 @@
+{
+  "halaszbastya": {
+    "why": "Listed only as 'Várnegyed'; this is the Halászbástya itself on OpenStreetMap.",
+    "coords": {
+      "lat": 47.502305,
+      "lng": 19.0347
+    }
+  },
+  "halaszbastya-etterem": {
+    "why": "The restaurant's own OpenStreetMap entry, in the northern tower.",
+    "coords": {
+      "lat": 47.502924,
+      "lng": 19.034702
+    }
+  },
+  "a-pavilon-kapisztran-ter": {
+    "why": "The geocoder landed on the town hall at no. 1; this is the café's own OpenStreetMap entry.",
+    "coords": {
+      "lat": 47.503788,
+      "lng": 19.028311
+    }
+  },
+  "vakvarju-varjuvar": {
+    "why": "The geocoder landed 270 m south at no. 8; this is the restaurant's own OpenStreetMap entry in the Várkert Bazár.",
+    "coords": {
+      "lat": 47.495523,
+      "lng": 19.041555
+    }
+  },
+  "vagon-etterem": {
+    "why": "Listed only as 'Vérmező'; the geocoder picked Vérmező út, 700 m north. This is the restaurant's own OpenStreetMap entry.",
+    "coords": {
+      "lat": 47.5011,
+      "lng": 19.025279
+    }
+  },
+  "foorseg-kavehaz": {
+    "why": "The café's own OpenStreetMap entry in the Hunyadi court, 80 m from the building's address point.",
+    "coords": {
+      "lat": 47.496018,
+      "lng": 19.038695
+    }
+  },
+  "rex-immobilia-bt": {
+    "why": "Ostrom utca 33 is not on OpenStreetMap and the geocoder guessed; this is the Széna tér 1/a building, the same corner.",
+    "coords": {
+      "lat": 47.507603,
+      "lng": 19.027158
+    }
+  },
+  "cseszenyi-kavezo": {
+    "why": "The official list says no. 31, which is 890 m away in district XII. The café is at Krisztina krt. 34 (its OpenStreetMap entry, confirmed by other listings).",
+    "address": "1013 Budapest Krisztina krt. 34.",
+    "coords": {
+      "lat": 47.49742,
+      "lng": 19.031129
+    }
+  },
+  "mezeskalacs-kavezo": {
+    "why": "The official list gives an address in district II, 1.8 km away. The café is at Országház u. 8 in the Castle (its OpenStreetMap entry, confirmed on Google Maps).",
+    "address": "1014 Budapest Országház u. 8.",
+    "coords": {
+      "lat": 47.50216,
+      "lng": 19.031967
+    }
+  },
+  "dr-szego-krisztina-mediacio-business-coaching": {
+    "why": "The official list also files this mediation and coaching practice under Élelmiszer, and links to uzletimediacio.eu, which is now a parked domain. The website is the practice's current one.",
+    "categories": [
+      "Szolgáltatás"
+    ],
+    "web": "https://pontjocoachszinnaikrisztina.webnode.hu"
+  },
+  "isolabello-kavezo-es-bar": {
+    "why": "Permanently closed according to Google Maps. RAJKAI ESPRESSO is listed at the same address with the same phone number, so this looks like the old name of that venue.",
+    "remove": true
+  },
+  "archinail-studio": {
+    "why": "Marked permanently closed on Google Maps at this address (checked 2026-12-01). Its website and email domains no longer exist.",
+    "remove": true
+  },
+  "family-beauty-salon": {
+    "why": "Marked permanently closed on Google Maps at this address (checked 2026-12-01). Its website domain no longer exists.",
+    "remove": true
+  },
+  "kave-pacza-paczaker-kft": {
+    "why": "Marked permanently closed on Google Maps at this address (checked 2026-12-01).",
+    "remove": true
+  },
+  "lanchid-gyogyszertar-vipa-kft": {
+    "why": "Marked permanently closed on Google Maps at this address (checked 2026-12-01).",
+    "remove": true
+  },
+  "uj-castellum-kft": {
+    "why": "Marked permanently closed on Google Maps at this address (checked 2026-12-01).",
+    "remove": true
+  },
+  "vin-dent-dr-vindisch-kalman-fogorvos": {
+    "why": "Marked permanently closed on Google Maps at this address (checked 2026-12-01).",
+    "remove": true
+  },
+  "uri-utcai-galeria-kft": {
+    "why": "Marked permanently closed on Google Maps at this address (checked 2026-12-01).",
+    "remove": true
+  },
+  "budavari-muvelodesi-haz": {
+    "why": "No longer at Bem rakpart 6: Google Maps marks it permanently closed there, confirmed locally. It may have become the Márai Sándor Művelődési Ház, which is unconfirmed, so it is not shown at a guessed address.",
+    "remove": true
+  },
+  "muveszi-kepek-galeriaja-1014-budapest-hajadon-u-2-2": {
+    "why": "The official list has this gallery twice at Hajadon u. 2; this is the duplicate entry.",
+    "remove": true
+  },
+  "vari-muterem-galeria-kft": {
+    "why": "Shares its address and phone number with Úri utcai Galéria, which Google Maps marks permanently closed, but its own website still works. Probably gone.",
+    "unsure": true
+  },
+  "alagut-cafe-grill-kft": {
+    "why": "This is the company behind NOOR Budapest Lounge & Restaurant, open at Alagút u. 4. The listed website moved from noorbudapest.hu, which no longer exists, and the listed postcode has a digit too many.",
+    "address": "1013 Budapest Alagút utca 4.",
+    "web": "https://noorbudapest.com"
+  },
+  "arch-beans-kavemuvek": {
+    "why": "Not at Mária tér 4 any more. Google Maps and OpenStreetMap only know the café at Rákóczi út 5 in district VIII.",
+    "address": "1088 Budapest Rákóczi út 5.",
+    "coords": {
+      "lat": 47.494448,
+      "lng": 19.061359
+    }
+  },
+  "nekedterem-mo-kft": {
+    "why": "Google Maps shows it at Strázsahegyi dűlő 7 in district XVII, not at Alvinci út 36. OpenStreetMap has no house numbers there, so the pin is on the street. The website has been answering with a server error.",
+    "address": "1173 Budapest Strázsahegyi dűlő 7.",
+    "coords": {
+      "lat": 47.469186,
+      "lng": 19.283355
+    },
+    "web": null
+  },
+  "deryne-bistro": {
+    "why": "The listed bistroderyne.com now redirects to a betting site. deryne.com is the restaurant's live site.",
+    "web": "https://deryne.com"
+  },
+  "logodi-latascentrum-trioptria-szemorvosi-kft": {
+    "why": "The official list has a doubled dot in the address (www..logodi.hu).",
+    "web": "www.logodi.hu"
+  },
+  "baltazar-boutique-hotel-es-etterem": {
+    "why": "The official list has an email address in the website field.",
+    "web": "https://baltazarbudapest.com"
+  },
+  "babo-bakes-kft": {
+    "why": "The listed shop.saltbudapest.com no longer resolves.",
+    "web": null
+  }
+}
