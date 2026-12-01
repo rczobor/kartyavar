@@ -119,18 +119,20 @@ export default function App() {
   // A place hidden by the filters is no longer selected.
   const selected = places.find((place) => place.id === selectedId)
 
+  // Saved at once, so a refresh right after a change keeps it too.
+  useEffect(() => history.replaceState({ sheet, panelOpen }, ''), [sheet, panelOpen])
+
   // Keep the address in step with the view, so copying it shares exactly what is on screen.
-  // The sheet and the panel are saved with it, but are not part of the address.
   // Delayed because typing would otherwise rewrite it on every key, and Safari limits how
   // often a page may do that.
   const link = writeLink({ query, families: activeFamilies, sort: sortChoice, selectedId: selected?.id ?? null })
   useEffect(() => {
     const timer = setTimeout(
-      () => history.replaceState({ sheet, panelOpen }, '', link ? `?${link}` : location.pathname),
+      () => history.replaceState(history.state, '', link ? `?${link}` : location.pathname),
       300,
     )
     return () => clearTimeout(timer)
-  }, [link, sheet, panelOpen])
+  }, [link])
 
   // How much of the map the search bar and the sheet cover on a phone. At 'full' the map is
   // hidden anyway, so it keeps the 'half' value rather than jumping.

@@ -152,20 +152,20 @@ test('the phone sheet stays closed after a refresh, but opens for a shared place
   await expect(page).toHaveURL(/\?hely=/)
   const link = page.url()
   await collapseSheet(page)
-  // Saved a moment later, like the address.
-  await expect.poll(() => page.evaluate('history.state?.sheet')).toBe('peek')
 
   await page.reload()
   await expect(rows(page)).toHaveCount(places.length)
   await expect(handle).toHaveAttribute('aria-expanded', 'false')
   await expect(count(page, places.length)).toBeInViewport()
+  // The list is out of sight, so the keyboard must skip it.
+  await sort(page).press('Tab')
+  await expect(rows(page).locator(':focus')).toHaveCount(0)
   await handle.click()
   await expect(toggle).toBeInViewport()
 
   // In the same tab, after a page that was left closed.
   await page.goto('/')
   await expect(handle).toHaveAttribute('aria-expanded', 'false')
-  await expect.poll(() => page.evaluate('history.state?.sheet')).toBe('peek')
   await page.goto(link)
   await expect(handle).toHaveAttribute('aria-expanded', 'true')
   await expect(toggle).toBeInViewport()
@@ -190,8 +190,6 @@ test('the desktop side panel hides, comes back as it was and stays hidden after 
   await expect(last).toBeInViewport()
 
   await hide.click()
-  // Saved a moment later, like the address.
-  await expect.poll(() => page.evaluate('history.state?.panelOpen')).toBe(false)
   await page.reload()
   await expect(show).toBeVisible()
   await expect(search(page)).toBeHidden()
@@ -200,7 +198,6 @@ test('the desktop side panel hides, comes back as it was and stays hidden after 
 
   // A newly opened page doesn't take over the hidden panel.
   await hide.click()
-  await expect.poll(() => page.evaluate('history.state?.panelOpen')).toBe(false)
   await page.goto('/')
   await expect(hide).toBeVisible()
   await expect(search(page)).toBeVisible()
