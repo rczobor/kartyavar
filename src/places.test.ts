@@ -1,5 +1,4 @@
-import assert from 'node:assert/strict'
-import { test } from 'node:test'
+import { expect, test } from 'vitest'
 import type { Place } from './place.ts'
 import {
   discountPercent,
@@ -24,20 +23,20 @@ test('search ignores accents and case, and needs every word', () => {
   ]
   const search = (query: string) => names(filterPlaces(places, { query, families: new Set() }))
 
-  assert.deepEqual(search('etterem'), ['Vagon Étterem'])
-  assert.deepEqual(search('KAVE'), ['Ruszwurm Cukrászda'])
-  assert.deepEqual(search('vagon vermezo'), ['Vagon Étterem'])
-  assert.deepEqual(search('vagon szentharomsag'), [])
-  assert.equal(search('  ').length, 2)
+  expect(search('etterem')).toStrictEqual(['Vagon Étterem'])
+  expect(search('KAVE')).toStrictEqual(['Ruszwurm Cukrászda'])
+  expect(search('vagon vermezo')).toStrictEqual(['Vagon Étterem'])
+  expect(search('vagon szentharomsag')).toStrictEqual([])
+  expect(search('  ').length).toBe(2)
 })
 
 test('a place takes the family of its first specific category', () => {
   const optician = place({ name: 'A', categories: ['Szolgáltatás', 'Optika'] })
-  assert.equal(optician.category, 'Optika')
-  assert.equal(optician.family, 'health')
-  assert.equal(place({ name: 'B', categories: ['Szolgáltatás'] }).family, 'service')
-  assert.equal(place({ name: 'C', categories: ['Új kategória'] }).family, 'service')
-  assert.equal(place({ name: 'D' }).family, 'service')
+  expect(optician.category).toBe('Optika')
+  expect(optician.family).toBe('health')
+  expect(place({ name: 'B', categories: ['Szolgáltatás'] }).family).toBe('service')
+  expect(place({ name: 'C', categories: ['Új kategória'] }).family).toBe('service')
+  expect(place({ name: 'D' }).family).toBe('service')
 })
 
 test('family filter keeps places whose main family is one of the chosen', () => {
@@ -48,19 +47,19 @@ test('family filter keeps places whose main family is one of the chosen', () => 
     place({ name: 'D', categories: ['Optika', 'Szolgáltatás'] }),
   ]
   const filter = (...families: Family[]) => names(filterPlaces(places, { query: '', families: new Set(families) }))
-  assert.deepEqual(filter('shop', 'food'), ['A', 'B'])
-  assert.deepEqual(filter('health'), ['C', 'D'])
+  expect(filter('shop', 'food')).toStrictEqual(['A', 'B'])
+  expect(filter('health')).toStrictEqual(['C', 'D'])
   // The optician also carries the catch-all category, but shows the health icon, so the
   // service chip leaves it out.
-  assert.deepEqual(filter('service'), [])
+  expect(filter('service')).toStrictEqual([])
 })
 
 test('reads the largest percentage out of free-text discounts', () => {
-  assert.equal(discountPercent('10%'), 10)
-  assert.equal(discountPercent('5-24%'), 24)
-  assert.equal(discountPercent('10% a napijegyek árából.'), 10)
-  assert.equal(discountPercent('egyedi kedvezmény'), null)
-  assert.equal(discountPercent(undefined), null)
+  expect(discountPercent('10%')).toBe(10)
+  expect(discountPercent('5-24%')).toBe(24)
+  expect(discountPercent('10% a napijegyek árából.')).toBe(10)
+  expect(discountPercent('egyedi kedvezmény')).toBeNull()
+  expect(discountPercent(undefined)).toBeNull()
 })
 
 test('sorting puts places that cannot be ranked last', () => {
@@ -69,9 +68,9 @@ test('sorting puts places that cannot be ranked last', () => {
     place({ name: 'Kicsi', discount: '5%', coords: { lat: 47.5, lng: 19.03 } }),
     place({ name: 'Nagy', discount: '30%', coords: { lat: 47.6, lng: 19.03 } }),
   ]
-  assert.deepEqual(names(sortPlaces(places, 'discount', null)), ['Nagy', 'Kicsi', 'Nincs'])
-  assert.deepEqual(names(sortPlaces(places, 'distance', { lat: 47.59, lng: 19.03 })), ['Nagy', 'Kicsi', 'Nincs'])
-  assert.deepEqual(names(sortPlaces(places, 'name', null)), ['Kicsi', 'Nagy', 'Nincs'])
+  expect(names(sortPlaces(places, 'discount', null))).toStrictEqual(['Nagy', 'Kicsi', 'Nincs'])
+  expect(names(sortPlaces(places, 'distance', { lat: 47.59, lng: 19.03 }))).toStrictEqual(['Nagy', 'Kicsi', 'Nincs'])
+  expect(names(sortPlaces(places, 'name', null))).toStrictEqual(['Kicsi', 'Nagy', 'Nincs'])
 })
 
 test('a search lists name matches before places found only through other text', () => {
@@ -82,20 +81,21 @@ test('a search lists name matches before places found only through other text', 
   ]
   const byDiscount = sortPlaces(filterPlaces(places, { query: 'retes', families: new Set() }), 'discount', null)
   // The chosen order alone puts the optician first, because "keretes" contains "retes".
-  assert.deepEqual(names(byDiscount), ['Déli Optika', 'Budavári Rétesvár', 'Rétes Ház'])
-  assert.deepEqual(names(nameMatchesFirst(byDiscount, 'retes')), ['Budavári Rétesvár', 'Rétes Ház', 'Déli Optika'])
-  assert.deepEqual(names(nameMatchesFirst(byDiscount, '  ')), names(byDiscount))
+  expect(names(byDiscount)).toStrictEqual(['Déli Optika', 'Budavári Rétesvár', 'Rétes Ház'])
+  expect(names(nameMatchesFirst(byDiscount, 'retes'))).toStrictEqual(['Budavári Rétesvár', 'Rétes Ház', 'Déli Optika'])
+  expect(names(nameMatchesFirst(byDiscount, '  '))).toStrictEqual(names(byDiscount))
 })
 
 test('distance is in kilometres', () => {
   // Clark Ádám tér to Szentháromság tér is roughly 600 m.
   const km = distanceKm({ lat: 47.4979, lng: 19.0402 }, { lat: 47.5017, lng: 19.0343 })
-  assert.ok(km > 0.5 && km < 0.7, `got ${km}`)
+  expect(km).toBeGreaterThan(0.5)
+  expect(km).toBeLessThan(0.7)
 })
 
 test('the status read from the data file is narrowed, and an unknown one is refused', () => {
-  assert.equal(toStatus(undefined), undefined)
-  assert.equal(toStatus('new'), 'new')
-  assert.equal(toStatus('unsure'), 'unsure')
-  assert.throws(() => toStatus('closed'), /Unknown place status: "closed"/)
+  expect(toStatus(undefined)).toBeUndefined()
+  expect(toStatus('new')).toBe('new')
+  expect(toStatus('unsure')).toBe('unsure')
+  expect(() => toStatus('closed')).toThrow(/Unknown place status: "closed"/)
 })

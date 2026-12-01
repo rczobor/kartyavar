@@ -1,5 +1,4 @@
-import assert from 'node:assert/strict'
-import { test } from 'node:test'
+import { expect, test } from 'vitest'
 import { type LinkState, readLink, writeLink } from './link.ts'
 
 const known = { placeIds: new Set(['budavari-retesvar', 'rudas-gyogyfurdo']) }
@@ -12,31 +11,31 @@ test('a link restores the view it was made from', () => {
     selectedId: 'budavari-retesvar',
   }
   const link = writeLink(state)
-  assert.equal(link, 'q=r%C3%A9tes&kategoria=etel&kategoria=bolt&rendezes=nev&hely=budavari-retesvar')
-  assert.deepEqual(readLink(`?${link}`, known), state)
+  expect(link).toBe('q=r%C3%A9tes&kategoria=etel&kategoria=bolt&rendezes=nev&hely=budavari-retesvar')
+  expect(readLink(`?${link}`, known)).toStrictEqual(state)
 })
 
 test('the default view needs no parameters', () => {
   const state: LinkState = { query: '', families: new Set(), sort: null, selectedId: null }
-  assert.equal(writeLink(state), '')
-  assert.deepEqual(readLink('', known), state)
+  expect(writeLink(state)).toBe('')
+  expect(readLink('', known)).toStrictEqual(state)
 })
 
 test('a link ignores families, places and orders that do not exist', () => {
   const state = readLink('?kategoria=parkolas&kategoria=bolt&hely=megszunt-bolt&rendezes=ismeretlen', known)
-  assert.deepEqual([...state.families], ['shop'])
-  assert.equal(state.selectedId, null)
-  assert.equal(state.sort, null)
+  expect([...state.families]).toStrictEqual(['shop'])
+  expect(state.selectedId).toBeNull()
+  expect(state.sort).toBeNull()
 })
 
 test('a link from before the categories were grouped opens the families they went into', () => {
   const state = readLink('?kategoria=etterem&kategoria=ora-ekszer-antik', known)
-  assert.deepEqual([...state.families], ['food', 'shop'])
+  expect([...state.families]).toStrictEqual(['food', 'shop'])
 })
 
 test('a chosen order is shared, except distance, which depends on where the reader is', () => {
   const withSort = (sort: LinkState['sort']) => writeLink({ query: '', families: new Set(), sort, selectedId: null })
-  assert.equal(withSort('discount'), 'rendezes=kedvezmeny')
-  assert.equal(readLink('?rendezes=kedvezmeny', known).sort, 'discount')
-  assert.equal(withSort('distance'), '')
+  expect(withSort('discount')).toBe('rendezes=kedvezmeny')
+  expect(readLink('?rendezes=kedvezmeny', known).sort).toBe('discount')
+  expect(withSort('distance')).toBe('')
 })

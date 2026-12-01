@@ -85,3 +85,21 @@ export function assignIds(places: readonly Pick<ScrapedPlace, 'name' | 'address'
     return count === 1 ? base : `${base}-${count}`
   })
 }
+
+/** The postcode and street to geocode, or null for an address without a usable house number. */
+export function cleanAddress(address: string): { postalcode: string; street: string } | null {
+  // Keep the first of several addresses and drop notes such as "(udvarban)" or a doorbell number.
+  const cleaned = address
+    .replace(/\(.*?\)/g, ' ')
+    .replace(/[–-]\s*\d+-es kapucsengő.*/, '')
+    .split('/')[0]
+    .split(/\s+és\s+/)[0]
+    .replace(/(^|\s)krt\.?(?=\s|$)/gi, '$1körút')
+    .replace(/(^|\s)rkp\.?(?=\s|$)/gi, '$1rakpart')
+    .replace(/(^|\s)u\.(?=\s|\d)/g, '$1utca ')
+    .replace(/(^|\s)őt(?=\s)/, '$1út')
+  const match = cleaned.match(/^(\d{4})\.?\s+Budapest,?\s+(.*?\d+(?:\/?[a-zA-Z])?)(?:\D|$)/)
+  const [, postalcode, street] = match ?? []
+  if (!postalcode || !street) return null
+  return { postalcode, street: street.replace(/\.$/, '').replace(/\s+/g, ' ').trim() }
+}

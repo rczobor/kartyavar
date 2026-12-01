@@ -1,6 +1,7 @@
-import assert from 'node:assert/strict'
-import { test } from 'node:test'
+import { readFile } from 'node:fs/promises'
+import { expect, test } from 'vitest'
 import { placeStatus, toChecked, toPlaceFixes } from './fixes.ts'
+import { parseCategories } from './parse.ts'
 
 const known = ['Étterem', 'Szolgáltatás', 'Élelmiszer']
 
@@ -13,16 +14,16 @@ test('reads each kind of correction and leaves the rest of the place alone', () 
     },
     known,
   )
-  assert.deepEqual(fixes.get('vagon-etterem'), { coords: { lat: 47.5011, lng: 19.025279 } })
-  assert.deepEqual(fixes.get('egy-coach'), { categories: ['Szolgáltatás'], web: 'https://example.hu' })
-  assert.deepEqual(fixes.get('egy-kavezo'), { address: '1013 Budapest Krisztina krt. 34.' })
-  assert.equal(removed.size, 0)
+  expect(fixes.get('vagon-etterem')).toStrictEqual({ coords: { lat: 47.5011, lng: 19.025279 } })
+  expect(fixes.get('egy-coach')).toStrictEqual({ categories: ['Szolgáltatás'], web: 'https://example.hu' })
+  expect(fixes.get('egy-kavezo')).toStrictEqual({ address: '1013 Budapest Krisztina krt. 34.' })
+  expect(removed.size).toBe(0)
 })
 
 test('a removal is kept apart from corrections', () => {
   const { fixes, removed } = toPlaceFixes({ 'bezart-kavezo': { why: 'closed for good', remove: true } }, known)
-  assert.deepEqual([...removed], ['bezart-kavezo'])
-  assert.equal(fixes.size, 0)
+  expect([...removed]).toStrictEqual(['bezart-kavezo'])
+  expect(fixes.size).toBe(0)
 })
 
 test('a dead link can be dropped, and a doubtful place flagged', () => {
@@ -30,35 +31,47 @@ test('a dead link can be dropped, and a doubtful place flagged', () => {
     { 'halott-link': { why: 'domain gone', web: null }, 'talan-megszunt': { why: 'probably gone', unsure: true } },
     known,
   )
-  assert.deepEqual(fixes.get('halott-link'), { web: null })
-  assert.deepEqual(fixes.get('talan-megszunt'), { unsure: true })
+  expect(fixes.get('halott-link')).toStrictEqual({ web: null })
+  expect(fixes.get('talan-megszunt')).toStrictEqual({ unsure: true })
 })
 
 test('a place is new until it is checked or fixed', () => {
   const checked = toChecked(['regi-hely'])
-  assert.equal(placeStatus('regi-hely', undefined, checked), undefined)
-  assert.equal(placeStatus('most-jott', undefined, checked), 'new')
+  expect(placeStatus('regi-hely', undefined, checked)).toBeUndefined()
+  expect(placeStatus('most-jott', undefined, checked)).toBe('new')
   // Giving a place a fix means someone looked at it.
-  assert.equal(placeStatus('javitott', { web: null }, checked), undefined)
-  assert.equal(placeStatus('talan-megszunt', { unsure: true }, checked), 'unsure')
-  assert.throws(() => toChecked({ 'regi-hely': true }), /not a list of place ids/)
+  expect(placeStatus('javitott', { web: null }, checked)).toBeUndefined()
+  expect(placeStatus('talan-megszunt', { unsure: true }, checked)).toBe('unsure')
+  expect(() => toChecked({ 'regi-hely': true })).toThrow(/not a list of place ids/)
 })
 
 test('a missing file is an error, not an empty set of fixes', () => {
-  assert.throws(() => toPlaceFixes(undefined, known), /place-fixes\.json is missing/)
-  assert.throws(() => toChecked(undefined), /checked\.json is missing/)
+  expect(() => toPlaceFixes(undefined, known)).toThrow(/place-fixes\.json is missing/)
+  expect(() => toChecked(undefined)).toThrow(/checked\.json is missing/)
 })
 
 test('refuses mistakes that would silently leave a wrong fact on the site', () => {
   const read = (entry: unknown) => () => toPlaceFixes({ hely: entry }, known)
   // A misspelt category would otherwise create a filter chip of its own.
-  assert.throws(read({ why: 'x', categories: ['Elelmiszer'] }), /"hely" names a category.*"Elelmiszer"/)
+  expect(read({ why: 'x', categories: ['Elelmiszer'] })).toThrow(/"hely" names a category.*"Elelmiszer"/)
   // A misspelt field would otherwise be ignored.
-  assert.throws(read({ why: 'x', category: ['Élelmiszer'] }), /unknown field "category"/)
-  assert.throws(read({ categories: ['Élelmiszer'] }), /needs a "why"/)
-  assert.throws(read({ why: 'x', coords: { lat: '47.5', lng: 19 } }), /needs "coords"/)
-  assert.throws(read({ why: 'x' }), /corrects nothing/)
-  assert.throws(read({ why: 'x', remove: false }), /needs "remove" as true/)
-  assert.throws(read({ why: 'x', unsure: 'yes' }), /needs "unsure" as true/)
-  assert.throws(read({ why: 'x', remove: true, web: 'example.hu' }), /cannot both remove and correct/)
+  expect(read({ why: 'x', category: ['Élelmiszer'] })).toThrow(/unknown field "category"/)
+  expect(read({ categories: ['Élelmiszer'] })).toThrow(/needs a "why"/)
+  expect(read({ why: 'x', coords: { lat: '47.5', lng: 19 } })).toThrow(/needs "coords"/)
+  expect(read({ why: 'x' })).toThrow(/corrects nothing/)
+  expect(read({ why: 'x', remove: false })).toThrow(/needs "remove" as true/)
+  expect(read({ why: 'x', unsure: 'yes' })).toThrow(/needs "unsure" as true/)
+  expect(read({ why: 'x', remove: true, web: 'example.hu' })).toThrow(/cannot both remove and correct/)
+})
+
+// Otherwise a typo in either file would first show up as a failed weekly refresh. Ids are
+// deliberately not matched against the listed places: the source renames and drops places,
+// and the refresh runs these tests first, so a stale id would stop it. The scraper warns
+// about those instead.
+test('the hand-kept data files are valid', async () => {
+  const read = (path: string) => readFile(new URL(path, import.meta.url), 'utf8')
+  // The saved page has the site's real categories. If a fix needs a newer one, save the page again.
+  const categories = parseCategories(await read('./fixtures/list-page.html')).map(({ label }) => label)
+  toPlaceFixes(JSON.parse(await read('../data/place-fixes.json')), categories)
+  toChecked(JSON.parse(await read('../data/checked.json')))
 })
