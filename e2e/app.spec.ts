@@ -1,0 +1,122 @@
+import { expect, type Page, test } from '@playwright/test'
+import places from '../src/data/places.json' with { type: 'json' }
+
+// The places change every week, so read names and counts from the page or the data file
+// instead of writing them here.
+
+const rows = (page: Page) => page.getByRole('listitem')
+const search = (page: Page) => page.getByRole('searchbox', { name: 'Keresés' })
+const sort = (page: Page) => page.getByRole('combobox', { name: 'Rendezés' })
+const count = (page: Page, number: number) =>
+  page.getByRole('heading', { name: `${number} elfogadóhely`, exact: true })
+
+test.beforeEach(async ({ page }) => {
+  await page.goto('/')
+  await expect(count(page, places.length)).toBeVisible()
+  await expect(rows(page)).toHaveCount(places.length)
+})
+
+test('search and categories narrow the list, and an empty result can be cleared', async ({ page }) => {
+  // The last place starts out of sight, so seeing it means the search brought it up.
+  const name = (await rows(page).last().innerText()).split('\n')[0]
+  await expect(rows(page).last()).not.toBeInViewport()
+  await search(page).fill(name)
+  await expect(rows(page).filter({ hasText: name }).first()).toBeInViewport()
+  expect(await rows(page).count()).toBeLessThan(places.length)
+
+  await search(page).fill('')
+  const food = page.getByRole('button', { name: 'Étel és ital', exact: true })
+  await food.click()
+  await expect(food).toHaveAttribute('aria-pressed', 'true')
+  await expect(count(page, places.length)).toBeHidden()
+  const foodCount = await rows(page).count()
+  expect(foodCount).toBeGreaterThan(0)
+  await expect(count(page, foodCount)).toBeVisible()
+
+  await search(page).fill('nincsilyenhely')
+  await expect(page.getByText('Nincs ilyen elfogadóhely')).toBeVisible()
+  await page.getByRole('button', { name: 'Szűrők törlése' }).click()
+  await expect(count(page, places.length)).toBeVisible()
+  await expect(search(page)).toHaveValue('')
+  await expect(food).toHaveAttribute('aria-pressed', 'false')
+})
+
+test('a place opens to show its details and closes again', async ({ page }) => {
+  const place = rows(page).first()
+  const toggle = place.getByRole('button').first()
+  const details = place.getByRole('link', { name: 'Megnyitás a Google Térképen' })
+
+  await toggle.click()
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true')
+  await expect(details).toBeVisible()
+  await expect(place.getByRole('button', { name: 'Megosztás' })).toBeVisible()
+
+  await toggle.click()
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false')
+  await expect(details).toBeHidden()
+})
+
+test('the address follows the view, and opening it restores the view', async ({ page }) => {
+  const food = page.getByRole('button', { name: 'Étel és ital', exact: true })
+  await food.click()
+  await sort(page).selectOption({ label: 'Kedvezmény' })
+  // Far down the list, so the restored page has to scroll to it.
+  const last = rows(page).last()
+  const name = (await last.innerText()).split('\n')[0]
+  await last.getByRole('button').first().click()
+  // People have already shared links like this, so the parameters must keep working.
+  await expect(page).toHaveURL(/\/\?kategoria=etel&rendezes=kedvezmeny&hely=[a-z0-9-]+$/)
+
+  await page.reload()
+  await expect(food).toHaveAttribute('aria-pressed', 'true')
+  await expect(sort(page)).toHaveValue('discount')
+  const opened = rows(page).filter({ has: page.getByRole('button', { expanded: true }) })
+  await expect(opened).toContainText(name)
+  await expect(opened.getByRole('button', { expanded: true })).toBeInViewport()
+})
+
+test('sorting by distance puts the nearest place first', async ({ page, context }) => {
+  // Standing at a place makes it, or a neighbour at the same address, the nearest.
+  const coords = places.findLast((place) => place.coords)?.coords
+  if (!coords) throw new Error('No place has coordinates')
+  await context.grantPermissions(['geolocation'])
+  await context.setGeolocation({ latitude: coords.lat, longitude: coords.lng })
+
+  await sort(page).selectOption({ label: 'Távolság' })
+  await expect(rows(page).first().getByText('0 m', { exact: true })).toBeVisible()
+  await expect(sort(page)).toHaveValue('distance')
+})
+
+test('sorting by distance without location access explains itself and keeps the order', async ({ page }) => {
+  await sort(page).selectOption({ label: 'Távolság' })
+  await expect(page.getByRole('status')).toContainText('engedélyezd a helymeghatározást')
+  await expect(sort(page)).toHaveValue('name')
+})
+
+test('the phone sheet expands for a search and resizes by its handle', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'On desktop the list is a side panel.')
+  const handle = page.getByRole('button', { name: /^Lista (kisebbre|nagyobbra)$/ })
+  const top = async () => (await handle.boundingBox())?.y ?? NaN
+  const half = await top()
+
+  await search(page).click()
+  await expect(handle).toHaveAccessibleName('Lista kisebbre')
+  expect(await top()).toBeLessThan(half)
+
+  await handle.click()
+  await expect(handle).toHaveAccessibleName('Lista nagyobbra')
+  expect(await top()).toBe(half)
+
+  // Dragging to the bottom leaves only a strip. The click that ends a drag must not count
+  // as a tap on the handle, which would open the sheet again.
+  const box = await handle.boundingBox()
+  const viewport = page.viewportSize()
+  if (!box || !viewport) throw new Error('The sheet handle is not on screen')
+  const x = box.x + box.width / 2
+  await page.mouse.move(x, box.y + box.height / 2)
+  await page.mouse.down()
+  await page.mouse.move(x, viewport.height - 40, { steps: 5 })
+  await page.mouse.up()
+  await expect(handle).toHaveAttribute('aria-expanded', 'false')
+  expect(await top()).toBeGreaterThan(half)
+})
