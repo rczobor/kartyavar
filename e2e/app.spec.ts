@@ -9,11 +9,30 @@ const search = (page: Page) => page.getByRole('searchbox', { name: 'Keresés' })
 const sort = (page: Page) => page.getByRole('combobox', { name: 'Rendezés' })
 const count = (page: Page, number: number) =>
   page.getByRole('heading', { name: `${number} elfogadóhely`, exact: true })
+const sheetHandle = (page: Page) => page.getByRole('button', { name: /^Lista (kisebbre|nagyobbra)$/ })
 
-test.beforeEach(async ({ page }) => {
+/** Drags the phone sheet by its title to the bottom of the screen, which leaves only a strip. */
+async function collapseSheet(page: Page) {
+  const box = await count(page, places.length).boundingBox()
+  const viewport = page.viewportSize()
+  if (!box || !viewport) throw new Error('The title is not on screen, or the page has no fixed size')
+  const x = box.x + box.width / 2
+  await page.mouse.move(x, box.y + box.height / 2)
+  await page.mouse.down()
+  await page.mouse.move(x, viewport.height - 1, { steps: 5 })
+  await page.mouse.up()
+  await expect(sheetHandle(page)).toHaveAttribute('aria-expanded', 'false')
+}
+
+test.beforeEach(async ({ page, isMobile }) => {
   await page.goto('/')
   await expect(count(page, places.length)).toBeVisible()
   await expect(rows(page)).toHaveCount(places.length)
+  if (!isMobile) return
+  // The phone sheet starts as a strip, and most tests need the list.
+  await expect(sheetHandle(page)).toHaveAttribute('aria-expanded', 'false')
+  await sheetHandle(page).click()
+  await expect(rows(page).first()).toBeInViewport()
 })
 
 test('search and categories narrow the list, and an empty result can be cleared', async ({ page }) => {
@@ -95,20 +114,9 @@ test('sorting by distance without location access explains itself and keeps the 
 
 test('the phone sheet expands for a search, resizes by its title and never closes', async ({ page, isMobile }) => {
   test.skip(!isMobile, 'On desktop the list is a side panel.')
-  const handle = page.getByRole('button', { name: /^Lista (kisebbre|nagyobbra)$/ })
+  const handle = sheetHandle(page)
   const title = count(page, places.length)
   const top = async () => (await title.boundingBox())?.y ?? NaN
-  const viewport = page.viewportSize()
-  if (!viewport) throw new Error('The page has no fixed size')
-  const dragTitleTo = async (y: number) => {
-    const box = await title.boundingBox()
-    if (!box) throw new Error('The title is not on screen')
-    const x = box.x + box.width / 2
-    await page.mouse.move(x, box.y + box.height / 2)
-    await page.mouse.down()
-    await page.mouse.move(x, y, { steps: 5 })
-    await page.mouse.up()
-  }
   const half = await top()
 
   await search(page).click()
@@ -122,8 +130,7 @@ test('the phone sheet expands for a search, resizes by its title and never close
   // Dragging to the bottom leaves only a strip, and from there the sheet must not close. The
   // click that ends a drag must not count as a tap, which would open the sheet again.
   for (let drag = 0; drag < 2; drag++) {
-    await dragTitleTo(viewport.height - 1)
-    await expect(handle).toHaveAttribute('aria-expanded', 'false')
+    await collapseSheet(page)
     await expect.poll(top).toBeGreaterThan(half)
     await expect(title).toBeInViewport()
   }
@@ -136,7 +143,35 @@ test('the phone sheet expands for a search, resizes by its title and never close
   await expect(handle).toHaveAccessibleName('Lista kisebbre')
 })
 
-test('the desktop side panel hides and comes back as it was', async ({ page, isMobile }) => {
+test('the phone sheet stays closed after a refresh, but opens for a shared place', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'On desktop the list is a side panel.')
+  const handle = sheetHandle(page)
+  const toggle = rows(page).getByRole('button', { expanded: true })
+  // Far down the list, so showing it again takes scrolling.
+  await rows(page).last().getByRole('button').first().click()
+  await expect(page).toHaveURL(/\?hely=/)
+  const link = page.url()
+  await collapseSheet(page)
+  // Saved a moment later, like the address.
+  await expect.poll(() => page.evaluate('history.state?.sheet')).toBe('peek')
+
+  await page.reload()
+  await expect(rows(page)).toHaveCount(places.length)
+  await expect(handle).toHaveAttribute('aria-expanded', 'false')
+  await expect(count(page, places.length)).toBeInViewport()
+  await handle.click()
+  await expect(toggle).toBeInViewport()
+
+  // In the same tab, after a page that was left closed.
+  await page.goto('/')
+  await expect(handle).toHaveAttribute('aria-expanded', 'false')
+  await expect.poll(() => page.evaluate('history.state?.sheet')).toBe('peek')
+  await page.goto(link)
+  await expect(handle).toHaveAttribute('aria-expanded', 'true')
+  await expect(toggle).toBeInViewport()
+})
+
+test('the desktop side panel hides, comes back as it was and stays hidden after a refresh', async ({ page, isMobile }) => {
   test.skip(isMobile, 'On phones the list is a pull-up sheet.')
   const hide = page.getByRole('button', { name: 'Oldalsáv elrejtése' })
   const show = page.getByRole('button', { name: 'Oldalsáv megjelenítése' })
@@ -153,6 +188,22 @@ test('the desktop side panel hides and comes back as it was', async ({ page, isM
   await expect(hide).toBeVisible()
   await expect(search(page)).toHaveValue('a')
   await expect(last).toBeInViewport()
+
+  await hide.click()
+  // Saved a moment later, like the address.
+  await expect.poll(() => page.evaluate('history.state?.panelOpen')).toBe(false)
+  await page.reload()
+  await expect(show).toBeVisible()
+  await expect(search(page)).toBeHidden()
+  await show.click()
+  await expect(search(page)).toHaveValue('a')
+
+  // A newly opened page doesn't take over the hidden panel.
+  await hide.click()
+  await expect.poll(() => page.evaluate('history.state?.panelOpen')).toBe(false)
+  await page.goto('/')
+  await expect(hide).toBeVisible()
+  await expect(search(page)).toBeVisible()
 })
 
 test('coming back after a while loads a new version, but not under someone using the page', async ({ page }) => {

@@ -25,7 +25,8 @@ async function hasNewVersion(signal: AbortSignal): Promise<boolean> {
 /**
  * Loads a new version when someone comes back to the app after a while. The map takes the
  * pull that refreshes other pages, and the installed app has no reload button. The address
- * brings the view back (see link.ts).
+ * brings the view back (see link.ts), and the history entry the phone sheet and the
+ * desktop panel (see App.tsx).
  */
 export function updateOnReturn() {
   // A page opened in the background counts as away from the start.

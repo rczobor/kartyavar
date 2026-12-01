@@ -36,6 +36,13 @@ const allPlaces = scraped.map(indexPlace)
 /** The view the page was opened with, when someone followed a shared link. */
 const opened = readLink(location.search, { placeIds: new Set(allPlaces.map((place) => place.id)) })
 
+// How the phone sheet and the desktop panel were before a refresh. This is kept in the
+// browser's history entry, not in storage, so a link opened later in the same tab still
+// starts fresh and shows its place.
+const saved: { sheet?: unknown; panelOpen?: unknown } | null = history.state
+const isSheetState = (value: unknown): value is SheetState =>
+  value === 'peek' || value === 'half' || value === 'full'
+
 // One word each: the longest has to fit beside the heading on a phone.
 const SORTS: { value: Sort; label: string }[] = [
   { value: 'distance', label: 'Távolság' },
@@ -69,9 +76,11 @@ export default function App() {
   const [locationBlocked, setLocationBlocked] = useState(false)
   const [locationFailed, setLocationFailed] = useState(false)
   const [following, setFollowing] = useState(false)
-  const [sheet, setSheet] = useState<SheetState>('half')
+  const [sheet, setSheet] = useState<SheetState>(
+    isSheetState(saved?.sheet) ? saved.sheet : opened.selectedId ? 'half' : 'peek',
+  )
   // Desktop only, as 'sheet' is for phones. Both are set together, whichever one is showing.
-  const [panelOpen, setPanelOpen] = useState(true)
+  const [panelOpen, setPanelOpen] = useState(saved?.panelOpen !== false)
   const mapRef = useRef<MapHandle>(null)
   const locateState: LocateState = locationBlocked ? 'blocked' : following ? 'following' : 'off'
 
@@ -111,13 +120,17 @@ export default function App() {
   const selected = places.find((place) => place.id === selectedId)
 
   // Keep the address in step with the view, so copying it shares exactly what is on screen.
+  // The sheet and the panel are saved with it, but are not part of the address.
   // Delayed because typing would otherwise rewrite it on every key, and Safari limits how
   // often a page may do that.
   const link = writeLink({ query, families: activeFamilies, sort: sortChoice, selectedId: selected?.id ?? null })
   useEffect(() => {
-    const timer = setTimeout(() => history.replaceState(null, '', link ? `?${link}` : location.pathname), 300)
+    const timer = setTimeout(
+      () => history.replaceState({ sheet, panelOpen }, '', link ? `?${link}` : location.pathname),
+      300,
+    )
     return () => clearTimeout(timer)
-  }, [link])
+  }, [link, sheet, panelOpen])
 
   // How much of the map the search bar and the sheet cover on a phone. At 'full' the map is
   // hidden anyway, so it keeps the 'half' value rather than jumping.
