@@ -1,6 +1,8 @@
 # Kerületkártya elfogadóhelyek
 
-A faster search, filter and map for the places that accept the Budapest I. district card.
+A faster search, filter and map for the places that accept the Budapest I. district card:
+https://kartyavar.czobor94.workers.dev
+
 Unofficial; the data comes from
 https://keruletkartya.budavar.hu/elfogadohelyek/elfogadohelyek-listaja.
 
@@ -26,9 +28,11 @@ Rewrites `src/data/places.json` (about a minute; one extra second per new addres
 
 - The run refuses to write if it finds far fewer places than last time, since that usually
   means the source page is down or has changed. `pnpm scrape --force` overrides it.
-- `data/geocache.json` maps each address to its coordinates, so only new addresses are
-  looked up. It is also where a wrong or missing pin is fixed by hand: set
-  `{"lat": …, "lng": …}` for the address and rerun.
+- `data/geocache.json` maps each address to the coordinates the geocoder found, so only
+  new addresses are looked up.
+- `data/pin-fixes.json` is where a wrong or missing pin is fixed by hand: add the address
+  exactly as listed, with `lat`, `lng` and a `why`, and rerun. Fixes win over the geocoder.
+  An optional `address` replaces the listed address text when the official list has it wrong.
 - How the source site works is described at the top of `scripts/scrape.ts`.
 
 `.github/workflows/refresh-data.yml` runs the scrape every Monday and commits the result.

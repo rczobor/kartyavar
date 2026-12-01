@@ -1,4 +1,5 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { writeLink } from './link.ts'
 import type { Coords } from './place.ts'
 import { distanceKm, type IndexedPlace } from './places.ts'
 
@@ -10,6 +11,33 @@ function formatDistance(km: number): string {
 
 const actionClass =
   'rounded-full border border-line px-3.5 py-2 text-sm font-medium transition-colors hover:bg-raised active:bg-raised'
+
+/** Shares a link that opens the app on this place, whatever the sharer had filtered. */
+function ShareButton({ place }: { place: IndexedPlace }) {
+  const [copied, setCopied] = useState(false)
+
+  async function share() {
+    const link = writeLink({ query: '', categories: new Set(), sort: 'discount', selectedId: place.id })
+    const url = new URL(`?${link}`, location.href).href
+    try {
+      // Phones get their share sheet; with a mouse, copying the link is the useful thing.
+      if (typeof navigator.share === 'function' && matchMedia('(pointer: coarse)').matches) {
+        await navigator.share({ title: place.name, url })
+      } else {
+        await navigator.clipboard.writeText(url)
+        setCopied(true)
+      }
+    } catch {
+      // Closing the share sheet rejects, and so does a refused clipboard; neither needs a message.
+    }
+  }
+
+  return (
+    <button type="button" className={actionClass} onClick={share}>
+      <span aria-live="polite">{copied ? 'Link másolva' : 'Megosztás'}</span>
+    </button>
+  )
+}
 
 function PlaceDetails({ place }: { place: IndexedPlace }) {
   const { coords, phone, web, email, discount, percent } = place
@@ -55,6 +83,7 @@ function PlaceDetails({ place }: { place: IndexedPlace }) {
             E-mail
           </a>
         )}
+        <ShareButton place={place} />
       </div>
     </div>
   )
@@ -72,9 +101,13 @@ type Props = {
 export function PlaceList({ places, selectedId, onSelect, origin, onClearFilters }: Props) {
   const selectedRef = useRef<HTMLLIElement>(null)
 
-  // A place picked on the map may be far down the list.
+  // A place picked on the map, or opened from a link, may be far down the list. On first
+  // render it jumps there: a smooth scroll started during page load gets cut short.
+  // 'auto' jumps because no CSS here sets scroll-behavior; older browsers may not accept 'instant'.
+  const firstRender = useRef(true)
   useEffect(() => {
-    selectedRef.current?.scrollIntoView({ block: 'start', behavior: 'smooth' })
+    selectedRef.current?.scrollIntoView({ block: 'start', behavior: firstRender.current ? 'auto' : 'smooth' })
+    firstRender.current = false
   }, [selectedId])
 
   if (places.length === 0) {

@@ -1,6 +1,7 @@
-import { useMemo, useState, useSyncExternalStore } from 'react'
+import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 import meta from './data/meta.json'
 import placesJson from './data/places.json'
+import { readLink, writeLink } from './link.ts'
 import { MapView } from './MapView.tsx'
 import type { Coords, Place } from './place.ts'
 import { PlaceList } from './PlaceList.tsx'
@@ -27,6 +28,9 @@ const categories = [...categoryCounts]
 
 const DESKTOP_CATEGORY_COUNT = 7
 
+/** The view the page was opened with, when someone followed a shared link. */
+const opened = readLink(location.search, { categories, placeIds: new Set(allPlaces.map((place) => place.id)) })
+
 const SORTS: { value: Sort; label: string }[] = [
   { value: 'discount', label: 'Legnagyobb kedvezmény' },
   { value: 'distance', label: 'Legközelebbi' },
@@ -49,10 +53,10 @@ export default function App() {
   const desktop = useMediaQuery('(width >= 48rem)')
   const dark = useMediaQuery('(prefers-color-scheme: dark)')
 
-  const [query, setQuery] = useState('')
-  const [activeCategories, setActiveCategories] = useState<ReadonlySet<string>>(new Set())
-  const [sort, setSort] = useState<Sort>('discount')
-  const [selectedId, setSelectedId] = useState<string | null>(null)
+  const [query, setQuery] = useState(opened.query)
+  const [activeCategories, setActiveCategories] = useState(opened.categories)
+  const [sort, setSort] = useState(opened.sort)
+  const [selectedId, setSelectedId] = useState(opened.selectedId)
   const [origin, setOrigin] = useState<Coords | null>(null)
   const [locationDenied, setLocationDenied] = useState(false)
   const [sheet, setSheet] = useState<SheetState>('half')
@@ -64,6 +68,15 @@ export default function App() {
   )
   // A place hidden by the filters is no longer selected.
   const selected = places.find((place) => place.id === selectedId)
+
+  // Keep the address in step with the view, so copying it shares exactly what is on screen.
+  // Delayed because typing would otherwise rewrite it on every key, and Safari limits how
+  // often a page may do that.
+  const link = writeLink({ query, categories: activeCategories, sort, selectedId: selected?.id ?? null })
+  useEffect(() => {
+    const timer = setTimeout(() => history.replaceState(null, '', link ? `?${link}` : location.pathname), 300)
+    return () => clearTimeout(timer)
+  }, [link])
 
   // Phones scroll the chips sideways; the desktop panel wraps them, so it starts with the
   // commonest few (plus any in use) to leave room for the list.
@@ -84,9 +97,11 @@ export default function App() {
   }
 
   function toggleCategory(label: string) {
-    const next = new Set(activeCategories)
-    if (!next.delete(label)) next.add(label)
-    setActiveCategories(next)
+    setActiveCategories((current) => {
+      const next = new Set(current)
+      if (!next.delete(label)) next.add(label)
+      return next
+    })
   }
 
   function changeSort(next: Sort) {
