@@ -16,6 +16,8 @@ export type Place = {
   service?: string
   /** Free text from the source: usually "10%", but also "5-24%" or a sentence. */
   discount?: string
+  /** The discount covers only some of what the place sells; `discount` says what. */
+  partialDiscount?: boolean
   phone?: string
   email?: string
   /** As printed on the source site, usually without a protocol. */

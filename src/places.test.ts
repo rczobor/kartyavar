@@ -62,6 +62,15 @@ test('reads the largest percentage out of free-text discounts', () => {
   expect(discountPercent(undefined)).toBeNull()
 })
 
+test('a discount on only some things ranks below any general one', () => {
+  const places = [
+    place({ name: 'Nincs' }),
+    place({ name: 'Kávé', discount: '35% a kávéra.', partialDiscount: true }),
+    place({ name: 'Minden', discount: '5%' }),
+  ]
+  expect(names(sortPlaces(places, 'discount', null))).toStrictEqual(['Minden', 'Kávé', 'Nincs'])
+})
+
 test('sorting puts places that cannot be ranked last', () => {
   const places = [
     place({ name: 'Nincs', discount: 'egyedi' }),

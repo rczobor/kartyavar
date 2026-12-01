@@ -39,8 +39,10 @@ Rewrites `src/data/places.json` (about a minute; one extra second per new addres
   new addresses are looked up.
 - `data/place-fixes.json` is where a mistake in the official list is corrected by hand.
   Add the place's `id` (as in `src/data/places.json`) with a `why` and any of `coords`,
-  `address`, `categories` and `web`, then rerun. Only the fields given are replaced, and
+  `address`, `categories`, `discount` and `web`, then rerun. Only the fields given are replaced, and
   they win over the source and the geocoder. `"web": null` drops a dead link,
+  `"partialDiscount": true` marks a discount on only some things (its `discount` text must
+  say which), so the list shows "részleges" instead of the percentage.
   `"unsure": true` marks a place that may be gone, and `"remove": true` drops a place the
   list still carries, such as one that has closed.
 - `data/checked.json` lists the ids of places someone has checked. A place the official
