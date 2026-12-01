@@ -151,3 +151,18 @@
   bottom: var(--map-bottom-inset, 0px);
   transition: bottom 300ms ease-out;
 }
+
+/* Quiet the attribution, but keep every link and keep it readable, as Mapbox and OpenStreetMap
+   ask. Its background is solid because pins and place names pass underneath. On narrow maps
+   Mapbox folds it behind its own button, so leave that alone. */
+.mapboxgl-map .mapboxgl-ctrl-attrib:not(.mapboxgl-compact) {
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.625rem;
+  line-height: 1rem;
+
+  a {
+    color: inherit;
+    font-weight: inherit;
+  }
+}
