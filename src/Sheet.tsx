@@ -4,9 +4,11 @@ export type SheetState = 'peek' | 'half' | 'full'
 
 /** Height of the sheet at 'peek': the handle plus the summary row. */
 export const PEEK_HEIGHT = 88
+/** The same in CSS, kept clear of the iPhone home indicator, which the installed app sits behind. */
+export const PEEK_BASIS = `calc(${PEEK_HEIGHT}px + env(safe-area-inset-bottom, 0px))`
 
 // 'full' asks for everything; the flex column shrinks it to what the search bar leaves.
-const BASIS: Record<SheetState, string> = { peek: `${PEEK_HEIGHT}px`, half: '50%', full: '100%' }
+const BASIS: Record<SheetState, string> = { peek: PEEK_BASIS, half: '50%', full: '100%' }
 
 type Props = {
   state: SheetState

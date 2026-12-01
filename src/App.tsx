@@ -17,7 +17,7 @@ import {
   sortPlaces,
   toStatus,
 } from './places.ts'
-import { PEEK_HEIGHT, Sheet, type SheetState } from './Sheet.tsx'
+import { PEEK_BASIS, PEEK_HEIGHT, Sheet, type SheetState } from './Sheet.tsx'
 
 const SOURCE_URL = 'https://keruletkartya.budavar.hu/elfogadohelyek/elfogadohelyek-listaja'
 const checkedAt = new Intl.DateTimeFormat('hu', { dateStyle: 'long', timeZone: 'UTC' }).format(
@@ -128,7 +128,7 @@ export default function App() {
       {/* isolate keeps the map's own z-indexed buttons underneath the panels drawn over it. */}
       <div
         className="absolute inset-0 isolate md:left-[26rem]"
-        style={{ '--map-bottom-inset': `${bottomInset}px` }}
+        style={{ '--map-bottom-inset': !desktop && sheet === 'peek' ? PEEK_BASIS : `${bottomInset}px` }}
       >
         <MapView
           ref={mapRef}
