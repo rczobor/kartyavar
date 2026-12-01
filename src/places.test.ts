@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import type { Place } from './place.ts'
-import { discountPercent, distanceKm, filterPlaces, indexPlace, nameMatchesFirst, sortPlaces } from './places.ts'
+import { discountPercent, distanceKm, filterPlaces, indexPlace, nameMatchesFirst, sortPlaces, toStatus } from './places.ts'
 
 const place = (fields: Partial<Place> & Pick<Place, 'name'>) =>
   indexPlace({ id: fields.name, categories: [], ...fields })
@@ -67,4 +67,11 @@ test('distance is in kilometres', () => {
   // Clark Ádám tér to Szentháromság tér is roughly 600 m.
   const km = distanceKm({ lat: 47.4979, lng: 19.0402 }, { lat: 47.5017, lng: 19.0343 })
   assert.ok(km > 0.5 && km < 0.7, `got ${km}`)
+})
+
+test('the status read from the data file is narrowed, and an unknown one is refused', () => {
+  assert.equal(toStatus(undefined), undefined)
+  assert.equal(toStatus('new'), 'new')
+  assert.equal(toStatus('unsure'), 'unsure')
+  assert.throws(() => toStatus('closed'), /Unknown place status: "closed"/)
 })

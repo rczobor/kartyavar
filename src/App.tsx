@@ -5,7 +5,7 @@ import { readLink, writeLink } from './link.ts'
 import { MapView } from './MapView.tsx'
 import type { Coords, Place } from './place.ts'
 import { PlaceList } from './PlaceList.tsx'
-import { filterPlaces, indexPlace, nameMatchesFirst, type Sort, sortPlaces } from './places.ts'
+import { filterPlaces, indexPlace, nameMatchesFirst, type Sort, sortPlaces, toStatus } from './places.ts'
 import { PEEK_HEIGHT, Sheet, type SheetState } from './Sheet.tsx'
 
 const SOURCE_URL = 'https://keruletkartya.budavar.hu/elfogadohelyek/elfogadohelyek-listaja'
@@ -13,8 +13,12 @@ const checkedAt = new Intl.DateTimeFormat('hu', { dateStyle: 'long', timeZone: '
   new Date(meta.checkedAt),
 )
 
-// Annotated so the build fails if the scraper's output drifts from the Place type.
-const scraped: Place[] = placesJson
+// Annotated so the build fails if the scraper's output drifts from the Place type. The
+// status is narrowed by hand, because a JSON import types it as any text.
+const scraped: Place[] = placesJson.map((place) => ({
+  ...place,
+  status: toStatus('status' in place ? place.status : undefined),
+}))
 const allPlaces = scraped.map(indexPlace)
 
 /** Categories that have at least one place, most common first. */

@@ -71,12 +71,12 @@
       "Étterem",
       "Vendéglátás"
     ],
-    "address": "10133 Budapest Alagut utca 4",
+    "address": "1013 Budapest Alagút utca 4.",
     "service": "Noor libanoni etterem",
     "discount": "10%",
     "phone": "+36-1/6148467",
     "email": "nooretterem@gmail.com",
-    "web": "www.noorbudapest.hu",
+    "web": "https://noorbudapest.com",
     "description": "Autentikus Libanoni etterem az alagut bejaratanal.",
     "coords": {
       "lat": 47.497012,
@@ -142,33 +142,14 @@
       "Étterem",
       "Vendéglátás"
     ],
-    "address": "1011 Budapest Mária tér 4.",
+    "address": "1088 Budapest Rákóczi út 5.",
     "discount": "10%",
     "phone": "+ 36 70 222 2107",
     "email": "zoltan@archandbeans.com",
     "web": "archandbeans.com",
     "coords": {
-      "lat": 47.506792,
-      "lng": 19.034182
-    }
-  },
-  {
-    "id": "archinail-studio",
-    "name": "ArchiNail Studio",
-    "categories": [
-      "Szolgáltatás",
-      "Szépségápolás"
-    ],
-    "address": "1016 Budapest Hegyalja út 15. fsz.9.",
-    "service": "Kéz- és lábápolás",
-    "discount": "5%",
-    "phone": "+36204164512",
-    "email": "info@anstudio.hu",
-    "web": "www.anstudio.hu",
-    "description": "Közel Hozzád! Itt vagyunk! Az ArchiNail Studioban olyan környezetben találsz ügyes, alkotó és profi szakemberekre, amelyben igazán ellazulhatsz, kikapcsolódhatsz. Képzelj el egy kényeztető pihenést, feltöltődést, miközben ékszert varázsolunk a kezedre és a lábadra.",
-    "coords": {
-      "lat": 47.489008,
-      "lng": 19.032965
+      "lat": 47.494448,
+      "lng": 19.061359
     }
   },
   {
@@ -182,7 +163,6 @@
     "discount": "10%",
     "phone": "+36 70 333 2108",
     "email": "saltbakerybudapest@gmail.com",
-    "web": "www.shop.saltbudapest.com",
     "description": "A Hattyú utcai üzletünkben megtaláljátok a SALT Bakery kínálatunkat. Egy hangulatos, világos tér és a megszokott SALT Bakery ízek - reggelire, délutáni kávéra, vagy csak egy gyors péksütire beugorva.",
     "coords": {
       "lat": 47.50725,
@@ -199,7 +179,7 @@
     "service": "étterem",
     "discount": "10%",
     "phone": "3612250022",
-    "web": "info@zsidai.com",
+    "web": "https://baltazarbudapest.com",
     "description": "Baltazár Boutique Hotel és Étterem",
     "coords": {
       "lat": 47.504753,
@@ -255,22 +235,6 @@
     "coords": {
       "lat": 47.497012,
       "lng": 19.034351
-    }
-  },
-  {
-    "id": "budavari-muvelodesi-haz",
-    "name": "Budavári Művelődési Ház",
-    "categories": [
-      "Kultúra"
-    ],
-    "address": "1011 Budapest Bem rkp. 6.",
-    "service": "kultúra",
-    "discount": "10%",
-    "phone": "+ 36 1 201 0324",
-    "description": "A Művelődési Ház saját szervezésű programjaira 10 %-os kedvezményt biztosít, melyekről a www.bem6.hu weboldalon tájékozódhatnak.",
-    "coords": {
-      "lat": 47.500605,
-      "lng": 19.040132
     }
   },
   {
@@ -460,7 +424,7 @@
     "service": "Éttermi vendéglátás",
     "discount": "35%",
     "phone": "+36 1 225 1407",
-    "web": "www.bistroderyne.com",
+    "web": "https://deryne.com",
     "description": "„Márai Kávéja”: espresso kávé árából 35% kedvezmény",
     "coords": {
       "lat": 47.497459,
@@ -523,38 +487,18 @@
     "id": "dr-szego-krisztina-mediacio-business-coaching",
     "name": "Dr. Szegő Krisztina – mediáció, business coaching",
     "categories": [
-      "Szolgáltatás",
-      "Élelmiszer"
+      "Szolgáltatás"
     ],
     "address": "1011 Budapest Corvin tér 12.",
     "service": "Mediáció, business coaching, közösségi adományszervezés (crowd funding)",
     "discount": "10%",
     "phone": "+36 30 221 7144",
     "email": "szekrisz@upcmail.hu",
-    "web": "uzletimediacio.eu",
+    "web": "https://pontjocoachszinnaikrisztina.webnode.hu",
     "description": "1. Mediáció, 2. Coaching, 3. Üzleti tanácsadás, forrásteremtés elsősorban CROWDFUNDING (Kickstarter, Indiegogo) kampányok szervezése.",
     "coords": {
       "lat": 47.502322,
       "lng": 19.037977
-    }
-  },
-  {
-    "id": "family-beauty-salon",
-    "name": "Family Beauty Salon",
-    "categories": [
-      "Szolgáltatás",
-      "Szépségápolás"
-    ],
-    "address": "1012 Budapest Vérmező út 10-12.",
-    "service": "Fodrászat",
-    "discount": "15%",
-    "phone": "+36 20 499 0531",
-    "email": "familybeauty2013@gmail.com",
-    "web": "www.familybeautysalon.hu",
-    "description": "Családi szépségszalon családbarát árakon várja a kicsiket és a nagyokat a Széll Kálmán téren. Szolgáltatások: férfi-női és gyermek fodrászat, kozmetika, manikűr-pedikűr, gyógymasszázs.",
-    "coords": {
-      "lat": 47.506372,
-      "lng": 19.025414
     }
   },
   {
@@ -764,23 +708,6 @@
     }
   },
   {
-    "id": "isolabello-kavezo-es-bar",
-    "name": "Isolabello kávézó és bár",
-    "categories": [
-      "Étterem"
-    ],
-    "address": "1011 Budapest Iskola u. 36.",
-    "service": "étterem",
-    "discount": "10%",
-    "phone": "36306817782",
-    "email": "unkj@t-online.hu",
-    "description": "Isolabello kávézó és bár",
-    "coords": {
-      "lat": 47.505645,
-      "lng": 19.036805
-    }
-  },
-  {
     "id": "jamie-oliver",
     "name": "Jamie Oliver",
     "categories": [
@@ -834,24 +761,6 @@
     }
   },
   {
-    "id": "kave-pacza-paczaker-kft",
-    "name": "Kávé Pacza - Paczaker Kft.",
-    "categories": [
-      "Vendéglátás"
-    ],
-    "address": "1012 Budapest Várfok u. 15/b",
-    "service": "KÁVÉ PACZA",
-    "discount": "10%",
-    "phone": "+36-30-520-9953",
-    "email": "kavepacza@gmail.com",
-    "web": "www.facebook.com/paczacafe",
-    "description": "Pár lépésre a Széll Kálmán tértől, a Várfok utcában az \"Alkoholos filc\" helyén nyitott kis kávézó, reggeliző. A KÁVÉ PACZA igazi olasz kávéval, finom és egészséges ételekkel (friss francia péksütemény, szendvics, saláta, müzli, szendvicskrém), valamint figyelmes kiszolgálással várja a vendégeket.",
-    "coords": {
-      "lat": 47.506035,
-      "lng": 19.025346
-    }
-  },
-  {
     "id": "kicsi-csango-etterem",
     "name": "Kicsi Csángó Étterem",
     "categories": [
@@ -875,23 +784,6 @@
       "Kultúra"
     ],
     "discount": "50%"
-  },
-  {
-    "id": "lanchid-gyogyszertar-vipa-kft",
-    "name": "Lánchíd Gyógyszertár - VIPA Kft.",
-    "categories": [
-      "Egészség"
-    ],
-    "address": "1011 Budapest Fő utca 12.",
-    "service": "GYÓGYSZERTÁR (gyógyszer kiskereskedelem)",
-    "discount": "10%",
-    "phone": "+36 1 7996080",
-    "email": "lanchidgyogyszertar@gmail.com",
-    "description": "Kedves vásárlóink részére a hét minden napján 10% kedvezményt nyújtunk minden recept nélkül kapható gyógyszerre és egyéb termékre.",
-    "coords": {
-      "lat": 47.500186,
-      "lng": 19.039446
-    }
   },
   {
     "id": "lanchid-sorozo-etterem",
@@ -955,7 +847,7 @@
     "discount": "10%",
     "phone": "+36-1-612 5542",
     "email": "info@logodi.hu",
-    "web": "www..logodi.hu",
+    "web": "www.logodi.hu",
     "description": "szemüveg készítés, teljeskörű szemészeti vizsgálat , kedvezmény: a szemüveg árából 10%, a rendelési időben elsősegély, előzetes telefon egyeztetéssel",
     "coords": {
       "lat": 47.499667,
@@ -1049,7 +941,7 @@
     }
   },
   {
-    "id": "muveszi-kepek-galeriaja",
+    "id": "muveszi-kepek-galeriaja-1014-budapest-hajadon-u-2",
     "name": "Művészi képek Galériája",
     "categories": [
       "Kultúra"
@@ -1065,37 +957,20 @@
     }
   },
   {
-    "id": "muveszi-kepek-galeriaja-1014-budapest-hajadon-u-2",
-    "name": "Művészi Képek Galériája",
-    "categories": [
-      "Kultúra"
-    ],
-    "address": "1014 Budapest Hajadon u. 2.",
-    "service": "kultúra",
-    "discount": "5%",
-    "phone": "3612020523",
-    "description": "Művészi Képek Galériája",
-    "coords": {
-      "lat": 47.500109,
-      "lng": 19.034351
-    }
-  },
-  {
     "id": "nekedterem-mo-kft",
     "name": "Nekedterem Mo. Kft",
     "categories": [
       "Élelmiszer"
     ],
-    "address": "1022 Budapest Alvinci út 36.",
+    "address": "1173 Budapest Strázsahegyi dűlő 7.",
     "service": "Termelőtől az asztalra",
     "discount": "5%",
     "phone": "+36 20 422 7555",
     "email": "info@nekedterem.hu",
-    "web": "nekedterem.hu",
     "description": "Mit szólnál, ha házhoz jönne a bio piac, az adalékmentes lekvár, a sarki hentes, és Budapest egyik legjobb péke egyszerre? A NekedTerem pontosan ezt kínálja: minden kedden és pénteken az általad megadott címre szállítják Budapesten és az agglomerációban a rendelésed. Ennél jobbat?!",
     "coords": {
-      "lat": 47.516214,
-      "lng": 19.016542
+      "lat": 47.469186,
+      "lng": 19.283355
     }
   },
   {
@@ -1411,23 +1286,6 @@
     }
   },
   {
-    "id": "uj-castellum-kft",
-    "name": "Új Castellum Kft.",
-    "categories": [
-      "Szolgáltatás",
-      "Élelmiszer"
-    ],
-    "address": "1014 Budapest Úri utca 26-28.",
-    "service": "Képző- és iparművészeti üzlet",
-    "discount": "10%",
-    "phone": "+36 30 656 1213",
-    "description": "Üzletünkben egyedi képző- és iparművészeti tárgyak kaphatók, jelentős választékkal.",
-    "coords": {
-      "lat": 47.500839,
-      "lng": 19.032735
-    }
-  },
-  {
     "id": "urban-food-kft",
     "name": "Urban Food Kft",
     "categories": [
@@ -1444,23 +1302,6 @@
     "coords": {
       "lat": 47.493629,
       "lng": 19.039867
-    }
-  },
-  {
-    "id": "uri-utcai-galeria-kft",
-    "name": "Úri utcai Galéria Kft.",
-    "categories": [
-      "Kultúra"
-    ],
-    "address": "1014 Budapest Úri utca 42",
-    "service": "Úri utcai Galéria Kft.",
-    "discount": "10%",
-    "phone": "+36-30-202-8281",
-    "email": "istvan.diveky@gmail.com",
-    "description": "\"Bonboniere\" Herendi porcelán szaküzlet",
-    "coords": {
-      "lat": 47.501543,
-      "lng": 19.031319
     }
   },
   {
@@ -1504,6 +1345,7 @@
   {
     "id": "vari-muterem-galeria-kft",
     "name": "Vári Műterem Galéria Kft.",
+    "status": "unsure",
     "categories": [
       "Kultúra",
       "Fotó"
@@ -1549,23 +1391,6 @@
     "coords": {
       "lat": 47.50554,
       "lng": 19.037308
-    }
-  },
-  {
-    "id": "vin-dent-dr-vindisch-kalman-fogorvos",
-    "name": "VIN-DENT - Dr. Vindisch Kálmán fogorvos",
-    "categories": [
-      "Szolgáltatás",
-      "Fogászat"
-    ],
-    "address": "1016 Budapest Zsolt u. 9.",
-    "service": "fogorvosi rendelő",
-    "discount": "10%",
-    "phone": "+3617894808",
-    "description": "Teljes körű fogászati járóbeteg-ellátás. Célunk a gondozás, ellenőrzés és a betegségek megelőzése. Profil: Konzerváló (fogmegtartó) fogászat, esztétikai fogászat. Teljes körű fogpótlás készítése, Implantológia, Dentalhigiénés kezelés, Professzionális fogfehérítés, Fogászati (intraorális) és panoráma (OP) röntgenfelvételek készítése",
-    "coords": {
-      "lat": 47.4908,
-      "lng": 19.031474
     }
   },
   {
