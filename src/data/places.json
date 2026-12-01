@@ -1,0 +1,1623 @@
+[
+  {
+    "id": "21-a-magyar-vendeglo",
+    "name": "21 A Magyar Vendéglő",
+    "categories": [
+      "Étterem"
+    ],
+    "address": "1014 Budapest Fortuna u. 21.",
+    "service": "étterem",
+    "discount": "10%",
+    "phone": "36309922733",
+    "email": "info@zsidai.com",
+    "description": "21 A Magyar Vendéglő",
+    "coords": {
+      "lat": 47.504142,
+      "lng": 19.031281
+    }
+  },
+  {
+    "id": "a-pavilon-kapisztran-ter",
+    "name": "a PAVILON – Kapisztrán tér",
+    "categories": [
+      "Vendéglátás"
+    ],
+    "address": "1015 Budapest Kapisztrán tér 5.",
+    "discount": "20%",
+    "phone": "+36 704540807",
+    "email": "hello@apavilon.hu",
+    "web": "apavilon.hu",
+    "description": "Lángos – Ősszel és télen autentikus Raclette sajtok és igazi olasz kávé! Frissítő italok és kiváló minőségű péksütemények, szendvicsek várják vendégeinket a Kapisztrán téren. Helyi lakosoknak 20% kedvezményt biztosítunk minden fogyasztásból!",
+    "coords": {
+      "lat": 47.504233,
+      "lng": 19.028723
+    }
+  },
+  {
+    "id": "agnes-toth-studio",
+    "name": "Agnes Toth Stúdió",
+    "categories": [
+      "Szolgáltatás",
+      "Élelmiszer"
+    ],
+    "address": "1013 Budapest Lánchíd utca 13.",
+    "service": "Szolgáltatás, Élelmiszer",
+    "discount": "5%",
+    "web": "agnestothstudio.eu",
+    "description": "Az Agnes Toth Studio egy festőművész műterem és üzlet, ahol egyedi műalkotás minőségű táskákat és kiegészítőket készítünk. A művész által tervezett minták, hímzések, rajzok és festmények adják a kollekciók fő vonalát. Mintáinkon megjelenik a hagyományos népi motívum jelleg mellett a modern kortárs képzőművészeti esztétika és izgalmas képi ábrázolás.A Stúdióban a vásárlók a tervezésbe is betekintést kaphatnak. Az egyedi és a limitált exkluzív darabok a hazai manufaktúra és a helyi alapanyagok magas minőségét képviselik.",
+    "coords": {
+      "lat": 47.49675,
+      "lng": 19.041176
+    }
+  },
+  {
+    "id": "ajandek-es-nepmuveszeti-uzlet",
+    "name": "Ajándék és Népművészeti Üzlet",
+    "categories": [
+      "Ajándék"
+    ],
+    "address": "1014 Budapest Szentháromság u. 5.",
+    "discount": "10%",
+    "email": "koronafolklor@gmail.com",
+    "coords": {
+      "lat": 47.501373,
+      "lng": 19.033099
+    }
+  },
+  {
+    "id": "alagut-cafe-grill-kft",
+    "name": "Alagut Cafe & grill kft",
+    "categories": [
+      "Étterem",
+      "Vendéglátás"
+    ],
+    "address": "10133 Budapest Alagut utca 4",
+    "service": "Noor libanoni etterem",
+    "discount": "10%",
+    "phone": "+36-1/6148467",
+    "email": "nooretterem@gmail.com",
+    "web": "www.noorbudapest.hu",
+    "description": "Autentikus Libanoni etterem az alagut bejaratanal.",
+    "coords": {
+      "lat": 47.497012,
+      "lng": 19.034351
+    }
+  },
+  {
+    "id": "anno-mesebolt",
+    "name": "Anno Mesebolt",
+    "categories": [
+      "Könyv",
+      "Ajándék"
+    ],
+    "address": "1013 Budapest Krisztina tér 7.",
+    "service": "Gyerekkönyvek ,játékok",
+    "discount": "15%",
+    "phone": "+ 36 1 796 8759",
+    "description": "Gyermekkönyvek és játékok széles kínálatával várják a vásárlókat, minden könyvből 15 % kedvezményt biztosítanak.",
+    "coords": {
+      "lat": 47.496424,
+      "lng": 19.031303
+    }
+  },
+  {
+    "id": "aranybastya-galeria-kavehaz-es-szalon",
+    "name": "Aranybástya Galéria-Kávéház és Szalon",
+    "categories": [
+      "Étterem"
+    ],
+    "address": "1015 Budapest Csónak utca 1",
+    "service": "étterem",
+    "discount": "15%",
+    "phone": "36209563261",
+    "email": "accounts@aranybastya.com",
+    "description": "Aranybástya Galéria-Kávéház és Szalon",
+    "coords": {
+      "lat": 47.499827,
+      "lng": 19.036995
+    }
+  },
+  {
+    "id": "aranyszarvas-etterem-safe-csoda-kft",
+    "name": "Aranyszarvas Étterem- Safe-Csoda Kft.",
+    "categories": [
+      "Étterem"
+    ],
+    "address": "1013 Budapest Szarvas tér 1.",
+    "service": "Éttermi vendéglátás",
+    "discount": "10%",
+    "phone": "+36 30 476 2950",
+    "email": "info@aranyszarvasetterem.hu",
+    "web": "www.aranyszarvasetterem.hu",
+    "description": "A Budai Vár aljában egyedi környezetben kiváló magyar ételekkel, hazai ízekkel és figyelmes kiszolgálással várjuk kedves vendégeinket.",
+    "coords": {
+      "lat": 47.492877,
+      "lng": 19.042429
+    }
+  },
+  {
+    "id": "arch-beans-kavemuvek",
+    "name": "Arch&Beans Kávéművek",
+    "categories": [
+      "Étterem",
+      "Vendéglátás"
+    ],
+    "address": "1011 Budapest Mária tér 4.",
+    "discount": "10%",
+    "phone": "+ 36 70 222 2107",
+    "email": "zoltan@archandbeans.com",
+    "web": "archandbeans.com",
+    "coords": {
+      "lat": 47.506792,
+      "lng": 19.034182
+    }
+  },
+  {
+    "id": "archinail-studio",
+    "name": "ArchiNail Studio",
+    "categories": [
+      "Szolgáltatás",
+      "Szépségápolás"
+    ],
+    "address": "1016 Budapest Hegyalja út 15. fsz.9.",
+    "service": "Kéz- és lábápolás",
+    "discount": "5%",
+    "phone": "+36204164512",
+    "email": "info@anstudio.hu",
+    "web": "www.anstudio.hu",
+    "description": "Közel Hozzád! Itt vagyunk! Az ArchiNail Studioban olyan környezetben találsz ügyes, alkotó és profi szakemberekre, amelyben igazán ellazulhatsz, kikapcsolódhatsz. Képzelj el egy kényeztető pihenést, feltöltődést, miközben ékszert varázsolunk a kezedre és a lábadra.",
+    "coords": {
+      "lat": 47.489008,
+      "lng": 19.032965
+    }
+  },
+  {
+    "id": "babo-bakes-kft",
+    "name": "BABO BAKES KFT.",
+    "categories": [
+      "Élelmiszer"
+    ],
+    "address": "1015 Budapest Hattyú u. 2.",
+    "service": "SALT Bakery - Hattyú utca",
+    "discount": "10%",
+    "phone": "+36 70 333 2108",
+    "email": "saltbakerybudapest@gmail.com",
+    "web": "www.shop.saltbudapest.com",
+    "description": "A Hattyú utcai üzletünkben megtaláljátok a SALT Bakery kínálatunkat. Egy hangulatos, világos tér és a megszokott SALT Bakery ízek - reggelire, délutáni kávéra, vagy csak egy gyors péksütire beugorva.",
+    "coords": {
+      "lat": 47.50725,
+      "lng": 19.031173
+    }
+  },
+  {
+    "id": "baltazar-boutique-hotel-es-etterem",
+    "name": "Baltazár Boutique Hotel és Étterem",
+    "categories": [
+      "Étterem"
+    ],
+    "address": "1014 Budapest Országház u. 31.",
+    "service": "étterem",
+    "discount": "10%",
+    "phone": "3612250022",
+    "web": "info@zsidai.com",
+    "description": "Baltazár Boutique Hotel és Étterem",
+    "coords": {
+      "lat": 47.504753,
+      "lng": 19.02903
+    }
+  },
+  {
+    "id": "belgian-brasserie-henri-belga-sorozo-es-etterem",
+    "name": "Belgian Brasserie Henri Belga Söröző és Étterem",
+    "categories": [
+      "Étterem",
+      "Vendéglátás"
+    ],
+    "address": "1011 Budapest Bem rakpart 12.",
+    "discount": "10%",
+    "phone": "+36 1 201 5082",
+    "email": "belgahenri@gmail.com",
+    "web": "https://www.belgasorozo.com/",
+    "coords": {
+      "lat": 47.501668,
+      "lng": 19.039709
+    }
+  },
+  {
+    "id": "boglar-virag-kft",
+    "name": "Boglár Virág Kft",
+    "categories": [
+      "Virág"
+    ],
+    "address": "1016 Budapest Mészáros u. 3",
+    "service": "Virágüzlet",
+    "discount": "10%",
+    "phone": "+36 1 213 1754",
+    "email": "boglarvirag@gmail.com",
+    "description": "Bőséges választékkal várják a vásárlókat. Bankkártyás fizetésre is van lehetőség. Hosszú hétvégi és hétköznapi nyitva tartás!",
+    "coords": {
+      "lat": 47.496482,
+      "lng": 19.030582
+    }
+  },
+  {
+    "id": "borock-borszakuzlet",
+    "name": "Borock - Borszaküzlet",
+    "categories": [
+      "Szolgáltatás",
+      "Élelmiszer"
+    ],
+    "address": "1013 Budapest Alagút utca 4.",
+    "service": "Borszaküzlet",
+    "discount": "10%",
+    "phone": "+36 30 659 5965",
+    "description": "A \"sláger\" borok mellék beillesztjük a Borock kínálatába kicsi bormanufaktúrák különlegességeit is. Várjuk kerületi vásárlóinkat szeretettel!",
+    "coords": {
+      "lat": 47.497012,
+      "lng": 19.034351
+    }
+  },
+  {
+    "id": "budavari-muvelodesi-haz",
+    "name": "Budavári Művelődési Ház",
+    "categories": [
+      "Kultúra"
+    ],
+    "address": "1011 Budapest Bem rkp. 6.",
+    "service": "kultúra",
+    "discount": "10%",
+    "phone": "+ 36 1 201 0324",
+    "description": "A Művelődési Ház saját szervezésű programjaira 10 %-os kedvezményt biztosít, melyekről a www.bem6.hu weboldalon tájékozódhatnak.",
+    "coords": {
+      "lat": 47.500605,
+      "lng": 19.040132
+    }
+  },
+  {
+    "id": "budavari-retesvar",
+    "name": "Budavári Rétesvár",
+    "categories": [
+      "Étterem",
+      "Vendéglátás"
+    ],
+    "address": "1014 Budapest Balta köz 4.",
+    "service": "Vendéglátás",
+    "discount": "10%",
+    "phone": "+36 70 408 8696",
+    "web": "www.budavariretesvar.hu",
+    "description": "10 % kedvezményt biztosítanak minden, helyben készített termékre. Honlap: www.budavariretesvar.hu",
+    "coords": {
+      "lat": 47.500673,
+      "lng": 19.03347
+    }
+  },
+  {
+    "id": "cho-coco-kavezo-csokoladezo",
+    "name": "Cho Coco Kávézó, Csokoládézó",
+    "categories": [
+      "Vendéglátás"
+    ],
+    "address": "1013 Budapest Pauler utca 7.",
+    "service": "Cho Coco Kávézó, Csokoládézó",
+    "discount": "10%",
+    "phone": "+36 20 276 1563",
+    "email": "info@chococo.hu",
+    "description": "Cho Cococ – ahol a kávé különlegességek és luxus csokoládé találkoznak! Friss süteményekkel, szendvicsekkel és fagylalttal várunk mindenkit, a Paulet utca 7. szám alatt. Egy falatnyi kényeztetés mindenkinek kijár!",
+    "coords": {
+      "lat": 47.497525,
+      "lng": 19.032571
+    }
+  },
+  {
+    "id": "corvin-gastropub-etterem",
+    "name": "Corvin Gastropub Étterem",
+    "categories": [
+      "Étterem"
+    ],
+    "address": "1011 Budapest Corvin tér 6.",
+    "discount": "10%",
+    "phone": "+36 1 950 40 90",
+    "email": "corvinpub@corvinpub.hu",
+    "web": "https://www.corvinpub.hu/",
+    "coords": {
+      "lat": 47.502954,
+      "lng": 19.038738
+    }
+  },
+  {
+    "id": "corvin-kavezo",
+    "name": "Corvin Kávézó",
+    "categories": [
+      "Vendéglátás"
+    ],
+    "address": "1011 Budapest Corvin tér 14278/2",
+    "discount": "10%",
+    "phone": "+36 30 891 0019",
+    "email": "corvincofee@gmail.com",
+    "web": "http://www.corvincafe.hu/",
+    "coords": {
+      "lat": 47.502793,
+      "lng": 19.038134
+    }
+  },
+  {
+    "id": "coyote-coffee-deli",
+    "name": "coyote coffee & deli",
+    "categories": [
+      "Vendéglátás"
+    ],
+    "address": "1011 Budapest Markovits Iván u.4.",
+    "service": "10% kedvezmény a fizetetendő számláról",
+    "discount": "10%",
+    "phone": "+36-20/2836959",
+    "web": "www.coyotecoffee.hu",
+    "coords": {
+      "lat": 47.50554,
+      "lng": 19.037308
+    }
+  },
+  {
+    "id": "cupcake-tortamuhely",
+    "name": "Cupcake Tortaműhely",
+    "categories": [
+      "Vendéglátás"
+    ],
+    "address": "1011 Budapest Iskola utca 34.",
+    "service": "cukrászda",
+    "discount": "15%",
+    "phone": "+36 30 355 5372",
+    "email": "info@cupcake.hu",
+    "web": "www.cupcake.hu",
+    "description": "A Cupcake Tortaműhely egy olyan szaküzlet, amelyben naponta változó cupcake kínálatot talál a betérő vendég. Igazi olasz kávéval, valamint liszt - cukor és tejmentes és vegán kínálattal is várjuk kedves vendégeinket.",
+    "coords": {
+      "lat": 47.505543,
+      "lng": 19.036895
+    }
+  },
+  {
+    "id": "csavas-optika",
+    "name": "Csávás Optika",
+    "categories": [
+      "Optika",
+      "Szolgáltatás"
+    ],
+    "address": "1013 Budapest Attila út 6.",
+    "service": "Szemüveg készítés, orvosi szemvizsgálat",
+    "discount": "10%",
+    "phone": "+36 1 213 9521",
+    "email": "csavasoptika@gmail.com",
+    "web": "www.csavasoptika.hu",
+    "description": "Folyamatos akciókkal, óriási női-, férfi- és gyermekkeret választékkal várják a vásárlókat. Csütörtökönként orvosi és számítógépes szemvizsgálatra is lehetőség van.",
+    "coords": {
+      "lat": 47.497322,
+      "lng": 19.033042
+    }
+  },
+  {
+    "id": "cseszenyi-kavezo",
+    "name": "Csészényi Kávézó",
+    "categories": [
+      "Vendéglátás"
+    ],
+    "address": "1013 Budapest Krisztina krt. 31.",
+    "service": "Kávé, kávéitalok",
+    "discount": "10%",
+    "phone": "+36 30 600 7829",
+    "email": "koffeinmuhely@gmail.com",
+    "web": "www.cseszenyi.hu",
+    "description": "A Csészényi Kávézó a Krisztinavárosban a régi Rill órásműhely helyén található. A kávékat helyben, frissen őrlik, italaikat ebből készítik. Frissen pörkölt kávéik kimérve is megvásárolhatók.",
+    "coords": {
+      "lat": 47.503582,
+      "lng": 19.023545
+    }
+  },
+  {
+    "id": "danubius-hotels-zrt-hilton-budapest",
+    "name": "Danubius Hotels Zrt. – Hilton Budapest",
+    "categories": [
+      "Étterem",
+      "Vendéglátás"
+    ],
+    "address": "1014 Budapest Hess András tér 1-3",
+    "service": "Éttermi szolgáltatás",
+    "discount": "20%",
+    "phone": "+36 1 889 6757",
+    "email": "info@langrestaurant.hu",
+    "web": "www.langrestaurant.hu",
+    "description": "A Hilton Budapest éttermében és a földszinten található Codex bárban 20 % kedvezményt biztosítanak az étlapon szereplő árakból. A kedvezmény max. 10 főig vehető igénybe. A Codex bár a Várnegyed stílusos találkozóhelye, ahol a Dominikánus udvar és a Parlament látványa ad különleges hátteret a nap bármely pillanatához. Térjen be egy gondosan készített kávéra, friss csapolt sörre vagy egy pohár borra, és élvezze a könnyed falatokat elegáns, kellemes környezetben. A Budai Várnegyed szívében, a Mátyás-templom szomszédságában található Hilton Budapest ikonikus étterme, a LÁNG, ahol a modern elegancia és a történelmi környezet különleges harmóniát alkot. A tágas, panorámás térből lenyűgöző kilátás nyílik a Duna irányába és a város legszebb látnivalóira, így minden étkezés valódi élménnyé válik. Konyhánk a magyar és a nemzetközi gasztronómia legjavát ötvözi. Szezonális alapanyagokra épülő, kifinomult fogásaink kreatív, mégis visszafogott eleganciával készülnek — ennek köszönhetően a LÁNG Gault&Millau elismerésben részesült, amely szakmai szinten is visszaigazolja minőség iránti elkötelezettségünket. Legyen szó kiadós reggeliről, könnyed ebédről vagy élménydús vacsoráról, vendégeinket nap mint nap különleges, ugyanakkor megfizethető kulináris élményekkel várjuk. A LÁNG étterem a szállóvendégek mellett a város lakóit és látogatóit is szeretettel fogadja, akik egy emlékezetes budai hangulatú étkezésre vágynak. Parkolásra az étterem vendégei részére a Budai Vár védett övezetében, a sorompókon áthajtva, az utcán van lehetőség. A parkolás óradíja a mindenkori díjszabás alapján fizetendő, melyet a Hilton Budapest szálloda előtt elhelyezett automatáknál lehet rendezni, készpénzzel (Forint és EURO) és bankkártyával egyaránt. További információért kérjük lépjen kapcsolatba velünk elérhetőségeink egyikén.",
+    "coords": {
+      "lat": 47.502664,
+      "lng": 19.033808
+    }
+  },
+  {
+    "id": "deli-optika",
+    "name": "Déli Optika",
+    "categories": [
+      "Optika",
+      "Szolgáltatás"
+    ],
+    "address": "1012 Budapest Déli Pályaudvar Kerengő",
+    "service": "Tisztán látás mestere: látásvizsgálat, szemüvegkészítés",
+    "discount": "25%",
+    "phone": "+36 1 201 8844",
+    "email": "delioptika@gmail.com",
+    "web": "www.delioptika.hu",
+    "description": "HOYA személyre szabott multifokális és progresszív lencsék állandó kedvezménnyel. 1000 darabos optikai keret készlet, FABALA saját márkás, fa keretes szemüvegek, kontaktlencse, napszemüvegek, Egészségpénztár és SZÉP kártya elfogadóhely. 35 %-os kedvezmény a multifokális lencsékre és 25 %-os kedvezmény a komplett szemüvegkészítésre.",
+    "coords": {
+      "lat": 47.499479,
+      "lng": 19.024876
+    }
+  },
+  {
+    "id": "deryne-bistro",
+    "name": "Déryné Bistro",
+    "categories": [
+      "Étterem",
+      "Vendéglátás"
+    ],
+    "address": "1013 Budapest Krisztina tér 3.",
+    "service": "Éttermi vendéglátás",
+    "discount": "35%",
+    "phone": "+36 1 225 1407",
+    "web": "www.bistroderyne.com",
+    "description": "„Márai Kávéja”: espresso kávé árából 35% kedvezmény",
+    "coords": {
+      "lat": 47.497459,
+      "lng": 19.03138
+    }
+  },
+  {
+    "id": "dobay-cukraszda",
+    "name": "Dobay Cukrászda",
+    "categories": [
+      "Vendéglátás"
+    ],
+    "address": "1016 Budapest Krisztina krt. 38",
+    "service": "Cukrászda és Pékség",
+    "discount": "10%",
+    "phone": "+36 20 325 3302",
+    "email": "horvatkert@dobaycukraszda.hu",
+    "web": "https://dobaycukraszda.hu/",
+    "description": "Legyen a Dobayban Budán! Várjuk frissen megnyílt cukrászdánkban, ahol szeretettel sütött cukrásztermékeinket, pékáruinkat, csodás kávéinkat és lattéinkat, valamint a remek ebédmenüt elérhető áron kínáljuk.",
+    "coords": {
+      "lat": 47.496626,
+      "lng": 19.033098
+    }
+  },
+  {
+    "id": "doczi-es-tarsa-kft",
+    "name": "Dóczi és Társa Kft",
+    "categories": [
+      "Élelmiszer"
+    ],
+    "address": "1014 Budapest Országház u. 16.",
+    "service": "Élelmiszer-Csemege Kiskereskedelem",
+    "discount": "5%",
+    "phone": "+ 36 1 212 3767",
+    "description": "Tradicionális csemegeüzlet a Budai Várban, amely 1969 óta folyamatosan működik. Minőségi élelmiszerek és italok széles választéka. Személyre szabott, családias kiszolgálás.",
+    "coords": {
+      "lat": 47.502525,
+      "lng": 19.031525
+    }
+  },
+  {
+    "id": "doktor-24-egeszsegkozpont-worecare-kft",
+    "name": "Doktor 24 Egészségközpont – WoreCare Kft.",
+    "categories": [
+      "Egészség"
+    ],
+    "address": "1134 Budapest Váci út 37. 1. emelet",
+    "service": "Magánegészségügyi központ",
+    "discount": "10%",
+    "phone": "+36 1 44 33 200",
+    "email": "ugyfelszolgalat@doktor24.hu",
+    "web": "www.doktor24.hu",
+    "description": "A DOKTOR24 MAGYARORSZÁG VEZETŐ EGÉSZSÉGÜGYI SZOLGÁLTATÓJA. MAGÁNSZEMÉLYEKNEK ÉS VÁLLALATOKNAK KÍNÁLUNK KOMPLEX EGÉSZSÉGÜGYI MEGOLDÁSOKAT. - igénybevételi hely: Doktor24 Cityzen Egészségközpont (1134 Budapest, Váci út 37. I. em.), Doktor24 Multiklinika (1112 Budapest, Koszorúslány utca 1. A. ép.)",
+    "coords": {
+      "lat": 47.526013,
+      "lng": 19.064254
+    }
+  },
+  {
+    "id": "dr-szego-krisztina-mediacio-business-coaching",
+    "name": "Dr. Szegő Krisztina – mediáció, business coaching",
+    "categories": [
+      "Szolgáltatás",
+      "Élelmiszer"
+    ],
+    "address": "1011 Budapest Corvin tér 12.",
+    "service": "Mediáció, business coaching, közösségi adományszervezés (crowd funding)",
+    "discount": "10%",
+    "phone": "+36 30 221 7144",
+    "email": "szekrisz@upcmail.hu",
+    "web": "uzletimediacio.eu",
+    "description": "1. Mediáció, 2. Coaching, 3. Üzleti tanácsadás, forrásteremtés elsősorban CROWDFUNDING (Kickstarter, Indiegogo) kampányok szervezése.",
+    "coords": {
+      "lat": 47.502322,
+      "lng": 19.037977
+    }
+  },
+  {
+    "id": "family-beauty-salon",
+    "name": "Family Beauty Salon",
+    "categories": [
+      "Szolgáltatás",
+      "Szépségápolás"
+    ],
+    "address": "1012 Budapest Vérmező út 10-12.",
+    "service": "Fodrászat",
+    "discount": "15%",
+    "phone": "+36 20 499 0531",
+    "email": "familybeauty2013@gmail.com",
+    "web": "www.familybeautysalon.hu",
+    "description": "Családi szépségszalon családbarát árakon várja a kicsiket és a nagyokat a Széll Kálmán téren. Szolgáltatások: férfi-női és gyermek fodrászat, kozmetika, manikűr-pedikűr, gyógymasszázs.",
+    "coords": {
+      "lat": 47.506372,
+      "lng": 19.025414
+    }
+  },
+  {
+    "id": "firstmed",
+    "name": "FirstMed",
+    "categories": [
+      "Egészség"
+    ],
+    "address": "1015 Budapest Hattyú utca 14. V. em.",
+    "service": "Magánegészségügyi központ – járóbeteg ellátás",
+    "discount": "10%",
+    "phone": "+36 1 224 9090",
+    "email": "phonenurse@firstmedcenter.com",
+    "web": "https://firstmed.hu/",
+    "description": "A FirstMed első osztályú egészségügyi ellátást nyújt a Széll Kálmán tér közelében. Átfogó orvosi szolgáltatásokkal, előnyös éves csomagokkal és hatékony, 24 órás ügyfélszolgálattal állunk rendelkezésére. Professzionális csapatunk elkötelezett az Ön személyre szabott ellátása iránt.",
+    "coords": {
+      "lat": 47.507309,
+      "lng": 19.028777
+    }
+  },
+  {
+    "id": "fitt-torna-studio-fitt-studio-kft",
+    "name": "Fitt Torna Stúdió - Fitt Stúdió Kft.",
+    "categories": [
+      "Egészség"
+    ],
+    "address": "1015 Budapest Batthyány utca 23. I. em. 6. (Mária tér) – 14-es kapucsengő",
+    "service": "Gerinctréning, kismamatorna, senior torna",
+    "discount": "5-24%",
+    "phone": "+36 20 465 6033",
+    "email": "studio@fitttorna.hu",
+    "web": "www.fitttorna.hu",
+    "description": "A Fitt Stúdió tornái ott és abban nyújtanak segítséget, ahol arra a leginkább szükség van; javítják a testtartást, erősítik a gerinc tartó izomzatát és ízületbarát módon formálják az alakot. Kis létszámú, 2-7 fős órákkal, különös figyelemmel találkozhatnak a látogatók és olyan oktatóval, aki elkötelezett a sérv prevenció mellett. Gerinctréningre 5%, kismamatornára 10 %, senior tornára 24 % kedvezményt biztosítanak.",
+    "coords": {
+      "lat": 47.507156,
+      "lng": 19.03383
+    }
+  },
+  {
+    "id": "fogtechnika-tothne-huvos-katalin-fogtechnikus-mester",
+    "name": "Fogtechnika – Tóthné Hűvös Katalin fogtechnikus mester",
+    "categories": [
+      "Szolgáltatás",
+      "Fogászat"
+    ],
+    "address": "1013 Budapest Krisztina krt. 51. Fszt 1.",
+    "service": "Fogtechnika",
+    "discount": "10%",
+    "phone": "06-30-2223046",
+    "email": "kati.huvos@gmail.com",
+    "description": "Fogsorok, hidak készítése és javítása soron kívül. Mozgáskorlátozott személyekhez házhoz megyünk! Hétvégi ügyelet! A szolgáltatásainkhoz a fogászati háttér biztosított.",
+    "coords": {
+      "lat": 47.498355,
+      "lng": 19.028375
+    }
+  },
+  {
+    "id": "foorseg-kavehaz",
+    "name": "Főőrség Kávéház",
+    "categories": [
+      "Étterem"
+    ],
+    "address": "1014 Budapest Szent György u. 2. (Hunyadi Udvar)",
+    "service": "étterem",
+    "discount": "10%",
+    "phone": "36305536126",
+    "email": "info@foorseg.hu",
+    "description": "Főőrség Kávéház",
+    "coords": {
+      "lat": 47.496096,
+      "lng": 19.039798
+    }
+  },
+  {
+    "id": "gelateria-no-7",
+    "name": "Gelateria No. 7",
+    "categories": [
+      "Vendéglátás"
+    ],
+    "address": "1014 Budapest Szentháromság utca 7.",
+    "service": "Kézműves fagylaltozó",
+    "discount": "10%",
+    "phone": "+ 36 1 400 6333",
+    "email": "gelateria7@outlook.com",
+    "coords": {
+      "lat": 47.501269,
+      "lng": 19.032904
+    }
+  },
+  {
+    "id": "hagyomanyok-haza",
+    "name": "Hagyományok Háza",
+    "categories": [
+      "Kultúra"
+    ],
+    "address": "1011 Budapest Corvin tér 8.",
+    "service": "Népművészet",
+    "discount": "25%",
+    "phone": "+36 1 225 6000",
+    "email": "hhinfo@hagyomanyokhaza.hu",
+    "web": "www.hagyomanyokhaza.hu",
+    "description": "A Hagyományok Háza küldetése a Kárpát-medence népi kultúrájának a továbbéltetése. Szervezésében a Magyar Állami Népi Együttes illetve más magyarországi és határon túli néptáncegyüttesek előadásai, koncertek, gyermekprogramok, akkreditált képzések és képzőművészeti szakkörök zajlanak. A Magyar Népi Iparművészeti Múzeum időszaki kiállításain pedig a legkiválóbb mesterek munkái láthatók.",
+    "coords": {
+      "lat": 47.503087,
+      "lng": 19.038179
+    }
+  },
+  {
+    "id": "halaszbastya",
+    "name": "Halászbástya",
+    "categories": [
+      "Turizmus"
+    ],
+    "address": "1014 Budapest Várnegyed",
+    "discount": "100%",
+    "description": "A Kerületkártyával rendelkezők ingyen látogathatják.",
+    "coords": {
+      "lat": 47.501946,
+      "lng": 19.032549
+    }
+  },
+  {
+    "id": "halaszbastya-etterem",
+    "name": "Halászbástya Étterem",
+    "categories": [
+      "Étterem",
+      "Vendéglátás"
+    ],
+    "address": "1014 Budapest Halászbástya északi híradástorony",
+    "service": "Halászbástya Étterem",
+    "discount": "15%",
+    "email": "info@halaszbastya.eu",
+    "coords": {
+      "lat": 47.502305,
+      "lng": 19.0347
+    }
+  },
+  {
+    "id": "hermit-enterieur-kft",
+    "name": "Hermit Enterieur Kft",
+    "categories": [
+      "Ajándék",
+      "Óra, ékszer, antik"
+    ],
+    "address": "1014 Budapest Országház u. 2",
+    "service": "Óra, ékszer, antik tárgyak vásárlása eladása",
+    "discount": "20%",
+    "phone": "+36 1 375 0480",
+    "email": "info@enterieurantik.hu",
+    "web": "www.enterieurantik.hu",
+    "description": "Óra, ékszer, antik tárgyak felvásárlása és eladása 20 éve a Budai Várban.",
+    "coords": {
+      "lat": 47.50164,
+      "lng": 19.032812
+    }
+  },
+  {
+    "id": "horgasztanya-vendeglo",
+    "name": "Horgásztanya Vendéglő",
+    "categories": [
+      "Étterem"
+    ],
+    "address": "1011 Budapest Fő u. 27.",
+    "discount": "10%",
+    "phone": "+36-1/2123780",
+    "email": "foglalas@horgasztanyavendeglo.hu",
+    "web": "https://horgasztanyavendeglo.hu/",
+    "coords": {
+      "lat": 47.502167,
+      "lng": 19.039126
+    }
+  },
+  {
+    "id": "ildiko-konyhaja-kft",
+    "name": "Ildikó Konyhája Kft",
+    "categories": [
+      "Étterem",
+      "Vendéglátás"
+    ],
+    "address": "1011 Budapest Fő u. 8.",
+    "service": "étterem",
+    "discount": "10%",
+    "phone": "+36 1 201 4772",
+    "email": "ildiko.vaczi@gmail.com",
+    "web": "www.ildiko-konyhaja.hu",
+    "description": "Hagyományos, házias magyar konyha a nagymamáink ízeivel, receptjeivel, piroskockás abrosz mellett. Kedves kiszolgálás, ár-érték aránynak megfelelő árakkal. Honlap: www.ildiko-konyhaja.hu",
+    "coords": {
+      "lat": 47.499525,
+      "lng": 19.039666
+    }
+  },
+  {
+    "id": "interlex-communications-kft",
+    "name": "INTERLEX Communications Kft.",
+    "categories": [
+      "Szolgáltatás"
+    ],
+    "address": "1013 Budapest Attila út 33.",
+    "service": "fordítás, tolmácsolás, műsorvezetés, rendezvényszervezés",
+    "discount": "20%",
+    "phone": "+36-70/38-30-301",
+    "email": "office@INTERLEX.hu",
+    "web": "www.INTERLEX.hu",
+    "coords": {
+      "lat": 47.495031,
+      "lng": 19.037189
+    }
+  },
+  {
+    "id": "isolabello-kavezo-es-bar",
+    "name": "Isolabello kávézó és bár",
+    "categories": [
+      "Étterem"
+    ],
+    "address": "1011 Budapest Iskola u. 36.",
+    "service": "étterem",
+    "discount": "10%",
+    "phone": "36306817782",
+    "email": "unkj@t-online.hu",
+    "description": "Isolabello kávézó és bár",
+    "coords": {
+      "lat": 47.505645,
+      "lng": 19.036805
+    }
+  },
+  {
+    "id": "jamie-oliver",
+    "name": "Jamie Oliver",
+    "categories": [
+      "Étterem"
+    ],
+    "address": "1014 Budapest Szentháromság u. 9-11",
+    "service": "étterem",
+    "discount": "10%",
+    "phone": "3612250022",
+    "email": "info@zsidai.com",
+    "description": "Jamie Olivers Italian",
+    "coords": {
+      "lat": 47.501134,
+      "lng": 19.032719
+    }
+  },
+  {
+    "id": "jozsef-attila-szinhaz-nonprofit-kft",
+    "name": "József Attila Színház Nonprofit Kft",
+    "categories": [
+      "Kultúra"
+    ],
+    "address": "1134 Budapest Váci út. 63.",
+    "service": "színházjegy vásárlás",
+    "discount": "10%",
+    "phone": "+36 1 270 7514",
+    "email": "szervezes@jozsefattilaszinhaz.hu",
+    "web": "www.jozsefattilaszinhaz.hu",
+    "description": "A József Attila Színház immáron hatvan éve nyújt tartalmas kikapcsolódást az egész családnak. Repertoárján minden műfaj képviselteti magát a drámától a musicalig, a komédiától a mesejátékig. Változatos műsorának köszönhetően a gyerekektől, a kamaszokon át a legidősebbekig mindenki megtalálhatja a kedvére való előadást.",
+    "coords": {
+      "lat": 47.531473,
+      "lng": 19.067649
+    }
+  },
+  {
+    "id": "kaiser-art-kft",
+    "name": "Kaiser Art Kft",
+    "categories": [
+      "Könyv",
+      "Ajándék",
+      "Fotó"
+    ],
+    "address": "1014 Budapest Úri u. 34.",
+    "service": "Fotógaléria-képek, könyvek, ajándéktárgyak",
+    "discount": "15%",
+    "phone": "+36 70 949 0180",
+    "description": "Kaiser Ottó fotógalériájában a Budai Várról, Budapestről találnak kisebb-nagyobb képeket, könyvet, ajándéktárgyat, de akár kávézni is tudnak az érdeklődők, akik a világ más városairól illetve tájairól keresnek dekorációt otthonuk vagy munkahelyük falára.",
+    "coords": {
+      "lat": 47.501169,
+      "lng": 19.032072
+    }
+  },
+  {
+    "id": "kave-pacza-paczaker-kft",
+    "name": "Kávé Pacza - Paczaker Kft.",
+    "categories": [
+      "Vendéglátás"
+    ],
+    "address": "1012 Budapest Várfok u. 15/b",
+    "service": "KÁVÉ PACZA",
+    "discount": "10%",
+    "phone": "+36-30-520-9953",
+    "email": "kavepacza@gmail.com",
+    "web": "www.facebook.com/paczacafe",
+    "description": "Pár lépésre a Széll Kálmán tértől, a Várfok utcában az \"Alkoholos filc\" helyén nyitott kis kávézó, reggeliző. A KÁVÉ PACZA igazi olasz kávéval, finom és egészséges ételekkel (friss francia péksütemény, szendvics, saláta, müzli, szendvicskrém), valamint figyelmes kiszolgálással várja a vendégeket.",
+    "coords": {
+      "lat": 47.506035,
+      "lng": 19.025346
+    }
+  },
+  {
+    "id": "kicsi-csango-etterem",
+    "name": "Kicsi Csángó Étterem",
+    "categories": [
+      "Étterem",
+      "Vendéglátás",
+      "Turizmus"
+    ],
+    "address": "1013 Budapest Alagút utca 1.",
+    "service": "Éttermi vendéglátás",
+    "phone": "+36 30 724 3676",
+    "description": "Mindennap más és más közkedvelt és elfeledett ételeket főzünk a teljes magyar nyelvterület vidékeiről. Várjuk kerület vendégeinket 0-24 óráig Szeretettel! A 10 %-os kedvezmény az üveges borokra vonatkozik.",
+    "coords": {
+      "lat": 47.497467,
+      "lng": 19.034282
+    }
+  },
+  {
+    "id": "kulturalis-programok-az-onkormanyzat-szervezeseben",
+    "name": "Kulturális programok az Önkormányzat szervezésében",
+    "categories": [
+      "Kultúra"
+    ],
+    "discount": "50%"
+  },
+  {
+    "id": "lanchid-gyogyszertar-vipa-kft",
+    "name": "Lánchíd Gyógyszertár - VIPA Kft.",
+    "categories": [
+      "Egészség"
+    ],
+    "address": "1011 Budapest Fő utca 12.",
+    "service": "GYÓGYSZERTÁR (gyógyszer kiskereskedelem)",
+    "discount": "10%",
+    "phone": "+36 1 7996080",
+    "email": "lanchidgyogyszertar@gmail.com",
+    "description": "Kedves vásárlóink részére a hét minden napján 10% kedvezményt nyújtunk minden recept nélkül kapható gyógyszerre és egyéb termékre.",
+    "coords": {
+      "lat": 47.500186,
+      "lng": 19.039446
+    }
+  },
+  {
+    "id": "lanchid-sorozo-etterem",
+    "name": "Lánchíd Söröző – Étterem",
+    "categories": [
+      "Vendéglátás",
+      "Turizmus"
+    ],
+    "address": "1011 Budapest Fő utca 4.",
+    "service": "Éttermi vendéglátás",
+    "discount": "10%",
+    "phone": "+36 1 214 3144",
+    "email": "lanchid.pub@gmail.com",
+    "web": "www.lanchidsorozo.hu",
+    "description": "1998 decemberében arról álmodoztunk, milyen legyen az a hely, ahol válogatott jazz, vagy rockzene mellett otthonos környezetben beszélgethetsz barátaiddal, szerelmeddel, üzletfeleiddel. Ahol mindig friss virág van az ablakban, ahol megismernek, mikor belépsz, ahol tudják, hogyan szereted a kávédat, milyen sört iszol, vagy éppen melyik a kedvenc asztalod, melyik a kedvenc lemezed. Reméljük, sikerült…",
+    "coords": {
+      "lat": 47.498919,
+      "lng": 19.040046
+    }
+  },
+  {
+    "id": "le-pierrot",
+    "name": "Le Pierrot",
+    "categories": [
+      "Étterem"
+    ],
+    "address": "1014 Budapest Fortuna u. 14.",
+    "service": "étterem",
+    "discount": "10%",
+    "phone": "36309922733",
+    "email": "info@zsidai.com",
+    "description": "Le Pierrot",
+    "coords": {
+      "lat": 47.503881,
+      "lng": 19.030935
+    }
+  },
+  {
+    "id": "litea-budai-kronika-konyvesbolt",
+    "name": "Litea - Budai Krónika Könyvesbolt",
+    "categories": [
+      "Könyv"
+    ],
+    "address": "1014 Budapest Hess András tér 3.",
+    "service": "Könyvesbolt",
+    "discount": "10%",
+    "coords": {
+      "lat": 47.503282,
+      "lng": 19.032611
+    }
+  },
+  {
+    "id": "logodi-latascentrum-trioptria-szemorvosi-kft",
+    "name": "Logodi Látáscentrum (Trioptria Szemorvosi Kft)",
+    "categories": [
+      "Optika",
+      "Szolgáltatás"
+    ],
+    "address": "1012. Budapest Tábor u.5",
+    "service": "Logodi Látáscentrum",
+    "discount": "10%",
+    "phone": "+36-1-612 5542",
+    "email": "info@logodi.hu",
+    "web": "www..logodi.hu",
+    "description": "szemüveg készítés, teljeskörű szemészeti vizsgálat , kedvezmény: a szemüveg árából 10%, a rendelési időben elsősegély, előzetes telefon egyeztetéssel",
+    "coords": {
+      "lat": 47.499667,
+      "lng": 19.031932
+    }
+  },
+  {
+    "id": "magyar-nemzeti-galeria",
+    "name": "Magyar Nemzeti Galéria",
+    "categories": [
+      "Kultúra"
+    ],
+    "address": "1014 Budapest Szent György tér 2.",
+    "service": "Múzeum , kiállítások",
+    "discount": "10%",
+    "description": "A magyarországi képzőművészet kialakulását és fejlődését bemutató legnagyobb közgyűjtemény. Állandó kiállításai átfogó képet adnak a magyar művészet történetéről a legkorábbi magyarországi emlékektől a kortárs műalkotásokig. Évente több alkalommal rendez időszaki kiállításokat is magyar és külföldi alkotók munkáiból. Honlap: www.mng.hu",
+    "coords": {
+      "lat": 47.496228,
+      "lng": 19.039773
+    }
+  },
+  {
+    "id": "maison-bistro-es-cafe-arany-hordo-vendeglo-kft",
+    "name": "Maison Bistro és Cafe – Arany Hordó Vendéglő Kft.",
+    "categories": [
+      "Vendéglátás",
+      "Turizmus"
+    ],
+    "address": "1014 Budapest Országház utca 17. és 25.",
+    "service": "Éttermi vendéglátás",
+    "discount": "10%",
+    "phone": "+36 1 405 49 80",
+    "email": "info@maisonbudapest.hu",
+    "web": "www.maisonbudapest.hu",
+    "description": "Budavárban az Országház utca 17. szám alatt található kis butik hotelünk éttermében a Maison Bistroban, és az Országház utca 25. alatt található Maison Cafeban 10 % kedvezményt biztosítunk a számla végösszegéből.",
+    "coords": {
+      "lat": 47.503658,
+      "lng": 19.030335
+    }
+  },
+  {
+    "id": "marischka",
+    "name": "Marischka",
+    "categories": [
+      "Étterem",
+      "Vendéglátás"
+    ],
+    "address": "1012 Budapest Attila út 99.",
+    "discount": "10%",
+    "phone": "+36 30 978 3858",
+    "email": "info@marischka.hu",
+    "web": "www.marischka.hu",
+    "description": "Egy bisztrót nyitottunk a Buda Várba feltekergő Bugát lépcső tövében, az Attila99loft földszintjén. A Marischka laza, zegzugos és isteniek az ételek! Magyar konyha, szikrázó koktélok, sikkes pezsgők és mosolygós pincérek az extravagáns, mégis barátságos belső térben és gyönyörű teraszon.",
+    "coords": {
+      "lat": 47.500817,
+      "lng": 19.029284
+    }
+  },
+  {
+    "id": "mezeskalacs-kavezo",
+    "name": "Mézeskalács Kávézó",
+    "categories": [
+      "Étterem",
+      "Vendéglátás"
+    ],
+    "address": "1023 Budapest Apostol u. 13/b",
+    "service": "Mézeskalács Kávézó",
+    "discount": "10%",
+    "phone": "+36-20-923-4808",
+    "email": "mezeskalacskavezo@gmail.com",
+    "description": "Frissen készült óriás melegszendvicset, különféle töltött lepényt és pizzát kínálunk, ami után kihagyhatatlan egy korsó Krusowice csapolt. Kínálatunkból válogathat magyar tájjelegü borokat, pálinkákat, jeges és forróitalokat. A finom rétesek, mézespuszcedli a remek olasz kávé mellé a legjobb választás a környéken.",
+    "coords": {
+      "lat": 47.517998,
+      "lng": 19.033697
+    }
+  },
+  {
+    "id": "mr-mrs-colombo-etterem-sorozo",
+    "name": "Mr§Mrs Colombo Étterem Söröző",
+    "categories": [
+      "Étterem"
+    ],
+    "address": "1013 Budapest Szarvas tér 1.",
+    "discount": "10%",
+    "phone": "+36-20/9990388",
+    "email": "zsabci@gmail.com",
+    "web": "https://www.facebook.com/Columboetterem/",
+    "coords": {
+      "lat": 47.492877,
+      "lng": 19.042429
+    }
+  },
+  {
+    "id": "muveszi-kepek-galeriaja",
+    "name": "Művészi képek Galériája",
+    "categories": [
+      "Kultúra"
+    ],
+    "address": "1014 Budapest Hajadon u. 2",
+    "service": "Művészi képek Galériája",
+    "discount": "5%",
+    "phone": "+36-30-216-2196",
+    "description": "Rézkarcok, olajfestmények, akvarell",
+    "coords": {
+      "lat": 47.500109,
+      "lng": 19.034351
+    }
+  },
+  {
+    "id": "muveszi-kepek-galeriaja-1014-budapest-hajadon-u-2",
+    "name": "Művészi Képek Galériája",
+    "categories": [
+      "Kultúra"
+    ],
+    "address": "1014 Budapest Hajadon u. 2.",
+    "service": "kultúra",
+    "discount": "5%",
+    "phone": "3612020523",
+    "description": "Művészi Képek Galériája",
+    "coords": {
+      "lat": 47.500109,
+      "lng": 19.034351
+    }
+  },
+  {
+    "id": "nekedterem-mo-kft",
+    "name": "Nekedterem Mo. Kft",
+    "categories": [
+      "Élelmiszer"
+    ],
+    "address": "1022 Budapest Alvinci út 36.",
+    "service": "Termelőtől az asztalra",
+    "discount": "5%",
+    "phone": "+36 20 422 7555",
+    "email": "info@nekedterem.hu",
+    "web": "nekedterem.hu",
+    "description": "Mit szólnál, ha házhoz jönne a bio piac, az adalékmentes lekvár, a sarki hentes, és Budapest egyik legjobb péke egyszerre? A NekedTerem pontosan ezt kínálja: minden kedden és pénteken az általad megadott címre szállítják Budapesten és az agglomerációban a rendelésed. Ennél jobbat?!",
+    "coords": {
+      "lat": 47.516214,
+      "lng": 19.016542
+    }
+  },
+  {
+    "id": "nemet-borgyogyaszati-intezet",
+    "name": "Német Börgyógyászati Intézet",
+    "categories": [
+      "Egészség",
+      "Szolgáltatás"
+    ],
+    "address": "1016 Budapest Zsolt utca 4",
+    "service": "Börgyógyászat. Súlypont: körömgomba lézeres kezelése",
+    "discount": "10%",
+    "phone": "+36-30-219-0-100",
+    "email": "info@nemetborgyogyaszat.hu",
+    "web": "www.nemetborgyogyaszat.hu",
+    "description": "A Német Börgyógyászati Intézet a Naphegyen valamennyi börbetegséggel fogadja betegeit. Súlypontja az általános börgyógyászat mellett (föleg jó - és rosszindulatú bördaganatok, az u.n. anyajegyek) csúcstechnikával, a nagyszámú lézer segítségével a körömgomba kezelése és az esztétikai börgyógyászat.",
+    "coords": {
+      "lat": 47.490012,
+      "lng": 19.032028
+    }
+  },
+  {
+    "id": "nemeth-attila-viraguzlet-i-kerulet",
+    "name": "Németh Attila Virágüzlet I. kerület",
+    "categories": [
+      "Virág"
+    ],
+    "address": "1013 Budapest Pauler utca 12.",
+    "service": "Dísznövény-kereskedés",
+    "discount": "10%",
+    "phone": "+ 36 30 412 2241",
+    "email": "info@attilanemethflorist.com",
+    "web": "attilanemethflorist.com",
+    "coords": {
+      "lat": 47.497848,
+      "lng": 19.031356
+    }
+  },
+  {
+    "id": "nyomozz-velunk-budan-es-pesten",
+    "name": "Nyomozz Velünk! - Budán és Pesten",
+    "categories": [
+      "Szolgáltatás"
+    ],
+    "address": "1014 Budapest Hess András tér 3.",
+    "service": "Kültéri városfelfedező, beltéri kincskereső és csapatépítő játékok mobilon",
+    "discount": "25%",
+    "phone": "36209441207",
+    "email": "hello@nyomozzvelunk.hu",
+    "web": "WWW.NYOMOZZVELUNK.HU",
+    "description": "Különleges, kiterjesztett valóság élményt nyújtó mobil applikáción futó szabadtéri nyomozós játék a budai Várban. A budavári játéknak két verziója létezik: 1.) A \"Mentsétek meg Erzsébet (Sissi) királynét!\" címet viselő játék felnőtt játékosoknak ajánlott, 2.) míg \"A királyné és a tolvaj szabólegény\" című játék meseszerű cselekménnyel íródott családi játék, 7-11 éves gyerekekkel játszható. A kerületi Kártya Program keretében nem csak a Várnegyedben játszódó, hanem bármely másik játékunk is 25% kedvezménnyel vásárolható meg.",
+    "coords": {
+      "lat": 47.503282,
+      "lng": 19.032611
+    }
+  },
+  {
+    "id": "pcmentor-szerviz-kft",
+    "name": "PCMENTOR SZERVIZ KFT",
+    "categories": [
+      "Informatika",
+      "Szolgáltatás"
+    ],
+    "address": "1015 Budapest Batthyány u. 10.",
+    "service": "számítógép és laptop szerviz",
+    "discount": "100%",
+    "phone": "+36 70 772 0103",
+    "email": "ugyfelszolgalat@pcmentor.hu",
+    "web": "www.pcmentor.hu",
+    "description": "A PCMENTOR Szerviz Kft. 100 %-os kedvezményt nyújt a számítógépek és laptopok bevizsgálására. Eddig 5000 elégedett ügyfél. Jól megközelíthető üzlet, ügyfélbarát kiszolgálás, 100% garancia, kiszállás.",
+    "coords": {
+      "lat": 47.506834,
+      "lng": 19.033967
+    }
+  },
+  {
+    "id": "pekmuhely-kft-vajda-jozsef",
+    "name": "Pékműhely Kft. - Vajda József",
+    "categories": [
+      "Szolgáltatás",
+      "Élelmiszer"
+    ],
+    "address": "1015 Budapest Batthyány u 24.",
+    "service": "Pékség",
+    "discount": "10%",
+    "phone": "+36 30 742 3045",
+    "email": "info@pekmuhely.hu",
+    "description": "2010-ben hoztuk létre családi pékségünket, hogy jó minőségű, finom és egészséges kenyereket készítsünk természetes alapanyagokból, felelevenítve nagyszüleink tudását és kenyér iránti tiszteletét.Igyekszünk megtalálni ember és természet között az egyensúlyt, hogy gyermekeinknek egy jobb világot tudjunk továbbadni. Sok szeretettel, Kata és Józsi",
+    "coords": {
+      "lat": 47.507032,
+      "lng": 19.0321
+    }
+  },
+  {
+    "id": "pest-buda-bistro-hotel",
+    "name": "Pest-Buda Bistro & Hotel",
+    "categories": [
+      "Étterem",
+      "Vendéglátás",
+      "Utazás"
+    ],
+    "address": "1014 Budapest Fortuna u. 3",
+    "service": "étterem, hotel",
+    "discount": "10%",
+    "phone": "3612250022",
+    "email": "info@zsidai.com",
+    "description": "Pest-Buda Bistro & Hotel",
+    "coords": {
+      "lat": 47.503323,
+      "lng": 19.032367
+    }
+  },
+  {
+    "id": "platan-grill-terasz",
+    "name": "Platán Grill Terasz",
+    "categories": [
+      "Étterem"
+    ],
+    "address": "1013 Budapest Döbrentei tér 2.",
+    "service": "étterem",
+    "discount": "5%",
+    "phone": "36706333378",
+    "email": "oboszs1975@gmai.com",
+    "description": "Platán Grill Terasz,",
+    "coords": {
+      "lat": 47.491466,
+      "lng": 19.045401
+    }
+  },
+  {
+    "id": "rajkai-espresso",
+    "name": "RAJKAI ESPRESSO",
+    "categories": [
+      "Vendéglátás"
+    ],
+    "address": "1011 Budapest Iskola utca 36.",
+    "service": "RAJKAI ESPRESSO – Kávézó/Reggeliző/Bár",
+    "discount": "10%",
+    "phone": "+36 30 681 7782",
+    "email": "rajkaiespresso@gmail.com",
+    "web": "www.facebook.com/rajkaiespresso",
+    "description": "Gyere és látogass el Víziváros legújabb kávézó-bárjába, ahol ötvözve van múlt, jelen és jövő. Fókuszban a specialty kávé, isteni reggelik, helyben készült szendvicsek és sütemények, kraft sörök, magyar borok és signature koktélok.",
+    "coords": {
+      "lat": 47.505645,
+      "lng": 19.036805
+    }
+  },
+  {
+    "id": "regi-idok-boltja-kft",
+    "name": "Régi Idők Boltja Kft",
+    "categories": [
+      "Ajándék"
+    ],
+    "address": "1014 Budapest Fortuna u. 5",
+    "service": "Ajándéktárgyak értékesítése",
+    "discount": "10%",
+    "phone": "+36 70 389 7773",
+    "email": "souvenirs.budapest@gmail.com",
+    "web": "www.souvenirsbudapest.com",
+    "description": "Az üzlet fő célja a magyar kézművesek és termelők népszerűsítése, kínálatuk között szerepelnel magyar élelmiszerek és számos kézműves termék, hungaricum is. Honlap: www.souvenirsbudapest.com",
+    "coords": {
+      "lat": 47.503432,
+      "lng": 19.032269
+    }
+  },
+  {
+    "id": "rex-immobilia-bt",
+    "name": "Rex Immobília Bt.",
+    "categories": [
+      "Szolgáltatás"
+    ],
+    "address": "1015 Budapest Ostrom utca 33./Széna tér 1/a",
+    "service": "Ingatlanközvetítés",
+    "discount": "10%",
+    "phone": "+3620/957-2767",
+    "email": "kulcsar@budaiingatlanok.hu",
+    "web": "www.budaiingatlanok.hu",
+    "description": "20 éve a kerületben működő ingatlanirodánk várja Önt! Elkötelezett Budaváriként, kiváló helyismerettel rendelkezünk, ha eladna, kiadna, vagy keres, jöjjön hozzánk!",
+    "coords": {
+      "lat": 47.507064,
+      "lng": 19.02731
+    }
+  },
+  {
+    "id": "riso-etterem-risoteria-kft",
+    "name": "Riso Étterem – Risoteria Kft.",
+    "categories": [
+      "Étterem",
+      "Vendéglátás",
+      "Turizmus"
+    ],
+    "address": "1012 Budapest Lovas út 41.",
+    "service": "Éttermi vendéglátás",
+    "discount": "10%",
+    "phone": "+36 70 383 1121",
+    "email": "info@riso.hu",
+    "web": "www.riso.hu",
+    "description": "A Riso Ristorante & Terrace esetében a ’Terrace’ szó nem hiába került bele az elnevezésbe, hiszen a vendégek valóban úgy érezhetik, hogy egy másik világba, idilli környezetbe csöppentek, elég helyet foglalni a buja zöld növényzettel körülölelt terasz asztalainál. A kerthelyiség szinteltolásos építészeti kialakítása, a felső részen helyet kapott grillkonyha, a kényelmesen és tágasan elhelyezett bútorzat és a minden igényt kielégítő gyermekjátszótér kellemes és egyben otthonos hangulatot teremt.",
+    "coords": {
+      "lat": 47.505728,
+      "lng": 19.028767
+    }
+  },
+  {
+    "id": "rudas-gyogyfurdo",
+    "name": "Rudas Gyógyfürdő",
+    "categories": [
+      "Fürdő"
+    ],
+    "address": "1013 Budapest Döbrentei tér 9.",
+    "service": "gyógyfürdő",
+    "discount": "10%",
+    "phone": "+36 1 356 1010",
+    "email": "rudas@spabudapest.hu",
+    "web": "www.rudasfurdo.hu",
+    "description": "A XVI. Században a török uralom idején alakult ki a mai fürdő központja. A termálfürdőt 1936-tól kizárólag férfiak látogathatták, de 2005 óta erre már a hölgyeknek is lehetőség nyílik a keddi és a hétvégi társas napokon. Az uszoda vízhőfoka egyedülállóan magas, 29 °C-os. 2014 őszén a fürdő egy exkluzív élményfürdő részleggel bővült. 10 % kedvezményt biztosítanak a napi belépők árából.",
+    "coords": {
+      "lat": 47.489066,
+      "lng": 19.0478
+    }
+  },
+  {
+    "id": "spring-med-konyvsarok",
+    "name": "Spring Med Könyvsarok",
+    "categories": [
+      "Könyv",
+      "Ajándék",
+      "Óra, ékszer, antik"
+    ],
+    "address": "1113 Budapest Fehérvári út 12.",
+    "service": "könyvkiadás, ismeretterjesztés",
+    "discount": "30%",
+    "phone": "+36 1 2792100/2232 mellék",
+    "email": "info@springmed.hu",
+    "web": "www.springmed.hu",
+    "description": "Egészségügyi ismeretterjesztő és orvosi könyvek kiadása és terjesztése a lakosság számára és külön orvosok, egészségügyi szakdolgozók számára.",
+    "coords": {
+      "lat": 47.475452,
+      "lng": 19.047261
+    }
+  },
+  {
+    "id": "srg-group-kft",
+    "name": "SRG Group Kft",
+    "categories": [
+      "Informatika",
+      "Szolgáltatás"
+    ],
+    "address": "1013 Budapest Attila út 17. fszt3.",
+    "service": "webfejlesztés és keresőmarketing",
+    "discount": "5%",
+    "phone": "+36 1 700 1499",
+    "email": "ceg@srg.hu",
+    "web": "www.srg.hu",
+    "description": "A webfejlesztés teljes ciklusát végigkövetik, először a stratégiát alakítják ki közösen az ügyféllel, majd a specifikációt határozzák meg. Tökéletesen ellenőrizhető design és programozás.",
+    "coords": {
+      "lat": 47.49318,
+      "lng": 19.041248
+    }
+  },
+  {
+    "id": "sunhill-bistro-skybar",
+    "name": "Sunhill Bistro & Skybar",
+    "categories": [
+      "Étterem"
+    ],
+    "address": "1016 Budapest Naphegy utca 67.",
+    "service": "étterem, bár",
+    "discount": "10%",
+    "phone": "+36 30 228 3580",
+    "email": "info@sunhillbistro.hu",
+    "web": "www.sunhillbistro.hu",
+    "description": "Alattunk a nyüzsgő Budapest, körülöttünk a Naphegy festői környezete. Mindkettőre páratlan kilátás nyílik teraszunkról, és ehhez hasonlóan igyekszünk kínálatunkkal is lenyűgözni vendégeinket. Szeretjük a várost, és szeretjük a gasztronómiát, ez köszön vissza nálunk minden apró részletben. Fine bistro étlapunk, saját cukrászdánk, nemzetközi borválasztékunk biztosítja az egyedülálló exkluzivitást. Legyen szó egy gazdag reggeliről, egy fontos üzleti ebédről vagy egy hangulatos vacsoráról. Pazar környezetben egész nap várjuk, a hetente változó étlapunkkal, a különleges gastro élményekre vágyókat.",
+    "coords": {
+      "lat": 47.491052,
+      "lng": 19.03764
+    }
+  },
+  {
+    "id": "tabani-gosser-etterem",
+    "name": "Tabáni Gösser Étterem",
+    "categories": [
+      "Étterem",
+      "Vendéglátás"
+    ],
+    "address": "1013 Budapest Attila őt 19",
+    "service": "Tabáni Gösser étterem",
+    "discount": "5%",
+    "phone": "+36-1-375-9482",
+    "email": "tabanigosser@gmail.com",
+    "web": "tabanigosser.eatbu.com",
+    "description": "Éttermünk a hangulatos Tabánban helyezkedik el, és várjuk kedves vendégeinket szeretettel!",
+    "coords": {
+      "lat": 47.49317,
+      "lng": 19.040977
+    }
+  },
+  {
+    "id": "tabani-kakas-etterem",
+    "name": "Tabáni Kakas Étterem",
+    "categories": [
+      "Étterem"
+    ],
+    "address": "1013 Budapest Attila út 27.",
+    "service": "Étterem",
+    "discount": "5%",
+    "phone": "36202380720",
+    "email": "tabanikakas17@gmail.com",
+    "description": "Tabáni Kakas Étterem",
+    "coords": {
+      "lat": 47.493629,
+      "lng": 19.039867
+    }
+  },
+  {
+    "id": "uj-castellum-kft",
+    "name": "Új Castellum Kft.",
+    "categories": [
+      "Szolgáltatás",
+      "Élelmiszer"
+    ],
+    "address": "1014 Budapest Úri utca 26-28.",
+    "service": "Képző- és iparművészeti üzlet",
+    "discount": "10%",
+    "phone": "+36 30 656 1213",
+    "description": "Üzletünkben egyedi képző- és iparművészeti tárgyak kaphatók, jelentős választékkal.",
+    "coords": {
+      "lat": 47.500839,
+      "lng": 19.032735
+    }
+  },
+  {
+    "id": "urban-food-kft",
+    "name": "Urban Food Kft",
+    "categories": [
+      "Vendéglátás",
+      "Szolgáltatás"
+    ],
+    "address": "1013 Budapest Attila út 27",
+    "service": "UrbanFood Közösségi iroda és Kávézó",
+    "discount": "10% a napijegyek árából.",
+    "phone": "+36 1 791 9350",
+    "email": "hello@urbanfood.hu",
+    "web": "www.urbanfood.hu",
+    "description": "Az UrbanFood közösségi iroda és kávézó a régi Tabáni Teázó helyén található. Csendes munka- és találkozóhely Buda szívében. Kávé, tea, házi-szörp, szendvicsek, sütemények, nyomtatási lehetőség és tárgyaló. Délután közösségi programok, workshop-ok és előadások. Terembérlés céges és családi eseményekhez.",
+    "coords": {
+      "lat": 47.493629,
+      "lng": 19.039867
+    }
+  },
+  {
+    "id": "uri-utcai-galeria-kft",
+    "name": "Úri utcai Galéria Kft.",
+    "categories": [
+      "Kultúra"
+    ],
+    "address": "1014 Budapest Úri utca 42",
+    "service": "Úri utcai Galéria Kft.",
+    "discount": "10%",
+    "phone": "+36-30-202-8281",
+    "email": "istvan.diveky@gmail.com",
+    "description": "\"Bonboniere\" Herendi porcelán szaküzlet",
+    "coords": {
+      "lat": 47.501543,
+      "lng": 19.031319
+    }
+  },
+  {
+    "id": "vagon-etterem",
+    "name": "Vagon Étterem",
+    "categories": [
+      "Étterem",
+      "Vendéglátás"
+    ],
+    "address": "1013 Budapest Vérmező",
+    "service": "Éttermi vendéglátás",
+    "discount": "15%",
+    "phone": "+36 30 333 1626",
+    "email": "info@vagonetterem.hu",
+    "web": "www.vagonetterem.hu",
+    "description": "Buda szívében, a Vérmezőn található a Vagon Étterem, egy a maga nemében páratlan kialakítású étterem és söröző, amely 1993 óta télen-nyáron várja régi és új vendégeit, házias ízvilágú, magyaros és nemzetközi ételeivel, figyelmes kiszolgálással és semmihez sem hasonlítható hangulatával. Vállalják születésnapok, céges rendezvények és gyerekzsúrok teljeskörű lebonyolítását.",
+    "coords": {
+      "lat": 47.50747,
+      "lng": 19.026621
+    }
+  },
+  {
+    "id": "vakvarju-varjuvar",
+    "name": "VakVarjú VarjúVár",
+    "categories": [
+      "Étterem",
+      "Vendéglátás"
+    ],
+    "address": "1013 Budapest Ybl Miklós tér 4.",
+    "service": "ÉTTERMI, MOZGÓ VENDÉGLÁTÁS",
+    "discount": "10%",
+    "phone": "+36 20 271 09 57",
+    "email": "varjuvar@vakvarju.com",
+    "web": "varjuvar.vakvarju.com",
+    "description": "Az Öntőház udvarán egy modern, játékos, a színekkel és formákkal bátran kísérletező, hatalmas üvegfelületeivel az étterem mellett húzódó várfalat megelevenítő különleges hely született, ahol a történelmi hagyományok és a modern megjelenés tökéletes harmóniát alkot nemcsak atmoszférában, hanem Parcsetich Ernő chef fogásaiban is. A falak közé hamisítatlan VakVarjús miliő költözött: a VarjúVár nemcsak egy étterem, hanem egy különleges találkozóhely, ahol lenyűgöző panoráma, a múlt és jelen találkozása, valamint igazi VakVarjús vendégszeretet várja a betérőket.",
+    "coords": {
+      "lat": 47.493602,
+      "lng": 19.043777
+    }
+  },
+  {
+    "id": "vari-muterem-galeria-kft",
+    "name": "Vári Műterem Galéria Kft.",
+    "categories": [
+      "Kultúra",
+      "Fotó"
+    ],
+    "address": "1014 Budapest Úri utca 42",
+    "service": "Vári Műterem Galéria Kft.",
+    "discount": "10%",
+    "phone": "+36-30-202-8281",
+    "email": "istavn.diveky@gmail.com",
+    "web": "muteremgaleria.hu",
+    "description": "Kornis György és más kortárs művészek bemutatóhelye",
+    "coords": {
+      "lat": 47.501543,
+      "lng": 19.031319
+    }
+  },
+  {
+    "id": "vendeglatas-pub",
+    "name": "Vendéglátás Pub",
+    "categories": [
+      "Vendéglátás"
+    ],
+    "address": "1011 Budapest Batthyány tér 4.",
+    "discount": "10%",
+    "email": "livikft@gmail.com",
+    "coords": {
+      "lat": 47.506476,
+      "lng": 19.038
+    }
+  },
+  {
+    "id": "vigado-etterem-es-sorozo",
+    "name": "Vigadó Étterem és Söröző",
+    "categories": [
+      "Étterem",
+      "Vendéglátás"
+    ],
+    "address": "1011 Budapest Markovits Iván 4.",
+    "discount": "10%",
+    "phone": "+36-1/214 9469",
+    "email": "info@vigado-etterem.hu",
+    "web": "http://vigado-etterem.hu/",
+    "coords": {
+      "lat": 47.50554,
+      "lng": 19.037308
+    }
+  },
+  {
+    "id": "vin-dent-dr-vindisch-kalman-fogorvos",
+    "name": "VIN-DENT - Dr. Vindisch Kálmán fogorvos",
+    "categories": [
+      "Szolgáltatás",
+      "Fogászat"
+    ],
+    "address": "1016 Budapest Zsolt u. 9.",
+    "service": "fogorvosi rendelő",
+    "discount": "10%",
+    "phone": "+3617894808",
+    "description": "Teljes körű fogászati járóbeteg-ellátás. Célunk a gondozás, ellenőrzés és a betegségek megelőzése. Profil: Konzerváló (fogmegtartó) fogászat, esztétikai fogászat. Teljes körű fogpótlás készítése, Implantológia, Dentalhigiénés kezelés, Professzionális fogfehérítés, Fogászati (intraorális) és panoráma (OP) röntgenfelvételek készítése",
+    "coords": {
+      "lat": 47.4908,
+      "lng": 19.031474
+    }
+  },
+  {
+    "id": "vince-kiado-kft",
+    "name": "Vince Kiadó Kft.",
+    "categories": [
+      "Könyv"
+    ],
+    "address": "1013 Budapest Krisztina krt. 34.",
+    "service": "könyvesbolt",
+    "discount": "10%",
+    "phone": "+36 1 375 7682",
+    "email": "krisztinabolt@vincekiado.hu",
+    "web": "www.vincekiado.hu",
+    "description": "A Vince Kiadó könyvesboltja a Krisztinaváros szívében, a Krisztina tér közvetlen szomszédságában várja kedves vásárlóit. Legyen szó szépirodalomról, gyerekkönyvekről, gasztronómiai kiadványokról, vagy éppen idegen nyelvű művészeti könyvekről.",
+    "coords": {
+      "lat": 47.49754,
+      "lng": 19.031052
+    }
+  },
+  {
+    "id": "viraguzlet-a-varban-molnar-ferencne-egyeni-vallalkozo",
+    "name": "Virágüzlet a Várban – Molnár Ferencné egyéni vállalkozó",
+    "categories": [
+      "Virág"
+    ],
+    "address": "1014 Budapest Hess András tér 1-3.",
+    "service": "Dísznövény-kereskedés",
+    "discount": "10%",
+    "phone": "+36 30 521 6390",
+    "description": "Professzionális és kedves kiszolgálás a hét minden napján, 1977 óta. Egyedi csokrokkal, friss vágott és cserepes virágokkal, gyönyörű növényekkel és más különlegességekkel várjuk Önt, kiszállítást is vállalunk. Nálunk nincs lehetetlen kérés, keressen minket bizalommal telefonon (+36 1 356 7964, +36 30 521 6390), e-mailben (viragahiltonban@googlemail.com) vagy látogasson el hozzánk a Hilton Budapest épületébe.",
+    "coords": {
+      "lat": 47.502664,
+      "lng": 19.033808
+    }
+  },
+  {
+    "id": "whitelab-health-stations-kft",
+    "name": "Whitelab Health Stations Kft.",
+    "categories": [
+      "Egészség"
+    ],
+    "address": "1013 Budapest Roham utca 3.",
+    "service": "Prémium laborszolgáltatások",
+    "discount": "10%",
+    "phone": "+36 1 809 9890",
+    "email": "ugyfelszolgalat@whitelab.hu",
+    "web": "https://whitelabpremium.hu/",
+    "description": "Magánrendelőnk a budai Vár lábánál, a Roham utcában várja pácienseit. Célunk egy olyan magánrendelő megnyitása volt, ahol a szakorvosi ellátás, a korszerű labordiagnosztika és a személyre szabott törődés találkozik. Egyszerű, átlátható és biztonságos utat kínálunk Önnek az egészségéhez – egy helyen, kényelmesen, modern mégis barátságos környezetben.",
+    "coords": {
+      "lat": 47.497785,
+      "lng": 19.032335
+    }
+  }
+]

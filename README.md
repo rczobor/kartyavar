@@ -1,0 +1,46 @@
+# Kerületkártya elfogadóhelyek
+
+A faster search, filter and map for the places that accept the Budapest I. district card.
+Unofficial; the data comes from
+https://keruletkartya.budavar.hu/elfogadohelyek/elfogadohelyek-listaja.
+
+## Develop
+
+    pnpm install
+    pnpm dev
+
+The map needs a public Mapbox token (it starts with `pk.`) in `.env.local`, which git ignores:
+
+    VITE_MAPBOX_TOKEN=pk.…
+
+The token ships to every visitor's browser, so restrict it to the site's address in the
+Mapbox account settings. Without a token the list still works and the map area says so.
+
+`pnpm test`, `pnpm typecheck` and `pnpm lint` are the checks.
+
+## Refresh the data
+
+    pnpm scrape
+
+Rewrites `src/data/places.json` (about a minute; one extra second per new address).
+
+- The run refuses to write if it finds far fewer places than last time, since that usually
+  means the source page is down or has changed. `pnpm scrape --force` overrides it.
+- `data/geocache.json` maps each address to its coordinates, so only new addresses are
+  looked up. It is also where a wrong or missing pin is fixed by hand: set
+  `{"lat": …, "lng": …}` for the address and rerun.
+- How the source site works is described at the top of `scripts/scrape.ts`.
+
+`.github/workflows/refresh-data.yml` runs the scrape every Monday and commits the result.
+It can also be started by hand from the repository's Actions tab.
+
+## Deploy
+
+The site is static files on Cloudflare Workers (`wrangler.jsonc`). Cloudflare builds and
+deploys on every push to `main`, including the weekly data commit.
+
+- Build command: `pnpm build`
+- Deploy command: `npx wrangler deploy`
+- Build variable: `VITE_MAPBOX_TOKEN`, the same public token as in `.env.local`
+
+Node comes from `.node-version` and pnpm from `packageManager` in `package.json`.

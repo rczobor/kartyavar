@@ -1,0 +1,322 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html>
+<head>
+    <title>Budavár</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-2">
+    <meta http-equiv="Content-Language" content="hu">
+    <meta http-equiv="Cache-Control" content="no-cache">
+    <meta http-equiv="expires" content="Thu, 19 Nov 1981 08:52:00 GMT">
+    <meta http-equiv="Pragma" content="no-cache">
+   
+<link rel="stylesheet" type="text/css" href="https://keruletkartya.budavar.hu/style/style.css"><link rel="stylesheet" type="text/css" href="https://keruletkartya.budavar.hu/style/demos.css"><link rel="stylesheet" type="text/css" href="https://keruletkartya.budavar.hu/style/themes/base/jquery.ui.all.css"><script src="https://keruletkartya.budavar.hu/js/jquery-3.1.0.min.js"></script><script>$(function() {
+$('div.check').click(function(e) 
+   { 
+   /*console.log($(this).attr('id'));
+   console.log($(this).attr('class'));*/
+    if($(this).hasClass('checked'))
+       {
+        $(this).removeClass('checked');
+       }
+       else
+       {
+       $(this).addClass('checked');
+       }
+   if($(this).attr('id')=='no')
+   {
+       $('#ferfi').removeClass('checked');
+   }
+   if($(this).attr('id')=='ferfi')
+   {
+        $('#no').removeClass('checked');
+   }
+   });
+$('div.menu li').click(function(e) 
+   { 
+   // console.log($(this).text());
+     var scrollPos = $(document).scrollTop();
+    console.log(scrollPos);
+    window.setTimeout(aa,100);
+    
+   });
+function aa()
+{
+
+var scrollPos = $(document).scrollTop();
+var ujpos=scrollPos-90;
+    console.log(scrollPos);
+    $(document).scrollTop(ujpos);
+    var scrollPos = $(document).scrollTop();
+    console.log(scrollPos);
+};
+$(window).scroll(function(){
+    var scrollPos = $(document).scrollTop();
+   // console.log(scrollPos);
+  /*  if(scrollPos>147)
+    {
+    $('.menu').addClass('fixed');
+    }
+    else
+    {
+    $('.menu').removeClass('fixed');
+    }*/
+    
+});
+
+ $( '#varos' ).autocomplete({
+            source: 'https://keruletkartya.budavar.hu/search.php?tipus=varos',
+            minLength: 2
+        }); 
+        $( '#szvaros' ).autocomplete({
+            source: 'https://keruletkartya.budavar.hu/search.php?tipus=varos',
+            minLength: 2
+        }); 
+        $( '#szulhely' ).autocomplete({
+            source: 'https://keruletkartya.budavar.hu/search.php?tipus=varos',
+            minLength: 2
+        });
+
+$( '#szul_d' ).datepicker();});</script><script src="https://keruletkartya.budavar.hu/js/jquery-1.7.2.js"></script><script src="https://keruletkartya.budavar.hu/js/web_alap.js"></script><script src="https://keruletkartya.budavar.hu/js/ui/jquery.ui.core.js"></script><script src="https://keruletkartya.budavar.hu/js/ui/jquery.ui.widget.js"></script><script src="https://keruletkartya.budavar.hu/js/ui/jquery.ui.mouse.js"></script><script src="https://keruletkartya.budavar.hu/js/ui/jquery.ui.button.js"></script><script src="https://keruletkartya.budavar.hu/js/ui/jquery.ui.draggable.js"></script><script src="https://keruletkartya.budavar.hu/js/ui/jquery.ui.dialog.js"></script><script src="https://keruletkartya.budavar.hu/js/ui/jquery.ui.position.js"></script><script src="https://keruletkartya.budavar.hu/js/varos_irsz_combo.js"></script><script src="https://keruletkartya.budavar.hu/js/ui/jquery.ui.autocomplete.js"></script><script src="https://keruletkartya.budavar.hu/js/ui/jquery.ui.datepicker.js"></script><script src="https://keruletkartya.budavar.hu/js/ui/i18n/jquery.ui.datepicker-hu.js"></script></head>
+<body leftmargin="0" topmargin="0" rightmargin="0" bottommargin="0" marginwidth="0" marginheight="0">
+
+
+
+        <!-- H E A D E R -->
+
+
+        <div class='header'>
+            <div class='wrapper' style='width:100%;padding-top:0px;height:160px;'>
+            <div class='fejlec' style='width:100%;'>
+            </div>
+            </div>
+            <div class='mmenu'>
+              
+             <div class='menu ' >
+                    <ul class='_wrapper'>
+                        <li  ><a href='https://keruletkartya.budavar.hu/.'><span>Főoldal</span></a></li><li  ><a href='https://keruletkartya.budavar.hu/a-kartya'><span>A kártya</span></a><ul >
+                                    <li class='levelThreeAlign big'><a href="https://keruletkartya.budavar.hu/a-kartya/kartyaigenyles" title="Kártyaigénylés" >Kártyaigénylés</a>  <ul> <li><a href="https://keruletkartya.budavar.hu/a-kartya/kartyaigenyles/szemelyes-igenyles" title="Személyes igénylés" >Személyes igénylés</a> </li> <li><a href="https://keruletkartya.budavar.hu/a-kartya/kartyaigenyles/online-igenyles" title="Online igénylés" >Online igénylés</a> </li></ul></li></ul></li><li class='active' ><a href='https://keruletkartya.budavar.hu/elfogadohelyek'><span>Elfogadóhelyek</span></a><ul >
+                            <li ><a href="https://keruletkartya.budavar.hu/elfogadohelyek/elfogadohelyek-listaja" title="Elfogadóhelyek listája" >Elfogadóhelyek listája</a>  </li>
+                            <li ><a href="https://keruletkartya.budavar.hu/elfogadohelyek/elfogadohelyek-csatlakozasa" title="Elfogadóhelyek csatlakozása" >Elfogadóhelyek csatlakozása</a>  </li></ul></li><li  ><a href='https://keruletkartya.budavar.hu/kapcsolat'><span>Kapcsolat</span></a><ul >
+                            <li ><a href="https://keruletkartya.budavar.hu/kapcsolat/hirlevelre-feliratkozas" title="Hírlevélre feliratkozás" >Hírlevélre feliratkozás</a>  </li></ul></li>
+                        
+                    </ul>
+             </div>
+            
+
+            </div>          
+        </div><div class='section'>
+
+            <div class='wrapper'>
+                            <div class='container'><table border='0' cellpadding='0' cellspacing='10' width='100%' >
+                    <tr>
+                        <td valign='top'  ><strong><span style="font-size:16px;">ELFOGAD&Oacute;HELYEK LIST&Aacute;JA</span></strong></td>
+                    </tr><tr>
+                        <td valign='top' class='szoveg' ><form name='elfogkeresform' id='elfogkeresform' method='post' >Keresés:<input type='text' id='elfogkeres' name='elfogkeres' class='input-text'> <input type='submit' class='button' value='Keresés'><input type='hidden' name='kcsopok' id='kcsopok' value=''></form></td>
+                    </tr><tr>
+                    <td valign='top' class='szoveg' > 
+                    <table border='0' cellpadding='0' cellspacing='0'>
+                    <tr>
+                        <td valign='top' class='szoveg' ><form name='elfoglistaform' id='elfoglistaform' method='post' ><table border='0' cellpadding='0' cellspacing='0'><tr><td class='szoveg'><input type='checkbox' name='elfogadohely_csop[4]' id='elfogadohely_csop[4]'  value='4'><font class="csop" >Étterem </font></td><td class='szoveg'><input type='checkbox' name='elfogadohely_csop[5]' id='elfogadohely_csop[5]'  value='5'><font class="csop" >Vendéglátás </font></td><td class='szoveg'><input type='checkbox' name='elfogadohely_csop[6]' id='elfogadohely_csop[6]'  value='6'><font class="csop" >Könyv </font></td><td class='szoveg'><input type='checkbox' name='elfogadohely_csop[7]' id='elfogadohely_csop[7]'  value='7'><font class="csop" >Ajándék </font></td><td class='szoveg'><input type='checkbox' name='elfogadohely_csop[8]' id='elfogadohely_csop[8]'  value='8'><font class="csop" >Óra, ékszer, antik </font></td><td class='szoveg'><input type='checkbox' name='elfogadohely_csop[9]' id='elfogadohely_csop[9]'  value='9'><font class="csop" >Fürdő </font></td></tr><tr><td class='szoveg'><input type='checkbox' name='elfogadohely_csop[10]' id='elfogadohely_csop[10]'  value='10'><font class="csop" >Optika </font></td><td class='szoveg'><input type='checkbox' name='elfogadohely_csop[11]' id='elfogadohely_csop[11]'  value='11'><font class="csop" >Virág </font></td><td class='szoveg'><input type='checkbox' name='elfogadohely_csop[12]' id='elfogadohely_csop[12]'  value='12'><font class="csop" >Utazás </font></td><td class='szoveg'><input type='checkbox' name='elfogadohely_csop[13]' id='elfogadohely_csop[13]'  value='13'><font class="csop" >Egészség </font></td><td class='szoveg'><input type='checkbox' name='elfogadohely_csop[14]' id='elfogadohely_csop[14]'  value='14'><font class="csop" >Kultúra </font></td><td class='szoveg'><input type='checkbox' name='elfogadohely_csop[15]' id='elfogadohely_csop[15]'  value='15'><font class="csop" >Informatika </font></td></tr><tr><td class='szoveg'><input type='checkbox' name='elfogadohely_csop[16]' id='elfogadohely_csop[16]'  value='16'><font class="csop" >Szolgáltatás </font></td><td class='szoveg'><input type='checkbox' name='elfogadohely_csop[17]' id='elfogadohely_csop[17]'  value='17'><font class="csop" >Fotó </font></td><td class='szoveg'><input type='checkbox' name='elfogadohely_csop[18]' id='elfogadohely_csop[18]'  value='18'><font class="csop" >Parkolás </font></td><td class='szoveg'><input type='checkbox' name='elfogadohely_csop[19]' id='elfogadohely_csop[19]'  value='19'><font class="csop" >Élelmiszer </font></td><td class='szoveg'><input type='checkbox' name='elfogadohely_csop[20]' id='elfogadohely_csop[20]'  value='20'><font class="csop" >Szépségápolás </font></td><td class='szoveg'><input type='checkbox' name='elfogadohely_csop[21]' id='elfogadohely_csop[21]'  value='21'><font class="csop" >Fogászat </font></td></tr><tr><td class='szoveg'><input type='checkbox' name='elfogadohely_csop[22]' id='elfogadohely_csop[22]'  value='22'><font class="csop" >Turizmus </font></td><td class='szoveg'><input type='checkbox' name='elfogadohely_csop[24]' id='elfogadohely_csop[24]'  value='24'><font class="csop" >árnyékolástechnika </font></td></table><br /><input type='button' onclick='keres();' class='button' value='Keresés'> <input type='hidden' name='csopok' id='csopok' value='4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,24'></form></td></tr>
+                    </table>
+                    </td>
+                    </tr>
+                    <tr>
+                        <td style='border-bottom:1px dotted #000000;' >&nbsp;</td>
+                    </tr>
+                    <tr><td>
+        <table border='0' width='100%' cellspacing='0' cellpadding='5px' style='margin-bottom: 15px;'></table><tr><td>
+        <table border='0' width='100%' cellspacing='0' cellpadding='5px' style='margin-bottom: 15px;'><tr style='background-color: #dedede'>
+                     <td class='szoveggg'><b>Spring Med Könyvsarok</b></td>
+                 </tr>
+                 <tr>
+                     <td class='szoveggg'>&nbsp;</td>
+                 </tr><tr>
+                     <td class='szovegg'>Cím: 1113 Budapest Fehérvári út 12.</td>
+                 </tr><tr>
+                     <td class='szovegg'>Szolgáltatás megnevezése: könyvkiadás, ismeretterjesztés</td>
+                 </tr><tr>
+                     <td class='szovegg'>Honlap: <a href='http://www.springmed.hu'>www.springmed.hu</a></td></tr><tr>
+                     <td class='szovegg'>Email: <a href='mailto:info@springmed.hu'>info@springmed.hu</a></td></tr><tr>
+                     <td class='szovegg'>Telefon: +36 1 2792100/2232 mellék</td>
+                 </tr><tr>
+                     <td class='szovegg'>Kedvezmény: 30%</td>
+                 </tr><tr>
+                     <td class='szovegg'>Egészségügyi ismeretterjesztő és orvosi könyvek kiadása és terjesztése a lakosság számára és külön orvosok, egészségügyi szakdolgozók számára.</td>
+                 </tr></table><tr><td>
+        <table border='0' width='100%' cellspacing='0' cellpadding='5px' style='margin-bottom: 15px;'><tr style='background-color: #dedede'>
+                     <td class='szoveggg'><b>Hermit Enterieur Kft</b></td>
+                 </tr>
+                 <tr>
+                     <td class='szoveggg'>&nbsp;</td>
+                 </tr><tr>
+                     <td class='szovegg'>Cím: 1014 Budapest Országház u. 2</td>
+                 </tr><tr>
+                     <td class='szovegg'>Szolgáltatás megnevezése: Óra, ékszer, antik tárgyak vásárlása eladása</td>
+                 </tr><tr>
+                     <td class='szovegg'>Honlap: <a href='http://www.enterieurantik.hu'>www.enterieurantik.hu</a></td></tr><tr>
+                     <td class='szovegg'>Email: <a href='mailto:info@enterieurantik.hu'>info@enterieurantik.hu</a></td></tr><tr>
+                     <td class='szovegg'>Telefon: +36 1 375 0480</td>
+                 </tr><tr>
+                     <td class='szovegg'>Kedvezmény: 20%</td>
+                 </tr><tr>
+                     <td class='szovegg'>Óra, ékszer, antik tárgyak felvásárlása és eladása 20 éve a Budai Várban.</td>
+                 </tr></table><tr><td>
+        <table border='0' width='100%' cellspacing='0' cellpadding='5px' style='margin-bottom: 15px;'><tr style='background-color: #dedede'>
+                     <td class='szoveggg'><b>Rudas Gyógyfürdő</b></td>
+                 </tr>
+                 <tr>
+                     <td class='szoveggg'>&nbsp;</td>
+                 </tr><tr>
+                     <td class='szovegg'>Cím: 1013 Budapest Döbrentei tér 9.</td>
+                 </tr><tr>
+                     <td class='szovegg'>Szolgáltatás megnevezése: gyógyfürdő</td>
+                 </tr><tr>
+                     <td class='szovegg'>Honlap: <a href='http://www.rudasfurdo.hu'>www.rudasfurdo.hu</a></td></tr><tr>
+                     <td class='szovegg'>Email: <a href='mailto:rudas@spabudapest.hu'>rudas@spabudapest.hu</a></td></tr><tr>
+                     <td class='szovegg'>Telefon: +36 1 356 1010</td>
+                 </tr><tr>
+                     <td class='szovegg'>Kedvezmény: 10%</td>
+                 </tr><tr>
+                     <td class='szovegg'>A XVI. Században a török uralom idején alakult ki a mai fürdő központja. A termálfürdőt 1936-tól kizárólag férfiak látogathatták, de 2005 óta erre már a hölgyeknek is lehetőség nyílik a keddi és a hétvégi társas napokon. Az uszoda vízhőfoka egyedülállóan magas, 29 °C-os. 2014 őszén a fürdő egy exkluzív élményfürdő részleggel bővült. 10 % kedvezményt biztosítanak a napi belépők árából.</td>
+                 </tr></table><tr><td>
+        <table border='0' width='100%' cellspacing='0' cellpadding='5px' style='margin-bottom: 15px;'><tr style='background-color: #dedede'>
+                     <td class='szoveggg'><b>Vagon Étterem</b></td>
+                 </tr>
+                 <tr>
+                     <td class='szoveggg'>&nbsp;</td>
+                 </tr><tr>
+                     <td class='szovegg'>Cím: 1013 Budapest Vérmező</td>
+                 </tr><tr>
+                     <td class='szovegg'>Szolgáltatás megnevezése: Éttermi vendéglátás</td>
+                 </tr><tr>
+                     <td class='szovegg'>Honlap: <a href='http://www.vagonetterem.hu'>www.vagonetterem.hu</a></td></tr><tr>
+                     <td class='szovegg'>Email: <a href='mailto:info@vagonetterem.hu'>info@vagonetterem.hu</a></td></tr><tr>
+                     <td class='szovegg'>Telefon: +36 30 333 1626</td>
+                 </tr><tr>
+                     <td class='szovegg'>Kedvezmény: 15%</td>
+                 </tr><tr>
+                     <td class='szovegg'>Buda szívében, a Vérmezőn található a Vagon Étterem, egy a maga nemében páratlan kialakítású étterem és söröző, amely 1993 óta télen-nyáron várja régi és új vendégeit, házias ízvilágú, magyaros és nemzetközi ételeivel, figyelmes kiszolgálással és semmihez sem hasonlítható hangulatával. Vállalják születésnapok, céges rendezvények és gyerekzsúrok teljeskörű lebonyolítását.</td>
+                 </tr></table><tr><td>
+        <table border='0' width='100%' cellspacing='0' cellpadding='5px' style='margin-bottom: 15px;'><tr style='background-color: #dedede'>
+                     <td class='szoveggg'><b>Budavári Rétesvár</b></td>
+                 </tr>
+                 <tr>
+                     <td class='szoveggg'>&nbsp;</td>
+                 </tr><tr>
+                     <td class='szovegg'>Cím: 1014 Budapest Balta köz 4.</td>
+                 </tr><tr>
+                     <td class='szovegg'>Szolgáltatás megnevezése: Vendéglátás</td>
+                 </tr><tr>
+                     <td class='szovegg'>Honlap: <a href='http://www.budavariretesvar.hu'>www.budavariretesvar.hu</a></td></tr><tr>
+                     <td class='szovegg'>Telefon: +36 70 408 8696</td>
+                 </tr><tr>
+                     <td class='szovegg'>Kedvezmény: 10%</td>
+                 </tr><tr>
+                     <td class='szovegg'>10 % kedvezményt biztosítanak minden, helyben készített termékre. Honlap: www.budavariretesvar.hu</td>
+                 </tr></table>
+    <script type='text/javascript'>  
+    function keres()
+    {
+        var ujt=new Array();
+        var csopok =document.getElementById('csopok').value;
+        var csoptomb=csopok.split(',');  
+        //alert(csoptomb.length);
+        var i=0;
+        for (index = 0; index < csoptomb.length; ++index) {
+        nev='elfogadohely_csop['+csoptomb[index]+']';
+        //alert(nev);
+        if(document.getElementById(nev).checked==true)
+        {
+           ujt[i]=csoptomb[index];
+           i++;
+        }
+        else
+        {
+            
+        }
+        }
+        //alert(ujt.join());
+        //alert('keres');
+        
+       // actionn='index.dw?mit=4&almenu_id=11&csopok='+ujt.join()+'&hol=Elfogadóhelyek listája';
+        document.getElementById('csopok').value=ujt.join();
+       // document.getElementById('elfoglistaform').action=actionn;
+        document.getElementById('elfoglistaform').submit();
+    } 
+    var infoWindows = new Object();
+$(function() {
+$('.lapoz').click(function(){
+             $('#lapozoldal').val($(this).attr('value'));
+             $('#elfoglapozform').submit();
+        });
+
+
+});
+function closeAllInfoWindows() {
+for (var i in infoWindows)
+    {
+        infoWindows[i].close();
+    }
+};
+function teszt(lat,lng,id)
+{
+closeAllInfoWindows();
+var newCoords = new google.maps.LatLng(lat, lng);
+var map = $('#map_canvas').gmap('get', 'map');
+$('#map_canvas').gmap('option', 'center', newCoords);
+$('#map_canvas').gmap('option', 'zoom', 15); 
+
+$('#map_canvas').gmap('find', 'markers', { }, function(marker) {
+    if(marker.id == id){
+    infoWindows[id].open(map, marker);
+    
+    }
+});
+
+$('#map_canvas').get(0).scrollIntoView();
+$('#map_canvas').gmap('refresh');
+};
+
+function lapoz(oldal) {
+$('#lapozoldal').val(oldal);
+$('#elfoglapozform').submit();
+};
+ </script>
+     </td></tr>
+    <tr>
+        <td align='center'><table align='center' border='0' style='background:#DADCDF;' cellpadding='0' cellspacing='0' ><tr><td height='1' colspan='22' bgcolor='#ffffff'></td></tr><tr valign='top' ><td bgcolor='#ffffff' width='1'></td><td valign='top' width='25' align='center'><b>1</b></td><td valign='top' width='25' align='center' class='lapoz' value='5'>2</td><td valign='top' width='25' align='center' class='lapoz' value='10'>3</td><td valign='top' width='25' align='center' class='lapoz' value='15'>4</td><td valign='top' width='25' align='center' class='lapoz' value='20'>5</td><td valign='top' width='25' align='center' class='lapoz' value='25'>6</td><td valign='top' width='25' align='center' class='lapoz' value='30'>7</td><td valign='top' width='25' align='center' class='lapoz' value='35'>8</td><td valign='top' width='25' align='center' class='lapoz' value='40'>9</td><td valign='top' width='25' align='center' class='lapoz' value='45'>10</td><td valign='top' width='25' align='center' class='lapoz' value='50'>11</td><td valign='top' width='25' align='center' class='lapoz' value='55'>12</td><td valign='top' width='25' align='center' class='lapoz' value='60'>13</td><td valign='top' width='25' align='center' class='lapoz' value='65'>14</td><td valign='top' width='25' align='center' class='lapoz' value='70'>15</td><td valign='top' width='25' align='center' class='lapoz' value='75'>16</td><td valign='top' width='25' align='center' class='lapoz' value='80'>17</td><td valign='top' width='25' align='center' class='lapoz' value='85'>18</td><td valign='top' width='25' align='center' class='lapoz' value='90'>19</td><td align='center' width='25' class='lapoz' value='5'>>></td><td bgcolor='#ffffff' width='1'></td></tr><tr><td height='1' colspan='22' bgcolor='#ffffff'></td></tr></table>
+        </td>
+    </tr></table><form name='elfoglapozform' id='elfoglapozform' method='post' >
+<input type='hidden' name='lapozkeres' id='lapozkeres' value=''>
+<input type='hidden' name='lapozcsopok' id='lapozcsopok' value=''>
+<input type='hidden' name='lapozoldal' id='lapozoldal' value=''>
+<input type='hidden' name='lapozas' id='lapozas' value='1'>
+ </form>    </div>
+           
+            </div>
+            </div>       <!-- F O O T E R -->
+
+        <div class='footer'>
+
+            <div class='wrapper'>
+
+                <div class='top'>
+                    <div class='logo'>
+                    </div>
+                    <div class='fszoveg'>
+                    <div class='szoveg'>A Budapest I. ker&uuml;let Budav&aacute;ri &Ouml;nkorm&aacute;nyzat I. Ker&uuml;let K&aacute;rtya programmal kapcsolatos inform&aacute;ci&oacute;kat &eacute;rhet el a k&ouml;vetkező pontokban. K&eacute;rj&uuml;k k&aacute;rtya ig&eacute;nyl&eacute;s előtt mindenk&eacute;pp olvass&aacute;k el t&aacute;j&eacute;koztat&oacute;nkat!!
+                    </div>
+                    
+                    <div class='szovegg'><a href="https://keruletkartya.budavar.hu/gyik">Gyik</a> | <a href="https://keruletkartya.budavar.hu/adatvedelem">Adatv&eacute;delem</a><br />
+<br />
+<br />
+<br />
+2017 Budav&aacute;ri &ouml;nkorm&aacute;nyzat<br />
+ugyfelszolgalat@budavar.hu
+                    </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+</body>
+</html>

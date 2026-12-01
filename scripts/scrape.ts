@@ -1,0 +1,214 @@
+// Refreshes src/data/places.json from the official acceptance-place list.
+// Usage: pnpm scrape [--force]
+//
+// How the source site works (as of 2026-11):
+//  - Plain PHP page; every action is a form POST to the same URL; responses are ISO-8859-2.
+//  - Paging:   lapozkeres=&lapozcsopok=<category id>&lapozoldal=<offset>&lapozas=1  (5 per page)
+//  - Category: elfogadohely_csop[<id>]=<id>&csopok=<id>                             (first page)
+//  - Entries print no category, so each category's list is fetched and entries are tagged by membership.
+//  - Entries have no coordinates, so addresses are geocoded with OpenStreetMap Nominatim.
+
+import { readFile, writeFile } from 'node:fs/promises'
+import { setTimeout as sleep } from 'node:timers/promises'
+import type { Coords, Place } from '../src/place.ts'
+import { parseCategories, parsePlaces, type ScrapedPlace } from './parse.ts'
+
+const SOURCE_URL = 'https://keruletkartya.budavar.hu/elfogadohelyek/elfogadohelyek-listaja'
+const USER_AGENT = 'keruletkartya-kereso/1.0 (personal project)'
+const PAGE_SIZE = 5
+const PLACES_FILE = new URL('../src/data/places.json', import.meta.url)
+const META_FILE = new URL('../src/data/meta.json', import.meta.url)
+// Address → coordinates. Doubles as the place for hand fixes: edit an entry and it sticks.
+const GEOCACHE_FILE = new URL('../data/geocache.json', import.meta.url)
+// A run that finds far fewer places than last time is more likely a broken or changed
+// source page than a real purge, so it must not replace good data.
+const MIN_KEPT_SHARE = 0.8
+
+const decoder = new TextDecoder('iso-8859-2')
+const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null
+const placeKey = (place: ScrapedPlace) => `${place.name}|${place.address ?? ''}`
+
+async function fetchList(form?: Record<string, string>): Promise<string> {
+  const response = await fetch(SOURCE_URL, {
+    method: form ? 'POST' : 'GET',
+    headers: { 'User-Agent': USER_AGENT },
+    body: form && new URLSearchParams(form),
+    signal: AbortSignal.timeout(30_000),
+  })
+  if (!response.ok) throw new Error(`Source site answered HTTP ${response.status}`)
+  return decoder.decode(await response.arrayBuffer())
+}
+
+async function fetchPlaces(categoryId = ''): Promise<ScrapedPlace[]> {
+  const places = new Map<string, ScrapedPlace>()
+  for (let offset = 0; ; offset += PAGE_SIZE) {
+    const form: Record<string, string> =
+      offset === 0 && categoryId
+        ? { [`elfogadohely_csop[${categoryId}]`]: categoryId, csopok: categoryId }
+        : { lapozkeres: '', lapozcsopok: categoryId, lapozoldal: String(offset), lapozas: '1' }
+    const page = parsePlaces(await fetchList(form))
+    const sizeBefore = places.size
+    for (const place of page) places.set(placeKey(place), place)
+    // Stop on the last page, and also if the site starts repeating itself.
+    if (page.length < PAGE_SIZE || places.size === sizeBefore) break
+    await sleep(250)
+  }
+  return [...places.values()]
+}
+
+// --- geocoding ---------------------------------------------------------------
+
+function cleanAddress(address: string): { postalcode: string; street: string } | null {
+  // Keep the first of several addresses and drop notes such as "(udvarban)" or a doorbell number.
+  const cleaned = address
+    .replace(/\(.*?\)/g, ' ')
+    .replace(/[–-]\s*\d+-es kapucsengő.*/, '')
+    .split('/')[0]
+    .split(/\s+és\s+/)[0]
+    .replace(/(^|\s)krt\.?(?=\s|$)/gi, '$1körút')
+    .replace(/(^|\s)rkp\.?(?=\s|$)/gi, '$1rakpart')
+    .replace(/(^|\s)u\.(?=\s|\d)/g, '$1utca ')
+    .replace(/(^|\s)őt(?=\s)/, '$1út')
+  const match = cleaned.match(/^(\d{4})\.?\s+Budapest,?\s+(.*?\d+(?:\/?[a-zA-Z])?)(?:\D|$)/)
+  const [, postalcode, street] = match ?? []
+  if (!postalcode || !street) return null
+  return { postalcode, street: street.replace(/\.$/, '').replace(/\s+/g, ' ').trim() }
+}
+
+async function nominatim(query: Record<string, string>): Promise<Coords | null> {
+  const params = new URLSearchParams({ format: 'jsonv2', limit: '1', countrycodes: 'hu', ...query })
+  const response = await fetch(`https://nominatim.openstreetmap.org/search?${params}`, {
+    headers: { 'User-Agent': USER_AGENT },
+    signal: AbortSignal.timeout(30_000),
+  })
+  await sleep(1100) // Nominatim's usage policy allows one request per second.
+  if (!response.ok) throw new Error(`Nominatim answered HTTP ${response.status}`)
+  const hits: unknown = await response.json()
+  const hit: unknown = Array.isArray(hits) ? hits[0] : undefined
+  if (!isRecord(hit)) return null
+  const lat = Number(hit.lat)
+  const lng = Number(hit.lon)
+  if (!Number.isFinite(lat) || !Number.isFinite(lng)) return null
+  return { lat: Number(lat.toFixed(6)), lng: Number(lng.toFixed(6)) }
+}
+
+/** Tries the structured address first, then looser forms. */
+async function geocode(address: string): Promise<Coords | null> {
+  const clean = cleanAddress(address)
+  return (
+    (clean && (await nominatim({ city: 'Budapest', ...clean }))) ||
+    (clean && (await nominatim({ city: 'Budapest', street: clean.street }))) ||
+    (await nominatim({ q: `${address.replace(/^\d{4}\.?\s*/, '')}, Budapest` }))
+  )
+}
+
+async function readJson(file: URL): Promise<unknown> {
+  try {
+    return JSON.parse(await readFile(file, 'utf8'))
+  } catch (error) {
+    // Only a missing file means "start empty"; a corrupt one must not be silently replaced.
+    if (isRecord(error) && error.code === 'ENOENT') return undefined
+    throw error
+  }
+}
+
+/** null marks an address Nominatim couldn't find, so it isn't asked again every run. */
+function toGeocache(json: unknown): Map<string, Coords | null> {
+  const cache = new Map<string, Coords | null>()
+  if (json === undefined) return cache
+  if (!isRecord(json)) throw new Error('data/geocache.json must be an object')
+  for (const [address, value] of Object.entries(json)) {
+    if (value === null) cache.set(address, null)
+    else if (isRecord(value) && typeof value.lat === 'number' && typeof value.lng === 'number')
+      cache.set(address, { lat: value.lat, lng: value.lng })
+    else throw new Error(`data/geocache.json: "${address}" must be null or {"lat": number, "lng": number}`)
+  }
+  return cache
+}
+
+// --- main --------------------------------------------------------------------
+
+const slug = (text: string) =>
+  text
+    .normalize('NFD')
+    .replace(/\p{M}/gu, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '')
+
+const force = process.argv.includes('--force')
+const previous = await readJson(PLACES_FILE)
+const previousCount = Array.isArray(previous) ? previous.length : 0
+const geocache = toGeocache(await readJson(GEOCACHE_FILE))
+
+const categories = parseCategories(await fetchList())
+if (!categories.length) throw new Error('No categories found: the source page layout has probably changed')
+
+console.log('Fetching the full list…')
+const collator = new Intl.Collator('hu')
+const scraped = (await fetchPlaces()).sort(
+  (a, b) => collator.compare(a.name, b.name) || collator.compare(a.address ?? '', b.address ?? ''),
+)
+if (!force && (scraped.length === 0 || scraped.length < previousCount * MIN_KEPT_SHARE)) {
+  throw new Error(
+    `Found ${scraped.length} places, down from ${previousCount}. Nothing was written; rerun with --force if this is real.`,
+  )
+}
+
+const categoriesByPlace = new Map<string, string[]>(scraped.map((place) => [placeKey(place), []]))
+for (const { id, label } of categories) {
+  const members = await fetchPlaces(id)
+  for (const member of members) categoriesByPlace.get(placeKey(member))?.push(label)
+  console.log(`  ${label}: ${members.length}`)
+}
+
+const ids = new Set<string>()
+const places: Place[] = []
+for (const place of scraped) {
+  const { name, address, service, discount, phone, email, web, description } = place
+
+  let id = slug(name)
+  if (ids.has(id)) id = slug(`${name} ${address ?? ''}`)
+  if (ids.has(id)) throw new Error(`Two places share the id "${id}"`)
+  ids.add(id)
+
+  if (address && !geocache.has(address)) {
+    try {
+      const coords = await geocode(address)
+      geocache.set(address, coords)
+      console.log(`  geocode ${coords ? 'ok  ' : 'MISS'} ${address}`)
+    } catch (error) {
+      // Left out of the cache so the next run tries again.
+      console.warn(`  geocode failed for ${address}:`, error)
+    }
+  }
+  const coords = (address && geocache.get(address)) || undefined
+
+  // Fixed key order keeps the JSON diff readable.
+  places.push({
+    id,
+    name,
+    categories: categoriesByPlace.get(placeKey(place)) ?? [],
+    address,
+    service,
+    discount,
+    phone,
+    email,
+    web,
+    description,
+    coords,
+  })
+}
+
+await writeFile(GEOCACHE_FILE, `${JSON.stringify(Object.fromEntries(geocache), null, 2)}\n`)
+await writeFile(PLACES_FILE, `${JSON.stringify(places, null, 2)}\n`)
+// Shown in the app's footer. It changes on every successful run, even when the places
+// don't, so the weekly job always has something to commit.
+await writeFile(META_FILE, `${JSON.stringify({ checkedAt: new Date().toISOString().slice(0, 10) }, null, 2)}\n`)
+
+const unmapped = places.filter((place) => place.address && !place.coords)
+console.log(`Wrote ${places.length} places, ${places.filter((place) => place.coords).length} with coordinates.`)
+if (unmapped.length) {
+  console.log('Not on the map (set lat/lng for the address in data/geocache.json and rerun):')
+  for (const place of unmapped) console.log(`  ${place.address}`)
+}

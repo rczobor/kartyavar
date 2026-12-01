@@ -1,0 +1,11 @@
+// Cloudflare Workers, serving only the built static files (no server code).
+{
+  "$schema": "https://unpkg.com/wrangler@latest/config-schema.json",
+  // Must match the Worker's name in the Cloudflare dashboard.
+  "name": "kartyavar",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  }
+}
