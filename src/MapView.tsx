@@ -74,6 +74,10 @@ const BASEMAP = {
 }
 
 const PLACE_LAYERS = ['dots', 'badges']
+/** Zoom from which badges show their place's name; further out there are too many to read.
+    Below the zoom a selection moves to, so picking a place also names its neighbours. Keep
+    it a whole number: the map only re-reads a label's text when crossing one. */
+const LABEL_ZOOM = 15
 const badgeId = (theme: ThemeName, family: Family) => `badge-${theme}-${family}`
 
 // Drawn at four times its size so the selected pin, shown larger, stays sharp on phones.
@@ -260,7 +264,27 @@ export function MapView({ ref, places, selected, onSelect, onLocate, dark, zoomB
           }}
         />
         {loaded && (
-          <Layer id="badges" type="symbol" layout={{ 'icon-image': badgeIcon, 'icon-padding': 4 }} />
+          // From street level each badge also carries the place's name, on whichever side has
+          // room. A name that would overlap something is dropped and its badge stays. The
+          // selected place is left to the layer below, or its name would be drawn twice.
+          <Layer
+            id="badges"
+            type="symbol"
+            filter={['!=', ['get', 'id'], selectedId]}
+            layout={{
+              'icon-image': badgeIcon,
+              'icon-padding': 4,
+              'text-field': ['step', ['zoom'], '', LABEL_ZOOM, ['get', 'name']],
+              'text-optional': true,
+              'text-font': ['DIN Pro Medium', 'Arial Unicode MS Regular'],
+              'text-size': 12,
+              'text-max-width': 8,
+              'text-variable-anchor': ['left', 'right', 'top', 'bottom'],
+              'text-radial-offset': 1.3,
+              'text-justify': 'auto',
+            }}
+            paint={{ 'text-color': theme.ink, 'text-halo-color': theme.ring, 'text-halo-width': 1.5 }}
+          />
         )}
         {loaded && (
           <Layer
