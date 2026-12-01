@@ -93,32 +93,47 @@ test('sorting by distance without location access explains itself and keeps the 
   await expect(sort(page)).toHaveValue('name')
 })
 
-test('the phone sheet expands for a search and resizes by its handle', async ({ page, isMobile }) => {
+test('the phone sheet expands for a search, resizes by its title and never closes', async ({ page, isMobile }) => {
   test.skip(!isMobile, 'On desktop the list is a side panel.')
   const handle = page.getByRole('button', { name: /^Lista (kisebbre|nagyobbra)$/ })
-  const top = async () => (await handle.boundingBox())?.y ?? NaN
+  const title = count(page, places.length)
+  const top = async () => (await title.boundingBox())?.y ?? NaN
+  const viewport = page.viewportSize()
+  if (!viewport) throw new Error('The page has no fixed size')
+  const dragTitleTo = async (y: number) => {
+    const box = await title.boundingBox()
+    if (!box) throw new Error('The title is not on screen')
+    const x = box.x + box.width / 2
+    await page.mouse.move(x, box.y + box.height / 2)
+    await page.mouse.down()
+    await page.mouse.move(x, y, { steps: 5 })
+    await page.mouse.up()
+  }
   const half = await top()
 
   await search(page).click()
   await expect(handle).toHaveAccessibleName('Lista kisebbre')
-  expect(await top()).toBeLessThan(half)
+  await expect.poll(top).toBeLessThan(half)
+
+  await title.tap()
+  await expect(handle).toHaveAccessibleName('Lista nagyobbra')
+  await expect.poll(top).toBe(half)
+
+  // Dragging to the bottom leaves only a strip, and from there the sheet must not close. The
+  // click that ends a drag must not count as a tap, which would open the sheet again.
+  for (let drag = 0; drag < 2; drag++) {
+    await dragTitleTo(viewport.height - 1)
+    await expect(handle).toHaveAttribute('aria-expanded', 'false')
+    await expect.poll(top).toBeGreaterThan(half)
+    await expect(title).toBeInViewport()
+  }
 
   await handle.click()
-  await expect(handle).toHaveAccessibleName('Lista nagyobbra')
-  expect(await top()).toBe(half)
+  await expect(handle).toHaveAttribute('aria-expanded', 'true')
+  await expect.poll(top).toBe(half)
 
-  // Dragging to the bottom leaves only a strip. The click that ends a drag must not count
-  // as a tap on the handle, which would open the sheet again.
-  const box = await handle.boundingBox()
-  const viewport = page.viewportSize()
-  if (!box || !viewport) throw new Error('The sheet handle is not on screen')
-  const x = box.x + box.width / 2
-  await page.mouse.move(x, box.y + box.height / 2)
-  await page.mouse.down()
-  await page.mouse.move(x, viewport.height - 40, { steps: 5 })
-  await page.mouse.up()
-  await expect(handle).toHaveAttribute('aria-expanded', 'false')
-  expect(await top()).toBeGreaterThan(half)
+  await handle.press('Enter')
+  await expect(handle).toHaveAccessibleName('Lista kisebbre')
 })
 
 test('coming back after a while loads a new version, but not under someone using the page', async ({ page }) => {

@@ -1,94 +1,104 @@
-import { type PointerEvent, type ReactNode, useRef, useState } from 'react'
+import { type ReactNode, useState } from 'react'
+import { Drawer, DrawerContent } from '@/components/ui/drawer.tsx'
 
-export type SheetState = 'peek' | 'half' | 'full'
-
-/** Height of the sheet at 'peek': the handle plus the summary row. */
+/** Height of the sheet at 'peek', above any home indicator: the handle plus the summary row. */
 export const PEEK_HEIGHT = 88
-/** The same in CSS, kept clear of the iPhone home indicator, which the installed app sits behind. */
-export const PEEK_BASIS = `calc(${PEEK_HEIGHT}px + env(safe-area-inset-bottom, 0px))`
 
-// 'full' asks for everything; the flex column shrinks it to what the search bar leaves.
-const BASIS: Record<SheetState, string> = { peek: PEEK_BASIS, half: '50%', full: '100%' }
+// Base UI reads numbers up to 1 as a share of the screen and larger ones as pixels. 'full'
+// asks for everything; the sheet's own height stops it below the search bar.
+const SNAP_POINTS = { peek: PEEK_HEIGHT, half: 0.5, full: 1 }
+export type SheetState = keyof typeof SNAP_POINTS
+const STATES: SheetState[] = ['peek', 'half', 'full']
+const SNAP_POINT_LIST = STATES.map((state) => SNAP_POINTS[state])
 
 type Props = {
   state: SheetState
   onStateChange: (state: SheetState) => void
   /** False on desktop, where this is a plain side-panel section. */
   pullUp: boolean
+  /** The summary row. On phones all of it drags the sheet, and a tap resizes it. */
+  header: ReactNode
   children: ReactNode
 }
 
 /**
- * The list container. On phones it is a pull-up sheet with three resting heights.
- * Only the handle drags it, so scrolling the list never moves the sheet.
+ * The list container. On phones it is a drawer that never closes, with three resting heights.
+ * The header always drags it; the list does only when pulled down from its top.
  */
-export function Sheet({ state, onStateChange, pullUp, children }: Props) {
-  const sheetRef = useRef<HTMLElement>(null)
-  const drag = useRef<{ startY: number; startHeight: number; moved: boolean } | null>(null)
-  // The click that ends a drag is not a tap on the handle.
-  const dragJustEnded = useRef(false)
-  const [dragHeight, setDragHeight] = useState<number | null>(null)
+export function Sheet({ state, onStateChange, pullUp, header, children }: Props) {
+  // The drawer first renders at full height, to measure itself. Until it is in place it must
+  // not animate, or it would slide down when the page loads, and has no list, which would
+  // scroll to a shared place as if all of the sheet were in view.
+  const [placed, setPlaced] = useState(false)
 
-  const heightAt = (event: PointerEvent, from: { startY: number; startHeight: number }) =>
-    from.startHeight - (event.clientY - from.startY)
-
-  function onPointerDown(event: PointerEvent<HTMLButtonElement>) {
-    if (!sheetRef.current) return
-    event.currentTarget.setPointerCapture(event.pointerId)
-    dragJustEnded.current = false
-    drag.current = { startY: event.clientY, startHeight: sheetRef.current.offsetHeight, moved: false }
+  if (!pullUp) {
+    return (
+      <section className="flex min-h-0 flex-1 flex-col">
+        {header}
+        {children}
+      </section>
+    )
   }
-
-  function onPointerMove(event: PointerEvent) {
-    const current = drag.current
-    if (!current) return
-    if (Math.abs(event.clientY - current.startY) > 6) current.moved = true
-    if (current.moved) setDragHeight(Math.max(PEEK_HEIGHT / 2, heightAt(event, current)))
-  }
-
-  function onPointerUp(event: PointerEvent) {
-    const current = drag.current
-    const available = sheetRef.current?.parentElement?.clientHeight
-    drag.current = null
-    setDragHeight(null)
-    if (!current?.moved || !available) return
-    dragJustEnded.current = true
-    const share = heightAt(event, current) / available
-    onStateChange(share < 0.3 ? 'peek' : share < 0.68 ? 'half' : 'full')
-  }
-
-  function onHandleClick() {
-    if (dragJustEnded.current) dragJustEnded.current = false
-    else onStateChange(state === 'half' ? 'full' : 'half')
-  }
-
-  if (!pullUp) return <section className="flex min-h-0 flex-1 flex-col">{children}</section>
 
   return (
-    <section
-      ref={sheetRef}
-      style={{ flexBasis: dragHeight ?? BASIS[state] }}
-      className={`pointer-events-auto mt-auto flex min-h-0 shrink flex-col rounded-t-3xl bg-surface shadow-[0_-1px_0_var(--line),0_-8px_24px_rgb(0_0_0/0.12)] ${
-        dragHeight === null ? 'transition-[flex-basis] duration-300 ease-out motion-reduce:transition-none' : ''
-      }`}
+    <Drawer
+      open
+      modal={false}
+      disablePointerDismissal
+      // Escape belongs to the search field and the sort menu. Android's back gesture also asks
+      // to close; left alone, Base UI answers by going to the first snap point, 'peek'.
+      onOpenChange={(_open, details) => {
+        if (details.reason === 'escape-key') details.cancel()
+      }}
+      onOpenChangeComplete={() => setPlaced(true)}
+      snapPoints={SNAP_POINT_LIST}
+      // One flick moves one step, so a quick swipe down from 'full' doesn't hide the list.
+      snapToSequentialPoints
+      snapPoint={SNAP_POINTS[state]}
+      onSnapPointChange={(snapPoint, details) => {
+        // null means the swipe would close the drawer; cancelling keeps it open.
+        if (snapPoint === null) details.cancel()
+        onStateChange(STATES.find((each) => SNAP_POINTS[each] === snapPoint) ?? 'peek')
+      }}
     >
-      <button
-        type="button"
-        aria-label={state === 'full' ? 'Lista kisebbre' : 'Lista nagyobbra'}
-        aria-expanded={state !== 'peek'}
-        className="flex h-9 w-full shrink-0 touch-none items-center justify-center"
-        onPointerDown={onPointerDown}
-        onPointerMove={onPointerMove}
-        onPointerUp={onPointerUp}
-        onPointerCancel={() => {
-          drag.current = null
-          setDragHeight(null)
-        }}
-        onClick={onHandleClick}
+      <DrawerContent
+        // It is always there, so it is part of the page rather than a dialog, and must not
+        // take the focus when the page loads.
+        role="region"
+        aria-label="Elfogadóhelyek"
+        initialFocus={false}
+        // The drawer slides instead of shrinking, so padding as tall as its hidden part keeps
+        // the end of the list reachable. A drag drops it, or the part pulled into view would
+        // be empty. 7.5rem is the search bar and the categories.
+        className={`pb-(--drawer-snap-point-offset) text-base shadow-[0_-1px_0_var(--line),0_-8px_24px_rgb(0_0_0/0.12)] select-auto data-swiping:pb-0 data-[swipe-axis=y]:[--drawer-content-max-height:calc(100dvh-7.5rem-env(safe-area-inset-top,0px)-env(safe-area-inset-bottom,0px))] data-[swipe-direction=down]:bottom-[env(safe-area-inset-bottom,0px)] data-[swipe-direction=down]:rounded-t-3xl data-[swipe-direction=down]:border-t-0 ${
+          placed ? 'transition-[transform,padding] duration-300 motion-reduce:transition-none' : 'transition-none'
+        }`}
+        header={
+          <div
+            className="shrink-0 cursor-grab touch-none select-none active:cursor-grabbing"
+            onClick={({ target }) => {
+              // The sort menu shares the row.
+              if (target instanceof Element && target.closest('label')) return
+              onStateChange(state === 'half' ? 'full' : 'half')
+            }}
+          >
+            {/* Its click reaches the row. Base UI never starts a mouse drag on a button, and
+                swallows mouse clicks everywhere else in the row, so a mouse clicks this and
+                drags the rest. Touch does both anywhere. */}
+            <button
+              type="button"
+              aria-label={state === 'full' ? 'Lista kisebbre' : 'Lista nagyobbra'}
+              aria-expanded={state !== 'peek'}
+              className="mx-auto flex h-9 w-16 items-center justify-center"
+            >
+              <span className="h-1.25 w-10 rounded-full bg-line" />
+            </button>
+            {header}
+          </div>
+        }
       >
-        <span className="h-1.25 w-10 rounded-full bg-line" />
-      </button>
-      {children}
-    </section>
+        {placed && children}
+      </DrawerContent>
+    </Drawer>
   )
 }

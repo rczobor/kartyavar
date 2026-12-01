@@ -23,6 +23,9 @@
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-line: var(--line);
+  /* The names shadcn's drawer uses. */
+  --color-popover: var(--surface);
+  --color-popover-foreground: var(--ink);
   --color-food: var(--food);
   --color-shop: var(--shop);
   --color-health: var(--health);

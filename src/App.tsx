@@ -17,7 +17,7 @@ import {
   sortPlaces,
   toStatus,
 } from './places.ts'
-import { PEEK_BASIS, PEEK_HEIGHT, Sheet, type SheetState } from './Sheet.tsx'
+import { PEEK_HEIGHT, Sheet, type SheetState } from './Sheet.tsx'
 
 const SOURCE_URL = 'https://keruletkartya.budavar.hu/elfogadohelyek/elfogadohelyek-listaja'
 const checkedAt = new Intl.DateTimeFormat('hu', { dateStyle: 'long', timeZone: 'UTC' }).format(
@@ -134,7 +134,7 @@ export default function App() {
       {/* isolate keeps the map's own z-indexed buttons underneath the panels drawn over it. */}
       <div
         className="absolute inset-0 isolate md:left-[26rem]"
-        style={{ '--map-bottom-inset': !desktop && sheet === 'peek' ? PEEK_BASIS : `${bottomInset}px` }}
+        style={{ '--map-bottom-inset': desktop ? '0px' : `calc(${bottomInset}px + env(safe-area-inset-bottom, 0px))` }}
       >
         <MapView
           ref={mapRef}
@@ -219,40 +219,46 @@ export default function App() {
           </div>
         </header>
 
-        <Sheet state={sheet} onStateChange={setSheet} pullUp={!desktop}>
-          <div className="flex shrink-0 items-center justify-between gap-3 pr-4 pb-3 pl-5 md:pt-3">
-            {/* The heading scales with the screen and phones drop the caret, so the two share
-                one line down to a 320px-wide phone. */}
-            <h2
-              className="font-display text-[clamp(1.125rem,5.6vw,1.5rem)] leading-8 font-bold tracking-tight whitespace-nowrap"
-              aria-live="polite"
-            >
-              {places.length} elfogadóhely
-            </h2>
-            <label className="relative flex shrink-0 items-center">
-              <span className="sr-only">Rendezés</span>
-              {/* 16px text on phones, or iOS zooms the page when the menu opens. */}
-              <select
-                value={sort}
-                onChange={(event) => {
-                  if (isSort(event.target.value)) changeSort(event.target.value)
-                }}
-                className="menu h-10 appearance-none items-center rounded-full border-0 bg-transparent pr-1 pl-7 text-base font-medium [field-sizing:content] md:pr-5 md:text-sm"
+        <Sheet
+          state={sheet}
+          onStateChange={setSheet}
+          pullUp={!desktop}
+          header={
+            <div className="flex shrink-0 items-center justify-between gap-3 pr-4 pb-3 pl-5 md:pt-3">
+              {/* The heading scales with the screen and phones drop the caret, so the two share
+                  one line down to a 320px-wide phone. */}
+              <h2
+                className="font-display text-[clamp(1.125rem,5.6vw,1.5rem)] leading-8 font-bold tracking-tight whitespace-nowrap"
+                aria-live="polite"
               >
-                {SORTS.map(({ value, label }) => (
-                  <option key={value} value={value}>
-                    {label}
-                  </option>
-                ))}
-              </select>
-              <ArrowsDownUp aria-hidden="true" className="pointer-events-none absolute left-1.5 size-4 text-muted" />
-              <CaretDown
-                aria-hidden="true"
-                weight="bold"
-                className="pointer-events-none absolute right-0 hidden size-3 md:block"
-              />
-            </label>
-          </div>
+                {places.length} elfogadóhely
+              </h2>
+              <label className="relative flex shrink-0 items-center">
+                <span className="sr-only">Rendezés</span>
+                {/* 16px text on phones, or iOS zooms the page when the menu opens. */}
+                <select
+                  value={sort}
+                  onChange={(event) => {
+                    if (isSort(event.target.value)) changeSort(event.target.value)
+                  }}
+                  className="menu h-10 appearance-none items-center rounded-full border-0 bg-transparent pr-1 pl-7 text-base font-medium [field-sizing:content] md:pr-5 md:text-sm"
+                >
+                  {SORTS.map(({ value, label }) => (
+                    <option key={value} value={value}>
+                      {label}
+                    </option>
+                  ))}
+                </select>
+                <ArrowsDownUp aria-hidden="true" className="pointer-events-none absolute left-1.5 size-4 text-muted" />
+                <CaretDown
+                  aria-hidden="true"
+                  weight="bold"
+                  className="pointer-events-none absolute right-0 hidden size-3 md:block"
+                />
+              </label>
+            </div>
+          }
+        >
           {locationDenied && (
             <p role="status" className="shrink-0 px-5 pb-2 text-sm text-muted">
               A távolság szerinti rendezéshez engedélyezd a helymeghatározást.
@@ -260,7 +266,7 @@ export default function App() {
           )}
           {/* relative: the rows' screen-reader-only labels are absolutely positioned, and without
               a positioned scroller they escape it and make the whole page scrollable. */}
-          <div className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain pb-[env(safe-area-inset-bottom,0px)]">
+          <div className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain">
             <PlaceList
               places={places}
               selectedId={selected?.id ?? null}
