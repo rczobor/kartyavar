@@ -97,41 +97,63 @@ jobs:
             Skip style, anything lint or the type checker catches, and guesses you could
             not confirm in the code. Reporting no problems is a good result.
 
+            A script turns your answer into comments and adds every heading, badge and
+            collapsed section, so write only the text of each field, in Markdown without
+            headings or <details>. Put code, package names and anything that starts with @
+            in backticks, so nobody is notified by accident.
+
             For each problem give:
 
             - priority: P0 for data loss, a security hole or an outage, P1 for a bug people
               will hit, P2 for an edge-case bug or a missing test for changed behaviour,
               P3 for something minor.
-            - title: one line that names the problem.
+            - category: the kind of problem.
+            - title: one short line that names the problem, with no full stop.
             - path and line: a line the diff adds or keeps, numbered as in the new file.
-            - body: two or three plain sentences in Markdown on what breaks, for whom and
-              when. Put longer reasoning in a <details> block with a blank line after
-              </summary>. If replacing exactly that one line fixes it, add a GitHub
-              suggestion block.
+            - body: two or three plain sentences on what breaks, for whom and when.
+            - evidence: the code path that proves it, with file and line references. Empty
+              if body already says it all.
+            - fix: the smallest correct fix. Empty if suggestion is the whole fix.
+            - suggestion: if replacing exactly that one line fixes it, the replacement code
+              with its indentation and no code fence. Otherwise empty.
 
             In summary, say in one or two sentences what the pull request does and how it
-            holds up, and name any earlier problem that is still open. In checked, list
-            briefly what you checked and found fine.
+            holds up. In still_open, list each earlier problem that is still in the code,
+            one line each with its file and line. In checked, list briefly what you checked
+            and found fine, one line each.
           SCHEMA: |
             {
               "type": "object",
               "additionalProperties": false,
-              "required": ["summary", "checked", "problems"],
+              "required": ["summary", "still_open", "checked", "problems"],
               "properties": {
                 "summary": { "type": "string" },
+                "still_open": { "type": "array", "items": { "type": "string" } },
                 "checked": { "type": "array", "items": { "type": "string" } },
                 "problems": {
                   "type": "array",
                   "items": {
                     "type": "object",
                     "additionalProperties": false,
-                    "required": ["priority", "title", "path", "line", "body"],
+                    "required": [
+                      "priority", "category", "title", "path", "line",
+                      "body", "evidence", "fix", "suggestion"
+                    ],
                     "properties": {
                       "priority": { "enum": ["P0", "P1", "P2", "P3"] },
+                      "category": {
+                        "enum": [
+                          "Bug", "Security", "Privacy", "Data", "Accessibility",
+                          "Interface", "Performance", "Operations", "Tests"
+                        ]
+                      },
                       "title": { "type": "string" },
                       "path": { "type": "string" },
                       "line": { "type": "integer" },
-                      "body": { "type": "string" }
+                      "body": { "type": "string" },
+                      "evidence": { "type": "string" },
+                      "fix": { "type": "string" },
+                      "suggestion": { "type": "string" }
                     }
                   }
                 }
