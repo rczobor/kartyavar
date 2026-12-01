@@ -47,12 +47,30 @@ export function filterPlaces(
   places: readonly IndexedPlace[],
   { query, categories }: { query: string; categories: ReadonlySet<string> },
 ): IndexedPlace[] {
-  const words = fold(query).split(/\s+/).filter(Boolean)
+  const words = queryWords(query)
   return places.filter(
     (place) =>
       words.every((word) => place.searchText.includes(word)) &&
       (categories.size === 0 || place.categories.some((category) => categories.has(category))),
   )
+}
+
+const queryWords = (query: string) => fold(query).split(/\s+/).filter(Boolean)
+
+/**
+ * Moves places whose name contains the whole search ahead of those found only through
+ * their description or address, keeping the order within each group. Search matches
+ * inside words, so "retes" also finds a description saying "keretes"; without this such
+ * a hit could outrank Rétesvár itself.
+ */
+export function nameMatchesFirst(places: readonly IndexedPlace[], query: string): IndexedPlace[] {
+  const words = queryWords(query)
+  if (words.length === 0) return [...places]
+  const inName = (place: IndexedPlace) => {
+    const name = fold(place.name)
+    return words.every((word) => name.includes(word))
+  }
+  return [...places.filter(inName), ...places.filter((place) => !inName(place))]
 }
 
 export function distanceKm(from: Coords, to: Coords): number {

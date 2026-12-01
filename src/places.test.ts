@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import type { Place } from './place.ts'
-import { discountPercent, distanceKm, filterPlaces, indexPlace, sortPlaces } from './places.ts'
+import { discountPercent, distanceKm, filterPlaces, indexPlace, nameMatchesFirst, sortPlaces } from './places.ts'
 
 const place = (fields: Partial<Place> & Pick<Place, 'name'>) =>
   indexPlace({ id: fields.name, categories: [], ...fields })
@@ -48,6 +48,19 @@ test('sorting puts places that cannot be ranked last', () => {
   assert.deepEqual(names(sortPlaces(places, 'discount', null)), ['Nagy', 'Kicsi', 'Nincs'])
   assert.deepEqual(names(sortPlaces(places, 'distance', { lat: 47.59, lng: 19.03 })), ['Nagy', 'Kicsi', 'Nincs'])
   assert.deepEqual(names(sortPlaces(places, 'name', null)), ['Kicsi', 'Nagy', 'Nincs'])
+})
+
+test('a search lists name matches before places found only through other text', () => {
+  const places = [
+    place({ name: 'Déli Optika', discount: '25%', description: 'Keretes és keret nélküli szemüvegek' }),
+    place({ name: 'Budavári Rétesvár', discount: '10%' }),
+    place({ name: 'Rétes Ház', discount: '5%' }),
+  ]
+  const byDiscount = sortPlaces(filterPlaces(places, { query: 'retes', categories: new Set() }), 'discount', null)
+  // The chosen order alone puts the optician first, because "keretes" contains "retes".
+  assert.deepEqual(names(byDiscount), ['Déli Optika', 'Budavári Rétesvár', 'Rétes Ház'])
+  assert.deepEqual(names(nameMatchesFirst(byDiscount, 'retes')), ['Budavári Rétesvár', 'Rétes Ház', 'Déli Optika'])
+  assert.deepEqual(names(nameMatchesFirst(byDiscount, '  ')), names(byDiscount))
 })
 
 test('distance is in kilometres', () => {
