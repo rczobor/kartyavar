@@ -22,8 +22,8 @@ const PLACES_FILE = new URL('../src/data/places.json', import.meta.url)
 const META_FILE = new URL('../src/data/meta.json', import.meta.url)
 // Address → coordinates as the geocoder found them, so only new addresses are looked up.
 const GEOCACHE_FILE = new URL('../data/geocache.json', import.meta.url)
-// Place id → hand corrections to what the source lists (pin, address, categories, website),
-// each with its reason. They win over the source and the geocoder, and living in their own
+// Place id → hand corrections to what the source lists (pin, address, categories, discount,
+// website), each with its reason. They win over the source and the geocoder, and living in their own
 // file means clearing the cache can't lose them.
 const PLACE_FIXES_FILE = new URL('../data/place-fixes.json', import.meta.url)
 // Ids of places someone has looked at and found in order. A place the source adds later is
@@ -202,7 +202,8 @@ for (const [index, place] of scraped.entries()) {
     categories: fix?.categories ?? categoriesByPlace.get(placeKey(place)) ?? [],
     address,
     service,
-    discount,
+    discount: fix?.discount ?? discount,
+    partialDiscount: fix?.partialDiscount,
     phone,
     email,
     // A fix may replace the link or, with null, drop it.

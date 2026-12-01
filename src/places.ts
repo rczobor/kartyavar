@@ -132,6 +132,9 @@ export function distanceKm(from: Coords, to: Coords): number {
 
 const collator = new Intl.Collator('hu')
 
+/** A big cut on one item must not outrank a smaller one on everything. */
+const discountRank = ({ partialDiscount, percent }: IndexedPlace) => (partialDiscount ? 0 : (percent ?? -1))
+
 /** Places that can't be ranked (no percentage, no coordinates) go last, then by name. */
 export function sortPlaces(places: readonly IndexedPlace[], sort: Sort, origin: Coords | null): IndexedPlace[] {
   const byName = (a: IndexedPlace, b: IndexedPlace) => collator.compare(a.name, b.name)
@@ -139,7 +142,7 @@ export function sortPlaces(places: readonly IndexedPlace[], sort: Sort, origin: 
     case 'name':
       return places.toSorted(byName)
     case 'discount':
-      return places.toSorted((a, b) => (b.percent ?? -1) - (a.percent ?? -1) || byName(a, b))
+      return places.toSorted((a, b) => discountRank(b) - discountRank(a) || byName(a, b))
     case 'distance': {
       if (!origin) return places.toSorted(byName)
       const distance = (place: IndexedPlace) => (place.coords ? distanceKm(origin, place.coords) : Infinity)

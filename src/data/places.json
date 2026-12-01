@@ -79,8 +79,8 @@
     "web": "https://noorbudapest.com",
     "description": "Autentikus Libanoni etterem az alagut bejaratanal.",
     "coords": {
-      "lat": 47.497012,
-      "lng": 19.034351
+      "lat": 47.497117,
+      "lng": 19.034526
     }
   },
   {
@@ -92,7 +92,8 @@
     ],
     "address": "1013 Budapest Krisztina tér 7.",
     "service": "Gyerekkönyvek ,játékok",
-    "discount": "15%",
+    "discount": "15% minden könyvre.",
+    "partialDiscount": true,
     "phone": "+ 36 1 796 8759",
     "description": "Gyermekkönyvek és játékok széles kínálatával várják a vásárlókat, minden könyvből 15 % kedvezményt biztosítanak.",
     "coords": {
@@ -131,8 +132,8 @@
     "web": "www.aranyszarvasetterem.hu",
     "description": "A Budai Vár aljában egyedi környezetben kiváló magyar ételekkel, hazai ízekkel és figyelmes kiszolgálással várjuk kedves vendégeinket.",
     "coords": {
-      "lat": 47.492877,
-      "lng": 19.042429
+      "lat": 47.492701,
+      "lng": 19.042645
     }
   },
   {
@@ -165,8 +166,8 @@
     "email": "saltbakerybudapest@gmail.com",
     "description": "A Hattyú utcai üzletünkben megtaláljátok a SALT Bakery kínálatunkat. Egy hangulatos, világos tér és a megszokott SALT Bakery ízek - reggelire, délutáni kávéra, vagy csak egy gyors péksütire beugorva.",
     "coords": {
-      "lat": 47.50725,
-      "lng": 19.031173
+      "lat": 47.507255,
+      "lng": 19.031313
     }
   },
   {
@@ -233,8 +234,8 @@
     "phone": "+36 30 659 5965",
     "description": "A \"sláger\" borok mellék beillesztjük a Borock kínálatába kicsi bormanufaktúrák különlegességeit is. Várjuk kerületi vásárlóinkat szeretettel!",
     "coords": {
-      "lat": 47.497012,
-      "lng": 19.034351
+      "lat": 47.497043,
+      "lng": 19.034216
     }
   },
   {
@@ -246,7 +247,8 @@
     ],
     "address": "1014 Budapest Balta köz 4.",
     "service": "Vendéglátás",
-    "discount": "10%",
+    "discount": "10% minden helyben készített termékre.",
+    "partialDiscount": true,
     "phone": "+36 70 408 8696",
     "web": "www.budavariretesvar.hu",
     "description": "10 % kedvezményt biztosítanak minden, helyben készített termékre. Honlap: www.budavariretesvar.hu",
@@ -284,8 +286,8 @@
     "email": "corvinpub@corvinpub.hu",
     "web": "https://www.corvinpub.hu/",
     "coords": {
-      "lat": 47.502954,
-      "lng": 19.038738
+      "lat": 47.503048,
+      "lng": 19.038726
     }
   },
   {
@@ -316,8 +318,8 @@
     "phone": "+36-20/2836959",
     "web": "www.coyotecoffee.hu",
     "coords": {
-      "lat": 47.50554,
-      "lng": 19.037308
+      "lat": 47.505653,
+      "lng": 19.03726
     }
   },
   {
@@ -401,16 +403,17 @@
       "Optika",
       "Szolgáltatás"
     ],
-    "address": "1012 Budapest Déli Pályaudvar Kerengő",
+    "address": "1123 Budapest Alkotás utca 1/a",
     "service": "Tisztán látás mestere: látásvizsgálat, szemüvegkészítés",
-    "discount": "25%",
+    "discount": "25% a komplett szemüvegkészítésre, 35% a multifokális lencsékre.",
+    "partialDiscount": true,
     "phone": "+36 1 201 8844",
     "email": "delioptika@gmail.com",
     "web": "www.delioptika.hu",
     "description": "HOYA személyre szabott multifokális és progresszív lencsék állandó kedvezménnyel. 1000 darabos optikai keret készlet, FABALA saját márkás, fa keretes szemüvegek, kontaktlencse, napszemüvegek, Egészségpénztár és SZÉP kártya elfogadóhely. 35 %-os kedvezmény a multifokális lencsékre és 25 %-os kedvezmény a komplett szemüvegkészítésre.",
     "coords": {
-      "lat": 47.499479,
-      "lng": 19.024876
+      "lat": 47.501011,
+      "lng": 19.023725
     }
   },
   {
@@ -422,13 +425,14 @@
     ],
     "address": "1013 Budapest Krisztina tér 3.",
     "service": "Éttermi vendéglátás",
-    "discount": "35%",
+    "discount": "35% a „Márai Kávéja” eszpresszó árából.",
+    "partialDiscount": true,
     "phone": "+36 1 225 1407",
     "web": "https://deryne.com",
     "description": "„Márai Kávéja”: espresso kávé árából 35% kedvezmény",
     "coords": {
-      "lat": 47.497459,
-      "lng": 19.03138
+      "lat": 47.497212,
+      "lng": 19.031647
     }
   },
   {
@@ -527,7 +531,8 @@
     ],
     "address": "1015 Budapest Batthyány utca 23. I. em. 6. (Mária tér) – 14-es kapucsengő",
     "service": "Gerinctréning, kismamatorna, senior torna",
-    "discount": "5-24%",
+    "discount": "5% gerinctréningre, 10% kismamatornára, 24% senior tornára.",
+    "partialDiscount": true,
     "phone": "+36 20 465 6033",
     "email": "studio@fitttorna.hu",
     "web": "www.fitttorna.hu",
@@ -667,8 +672,8 @@
     "email": "foglalas@horgasztanyavendeglo.hu",
     "web": "https://horgasztanyavendeglo.hu/",
     "coords": {
-      "lat": 47.502167,
-      "lng": 19.039126
+      "lat": 47.50205,
+      "lng": 19.039139
     }
   },
   {
@@ -686,8 +691,8 @@
     "web": "www.ildiko-konyhaja.hu",
     "description": "Hagyományos, házias magyar konyha a nagymamáink ízeivel, receptjeivel, piroskockás abrosz mellett. Kedves kiszolgálás, ár-érték aránynak megfelelő árakkal. Honlap: www.ildiko-konyhaja.hu",
     "coords": {
-      "lat": 47.499525,
-      "lng": 19.039666
+      "lat": 47.499628,
+      "lng": 19.039867
     }
   },
   {
@@ -770,11 +775,13 @@
     ],
     "address": "1013 Budapest Alagút utca 1.",
     "service": "Éttermi vendéglátás",
+    "discount": "10% az üveges borokra.",
+    "partialDiscount": true,
     "phone": "+36 30 724 3676",
     "description": "Mindennap más és más közkedvelt és elfeledett ételeket főzünk a teljes magyar nyelvterület vidékeiről. Várjuk kerület vendégeinket 0-24 óráig Szeretettel! A 10 %-os kedvezmény az üveges borokra vonatkozik.",
     "coords": {
-      "lat": 47.497467,
-      "lng": 19.034282
+      "lat": 47.497218,
+      "lng": 19.034013
     }
   },
   {
@@ -844,14 +851,15 @@
     ],
     "address": "1012. Budapest Tábor u.5",
     "service": "Logodi Látáscentrum",
-    "discount": "10%",
+    "discount": "10% a szemüveg árából.",
+    "partialDiscount": true,
     "phone": "+36-1-612 5542",
     "email": "info@logodi.hu",
     "web": "www.logodi.hu",
     "description": "szemüveg készítés, teljeskörű szemészeti vizsgálat , kedvezmény: a szemüveg árából 10%, a rendelési időben elsősegély, előzetes telefon egyeztetéssel",
     "coords": {
-      "lat": 47.499667,
-      "lng": 19.031932
+      "lat": 47.499558,
+      "lng": 19.031906
     }
   },
   {
@@ -902,8 +910,8 @@
     "web": "www.marischka.hu",
     "description": "Egy bisztrót nyitottunk a Buda Várba feltekergő Bugát lépcső tövében, az Attila99loft földszintjén. A Marischka laza, zegzugos és isteniek az ételek! Magyar konyha, szikrázó koktélok, sikkes pezsgők és mosolygós pincérek az extravagáns, mégis barátságos belső térben és gyönyörű teraszon.",
     "coords": {
-      "lat": 47.500817,
-      "lng": 19.029284
+      "lat": 47.50078,
+      "lng": 19.029153
     }
   },
   {
@@ -936,8 +944,8 @@
     "email": "zsabci@gmail.com",
     "web": "https://www.facebook.com/Columboetterem/",
     "coords": {
-      "lat": 47.492877,
-      "lng": 19.042429
+      "lat": 47.492687,
+      "lng": 19.042186
     }
   },
   {
@@ -1034,16 +1042,17 @@
       "Informatika",
       "Szolgáltatás"
     ],
-    "address": "1015 Budapest Batthyány u. 10.",
+    "address": "1011 Budapest Mária tér 3.",
     "service": "számítógép és laptop szerviz",
-    "discount": "100%",
+    "discount": "100% a számítógépek és laptopok bevizsgálására.",
+    "partialDiscount": true,
     "phone": "+36 70 772 0103",
     "email": "ugyfelszolgalat@pcmentor.hu",
     "web": "www.pcmentor.hu",
     "description": "A PCMENTOR Szerviz Kft. 100 %-os kedvezményt nyújt a számítógépek és laptopok bevizsgálására. Eddig 5000 elégedett ügyfél. Jól megközelíthető üzlet, ügyfélbarát kiszolgálás, 100% garancia, kiszállás.",
     "coords": {
-      "lat": 47.506834,
-      "lng": 19.033967
+      "lat": 47.506937,
+      "lng": 19.034536
     }
   },
   {
@@ -1182,7 +1191,8 @@
     ],
     "address": "1013 Budapest Döbrentei tér 9.",
     "service": "gyógyfürdő",
-    "discount": "10%",
+    "discount": "10% a napi belépők árából.",
+    "partialDiscount": true,
     "phone": "+36 1 356 1010",
     "email": "rudas@spabudapest.hu",
     "web": "www.rudasfurdo.hu",
@@ -1245,8 +1255,8 @@
     "web": "www.sunhillbistro.hu",
     "description": "Alattunk a nyüzsgő Budapest, körülöttünk a Naphegy festői környezete. Mindkettőre páratlan kilátás nyílik teraszunkról, és ehhez hasonlóan igyekszünk kínálatunkkal is lenyűgözni vendégeinket. Szeretjük a várost, és szeretjük a gasztronómiát, ez köszön vissza nálunk minden apró részletben. Fine bistro étlapunk, saját cukrászdánk, nemzetközi borválasztékunk biztosítja az egyedülálló exkluzivitást. Legyen szó egy gazdag reggeliről, egy fontos üzleti ebédről vagy egy hangulatos vacsoráról. Pazar környezetben egész nap várjuk, a hetente változó étlapunkkal, a különleges gastro élményekre vágyókat.",
     "coords": {
-      "lat": 47.491052,
-      "lng": 19.03764
+      "lat": 47.490861,
+      "lng": 19.038072
     }
   },
   {
@@ -1281,8 +1291,8 @@
     "email": "tabanikakas17@gmail.com",
     "description": "Tabáni Kakas Étterem",
     "coords": {
-      "lat": 47.493629,
-      "lng": 19.039867
+      "lat": 47.493428,
+      "lng": 19.03998
     }
   },
   {
@@ -1295,13 +1305,14 @@
     "address": "1013 Budapest Attila út 27",
     "service": "UrbanFood Közösségi iroda és Kávézó",
     "discount": "10% a napijegyek árából.",
+    "partialDiscount": true,
     "phone": "+36 1 791 9350",
     "email": "hello@urbanfood.hu",
     "web": "www.urbanfood.hu",
     "description": "Az UrbanFood közösségi iroda és kávézó a régi Tabáni Teázó helyén található. Csendes munka- és találkozóhely Buda szívében. Kávé, tea, házi-szörp, szendvicsek, sütemények, nyomtatási lehetőség és tárgyaló. Délután közösségi programok, workshop-ok és előadások. Terembérlés céges és családi eseményekhez.",
     "coords": {
-      "lat": 47.493629,
-      "lng": 19.039867
+      "lat": 47.493557,
+      "lng": 19.039637
     }
   },
   {
@@ -1389,8 +1400,8 @@
     "email": "info@vigado-etterem.hu",
     "web": "http://vigado-etterem.hu/",
     "coords": {
-      "lat": 47.50554,
-      "lng": 19.037308
+      "lat": 47.505653,
+      "lng": 19.037522
     }
   },
   {
@@ -1407,8 +1418,8 @@
     "web": "www.vincekiado.hu",
     "description": "A Vince Kiadó könyvesboltja a Krisztinaváros szívében, a Krisztina tér közvetlen szomszédságában várja kedves vásárlóit. Legyen szó szépirodalomról, gyerekkönyvekről, gasztronómiai kiadványokról, vagy éppen idegen nyelvű művészeti könyvekről.",
     "coords": {
-      "lat": 47.49754,
-      "lng": 19.031052
+      "lat": 47.497469,
+      "lng": 19.030954
     }
   },
   {

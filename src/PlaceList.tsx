@@ -164,9 +164,10 @@ export function PlaceList({ places, selectedId, onSelect, origin, onClearFilters
               </span>
               {/* Which places take the card is the point; the size of the discount comes second. */}
               <span className="flex shrink-0 flex-col items-end gap-0.5 tabular-nums">
-                {place.percent !== null && (
-                  <span className="text-sm font-semibold">
-                    {place.percent}%<span className="sr-only"> kedvezmény</span>
+                {(place.partialDiscount || place.percent !== null) && (
+                  <span className={place.partialDiscount ? 'text-xs text-muted' : 'text-sm font-semibold'}>
+                    {place.partialDiscount ? 'részleges' : `${place.percent}%`}
+                    <span className="sr-only"> kedvezmény</span>
                   </span>
                 )}
                 {distance && <span className="text-xs text-muted">{distance}</span>}

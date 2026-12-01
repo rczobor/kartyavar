@@ -11,12 +11,14 @@ test('reads each kind of correction and leaves the rest of the place alone', () 
       'vagon-etterem': { why: 'listed only as Vérmező', coords: { lat: 47.5011, lng: 19.025279 } },
       'egy-coach': { why: 'not a food shop', categories: ['Szolgáltatás'], web: 'https://example.hu' },
       'egy-kavezo': { why: 'wrong house number', address: '1013 Budapest Krisztina krt. 34.' },
+      'egy-etterem': { why: 'only in the description', discount: '10% az üveges borokra.', partialDiscount: true },
     },
     known,
   )
   expect(fixes.get('vagon-etterem')).toStrictEqual({ coords: { lat: 47.5011, lng: 19.025279 } })
   expect(fixes.get('egy-coach')).toStrictEqual({ categories: ['Szolgáltatás'], web: 'https://example.hu' })
   expect(fixes.get('egy-kavezo')).toStrictEqual({ address: '1013 Budapest Krisztina krt. 34.' })
+  expect(fixes.get('egy-etterem')).toStrictEqual({ discount: '10% az üveges borokra.', partialDiscount: true })
   expect(removed.size).toBe(0)
 })
 
@@ -78,6 +80,8 @@ test('refuses mistakes that would silently leave a wrong fact on the site', () =
   expect(read({ why: 'x', category: ['Élelmiszer'] })).toThrow(/unknown field "category"/)
   expect(read({ categories: ['Élelmiszer'] })).toThrow(/needs a "why"/)
   expect(read({ why: 'x', coords: { lat: '47.5', lng: 19 } })).toThrow(/needs "coords"/)
+  expect(read({ why: 'x', discount: 10 })).toThrow(/needs "discount"/)
+  expect(read({ why: 'x', partialDiscount: true })).toThrow(/needs "partialDiscount"/)
   expect(read({ why: 'x' })).toThrow(/corrects nothing/)
   expect(read({ why: 'x', remove: false })).toThrow(/needs "remove" as true/)
   expect(read({ why: 'x', unsure: 'yes' })).toThrow(/needs "unsure" as true/)

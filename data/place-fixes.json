@@ -116,8 +116,12 @@
     "unsure": true
   },
   "alagut-cafe-grill-kft": {
-    "why": "This is the company behind NOOR Budapest Lounge & Restaurant, open at Alagút u. 4. The listed website moved from noorbudapest.hu, which no longer exists, and the listed postcode has a digit too many.",
+    "why": "This is the company behind NOOR Budapest Lounge & Restaurant, open at Alagút u. 4. The listed website moved from noorbudapest.hu, which no longer exists, and the listed postcode has a digit too many. The pin is NOOR's own OpenStreetMap entry; the geocoder's was 18 m away, on the same spot as Borock's.",
     "address": "1013 Budapest Alagút utca 4.",
+    "coords": {
+      "lat": 47.497117,
+      "lng": 19.034526
+    },
     "web": "https://noorbudapest.com"
   },
   "arch-beans-kavemuvek": {
@@ -138,19 +142,177 @@
     "web": null
   },
   "deryne-bistro": {
-    "why": "The listed bistroderyne.com now redirects to a betting site. deryne.com is the restaurant's live site.",
-    "web": "https://deryne.com"
+    "why": "The listed bistroderyne.com now redirects to a betting site. deryne.com is the restaurant's live site. The discount covers only part of what the place sells, according to its own listing. The geocoder put the pin on the building next door, 34 m away; this is the bistro's own OpenStreetMap entry on the Roham utca corner, confirmed on Google Maps.",
+    "coords": {
+      "lat": 47.497212,
+      "lng": 19.031647
+    },
+    "web": "https://deryne.com",
+    "discount": "35% a „Márai Kávéja” eszpresszó árából.",
+    "partialDiscount": true
   },
   "logodi-latascentrum-trioptria-szemorvosi-kft": {
-    "why": "The official list has a doubled dot in the address (www..logodi.hu).",
-    "web": "www.logodi.hu"
+    "why": "The official list has a doubled dot in the address (www..logodi.hu). The discount covers only part of what the place sells, according to its own listing. The pin is the clinic's own OpenStreetMap entry, 12 m from the geocoder's.",
+    "coords": {
+      "lat": 47.499558,
+      "lng": 19.031906
+    },
+    "web": "www.logodi.hu",
+    "discount": "10% a szemüveg árából.",
+    "partialDiscount": true
   },
   "baltazar-boutique-hotel-es-etterem": {
     "why": "The official list has an email address in the website field.",
     "web": "https://baltazarbudapest.com"
   },
   "babo-bakes-kft": {
-    "why": "The listed shop.saltbudapest.com no longer resolves.",
+    "why": "The listed shop.saltbudapest.com no longer resolves. The pin is SALT Bakery's own OpenStreetMap entry, 11 m from the geocoder's.",
+    "coords": {
+      "lat": 47.507255,
+      "lng": 19.031313
+    },
     "web": null
+  },
+  "deli-optika": {
+    "why": "Listed only as 'Déli Pályaudvar Kerengő', which put the pin on the tracks. The shop is across the road in district XII (its own website and Google Maps, confirmed by a visit). The pin is the only optician on OpenStreetMap in that building, which fits the storefront on Street View; Google's pin is about 20 m too far south. The discount covers only part of what the place sells, according to its own listing.",
+    "address": "1123 Budapest Alkotás utca 1/a",
+    "coords": {
+      "lat": 47.501011,
+      "lng": 19.023725
+    },
+    "discount": "25% a komplett szemüvegkészítésre, 35% a multifokális lencsékre.",
+    "partialDiscount": true
+  },
+  "kicsi-csango-etterem": {
+    "why": "The geocoder landed in the building's Logodi utca wing, about 35 m away; this is the restaurant's own OpenStreetMap entry, on the street corner. The official list gives the discount only in the description.",
+    "discount": "10% az üveges borokra.",
+    "coords": {
+      "lat": 47.497218,
+      "lng": 19.034013
+    },
+    "partialDiscount": true
+  },
+  "pcmentor-szerviz-kft": {
+    "why": "The discount covers only part of what the place sells, according to its own listing. The official list says Batthyány u. 10, 44 m away. The company register (OPTEN), Árukereső and the shop's own OpenStreetMap entry all say Mária tér 3.",
+    "address": "1011 Budapest Mária tér 3.",
+    "coords": {
+      "lat": 47.506937,
+      "lng": 19.034536
+    },
+    "discount": "100% a számítógépek és laptopok bevizsgálására.",
+    "partialDiscount": true
+  },
+  "anno-mesebolt": {
+    "why": "The discount covers only part of what the place sells, according to its own listing.",
+    "discount": "15% minden könyvre.",
+    "partialDiscount": true
+  },
+  "rudas-gyogyfurdo": {
+    "why": "The discount covers only part of what the place sells, according to its own listing.",
+    "discount": "10% a napi belépők árából.",
+    "partialDiscount": true
+  },
+  "budavari-retesvar": {
+    "why": "The discount covers only part of what the place sells, according to its own listing.",
+    "discount": "10% minden helyben készített termékre.",
+    "partialDiscount": true
+  },
+  "fitt-torna-studio-fitt-studio-kft": {
+    "why": "The discount covers only part of what the place sells, according to its own listing.",
+    "discount": "5% gerinctréningre, 10% kismamatornára, 24% senior tornára.",
+    "partialDiscount": true
+  },
+  "urban-food-kft": {
+    "why": "The discount covers only part of what the place sells, according to its own listing. The geocoder gave the same point as for Tabáni Kakas, 19 m away; this is the café's own OpenStreetMap entry.",
+    "coords": {
+      "lat": 47.493557,
+      "lng": 19.039637
+    },
+    "discount": "10% a napijegyek árából.",
+    "partialDiscount": true
+  },
+  "aranyszarvas-etterem-safe-csoda-kft": {
+    "why": "The geocoder gave the same point as for Mr. és Mrs. Columbo, 25 m away; this is the restaurant's own OpenStreetMap entry.",
+    "coords": {
+      "lat": 47.492701,
+      "lng": 19.042645
+    }
+  },
+  "borock-borszakuzlet": {
+    "why": "The geocoder gave the same point as for NOOR, 11 m away; this is the shop's own OpenStreetMap entry.",
+    "coords": {
+      "lat": 47.497043,
+      "lng": 19.034216
+    }
+  },
+  "corvin-gastropub-etterem": {
+    "why": "The geocoder landed on the music shop next door, 10 m away; this is the pub's own OpenStreetMap entry.",
+    "coords": {
+      "lat": 47.503048,
+      "lng": 19.038726
+    }
+  },
+  "coyote-coffee-deli": {
+    "why": "The geocoder gave the same point as for Vigadó Étterem, 13 m away; this is the café's own OpenStreetMap entry.",
+    "coords": {
+      "lat": 47.505653,
+      "lng": 19.03726
+    }
+  },
+  "horgasztanya-vendeglo": {
+    "why": "The geocoder gave a point for the whole building, 13 m away; this is the restaurant's own OpenStreetMap entry.",
+    "coords": {
+      "lat": 47.50205,
+      "lng": 19.039139
+    }
+  },
+  "ildiko-konyhaja-kft": {
+    "why": "The geocoder gave a point for the whole building, 19 m away; this is the restaurant's own OpenStreetMap entry.",
+    "coords": {
+      "lat": 47.499628,
+      "lng": 19.039867
+    }
+  },
+  "marischka": {
+    "why": "The geocoder gave a point for the whole building, 11 m away; this is the restaurant's own OpenStreetMap entry.",
+    "coords": {
+      "lat": 47.50078,
+      "lng": 19.029153
+    }
+  },
+  "mr-mrs-colombo-etterem-sorozo": {
+    "why": "The geocoder gave the same point as for Aranyszarvas, 28 m away; this is the restaurant's own OpenStreetMap entry.",
+    "coords": {
+      "lat": 47.492687,
+      "lng": 19.042186
+    }
+  },
+  "sunhill-bistro-skybar": {
+    "why": "The geocoder gave a point for the whole building, 39 m away; this is the restaurant's own OpenStreetMap entry.",
+    "coords": {
+      "lat": 47.490861,
+      "lng": 19.038072
+    }
+  },
+  "tabani-kakas-etterem": {
+    "why": "The geocoder gave the same point as for UrbanFood, 24 m away; this is the restaurant's own OpenStreetMap entry.",
+    "coords": {
+      "lat": 47.493428,
+      "lng": 19.03998
+    }
+  },
+  "vigado-etterem-es-sorozo": {
+    "why": "The geocoder gave the same point as for Coyote Coffee & Deli, 20 m away; this is the restaurant's own OpenStreetMap entry.",
+    "coords": {
+      "lat": 47.505653,
+      "lng": 19.037522
+    }
+  },
+  "vince-kiado-kft": {
+    "why": "The geocoder gave a point for the whole building, 11 m away; this is the bookshop's own OpenStreetMap entry.",
+    "coords": {
+      "lat": 47.497469,
+      "lng": 19.030954
+    }
   }
 }

@@ -6,6 +6,9 @@ export type PlaceFix = {
   coords?: Coords
   address?: string
   categories?: string[]
+  discount?: string
+  /** The discount covers only some things. Needs `discount`, to say which. */
+  partialDiscount?: true
   /** null drops a dead link without offering another. */
   web?: string | null
   /** We looked and doubt the listing still holds, but can't tell. */
@@ -19,7 +22,7 @@ export type PlaceFixes = {
   removed: Set<string>
 }
 
-const FIELDS = ['why', 'remove', 'unsure', 'coords', 'address', 'categories', 'web']
+const FIELDS = ['why', 'remove', 'unsure', 'coords', 'address', 'categories', 'discount', 'partialDiscount', 'web']
 
 const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null
 
@@ -40,7 +43,7 @@ export function toPlaceFixes(json: unknown, knownCategories: readonly string[]):
     const unknownField = Object.keys(value).find((key) => !FIELDS.includes(key))
     if (unknownField) throw fail(`has an unknown field "${unknownField}"`)
 
-    const { why, remove, unsure, coords, address, categories, web } = value
+    const { why, remove, unsure, coords, address, categories, discount, partialDiscount, web } = value
     if (typeof why !== 'string' || !why.trim()) throw fail('needs a "why"')
 
     if (remove !== undefined) {
@@ -63,6 +66,15 @@ export function toPlaceFixes(json: unknown, knownCategories: readonly string[]):
     if (address !== undefined) {
       if (typeof address !== 'string') throw fail('needs "address" as text')
       fix.address = address
+    }
+    if (discount !== undefined) {
+      if (typeof discount !== 'string' || !discount.trim()) throw fail('needs "discount" as text')
+      fix.discount = discount
+    }
+    if (partialDiscount !== undefined) {
+      if (partialDiscount !== true || !fix.discount)
+        throw fail('needs "partialDiscount" as true, with a "discount" saying what it covers')
+      fix.partialDiscount = true
     }
     if (web !== undefined) {
       if (typeof web !== 'string' && web !== null) throw fail('needs "web" as text, or null to drop the link')
