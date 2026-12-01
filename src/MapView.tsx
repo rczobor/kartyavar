@@ -187,14 +187,22 @@ export function MapView({
     [places],
   )
 
-  // Bring the selected place into the part of the map that isn't covered.
+  // Bring the selected place into the part of the map that isn't covered. This also runs
+  // when the sheet resizes, so it tilts only for a newly selected place: recentring must
+  // not undo a tilt the user has since changed by hand. One move does both, because a
+  // second would cancel the first.
+  const tiltedForId = useRef<string>(undefined)
   useEffect(() => {
+    const newlySelected = selected?.id !== tiltedForId.current
+    // Recorded even while the map is still loading: a place opened from a link gets its
+    // tilt from the initial view below.
+    tiltedForId.current = selected?.id
     const map = mapRef.current
     if (!map || !selected?.coords) return
     map.easeTo({
       center: [selected.coords.lng, selected.coords.lat],
       zoom: Math.max(map.getZoom(), 15.5),
-      pitch: SELECTED_PITCH,
+      ...(newlySelected && { pitch: SELECTED_PITCH }),
       padding: { top: topInset, bottom: bottomInset, left: 0, right: 0 },
       duration: 600,
     })
