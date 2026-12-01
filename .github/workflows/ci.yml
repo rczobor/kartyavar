@@ -33,3 +33,5 @@ jobs:
       - run: pnpm test
       # Also typechecks.
       - run: pnpm build
+      - run: pnpm exec playwright install --with-deps --only-shell chromium
+      - run: pnpm test:e2e

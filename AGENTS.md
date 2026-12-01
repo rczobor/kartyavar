@@ -12,8 +12,8 @@ first.
 - **`main` is the live site.** Every push to it deploys to production. Say so
   before merging or pushing there.
 - **No check gates `main`.** The weekly refresh pushes straight to it, so checks
-  there stay optional. Run `pnpm test`, `pnpm lint` and `pnpm build` before
-  handing work off.
+  there stay optional. Run `pnpm test`, `pnpm lint`, `pnpm build` and
+  `pnpm test:e2e` before handing work off.
 - **`src/data/` is generated.** Change it by running `pnpm scrape`, never by
   hand: the weekly scrape overwrites it. To fix a wrong pin, address, category
   or website, or to remove a closed place, add it to `data/place-fixes.json`,
@@ -21,9 +21,13 @@ first.
   list it in `data/checked.json` once it is confirmed.
 - **The scrape calls live sites**: the district's and OpenStreetMap's geocoder.
   Run it for data changes. Test parser changes against `scripts/fixtures/`.
-- **Tests are Vitest on plain `.ts` files.** Nothing renders components, so move
-  logic worth testing out of them, as `src/places.ts` does, instead of adding a
-  browser-like test environment.
+- **Logic tests are Vitest on plain `.ts` files.** Move logic worth testing out
+  of components, as `src/places.ts` does, instead of adding a browser-like test
+  environment.
+- **`e2e/` holds a few Playwright tests** of the main things people do on the
+  site. Keep it small: add one only for behaviour that needs a browser. The
+  weekly refresh changes the data, so never write a place's name or the number
+  of places into a test. The map isn't covered; check it by hand.
 - **Colours live in two places.** `src/index.css` holds the `light-dark()`
   tokens, so components use no `dark:` variants. Map layers can't read CSS, so
   `THEMES` in `src/MapView.tsx` repeats the ones the map uses. Keep them in
