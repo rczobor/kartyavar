@@ -136,7 +136,7 @@ type Props = {
   selected: IndexedPlace | undefined
   onSelect: (id: string | null) => void
   onLocate: (coords: Coords) => void
-  onLocateError: () => void
+  onLocateError: (refused: boolean) => void
   /** Whether the map is following the user's position; the app's own locate button shows it. */
   onFollowChange: (following: boolean) => void
   dark: boolean
@@ -254,16 +254,21 @@ export function MapView({
         setLoaded(true)
       }}
       onClick={({ target, point }) => {
+        const onMap = (layers: string[]) => layers.filter((layer) => target.getLayer(layer))
         // A finger-sized box around the tap, so small dots are still easy to hit.
         const reach = 14
-        const layers = PLACE_LAYERS.filter((layer) => target.getLayer(layer))
-        const [hit] = target.queryRenderedFeatures(
-          [
-            [point.x - reach, point.y - reach],
-            [point.x + reach, point.y + reach],
-          ],
-          { layers },
-        )
+        const [hit] = [
+          // What is drawn exactly there comes first. Only this looks for the selected place
+          // and its name: in the box they would win over the pins around them.
+          ...target.queryRenderedFeatures(point, { layers: onMap([...PLACE_LAYERS, 'selected']) }),
+          ...target.queryRenderedFeatures(
+            [
+              [point.x - reach, point.y - reach],
+              [point.x + reach, point.y + reach],
+            ],
+            { layers: onMap(PLACE_LAYERS) },
+          ),
+        ]
         const id: unknown = hit?.properties?.id
         onSelect(typeof id === 'string' ? id : null)
       }}
@@ -276,8 +281,9 @@ export function MapView({
         onGeolocate={({ coords }) => onLocate({ lat: coords.latitude, lng: coords.longitude })}
         onError={({ code }) => {
           // A refused permission (code 1) switches the control off without its "end" event.
-          if (code === 1) onFollowChange(false)
-          onLocateError()
+          const refused = code === 1
+          if (refused) onFollowChange(false)
+          onLocateError(refused)
         }}
         onTrackUserLocationStart={() => onFollowChange(true)}
         onTrackUserLocationEnd={() => onFollowChange(false)}
