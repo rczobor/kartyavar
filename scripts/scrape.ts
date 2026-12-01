@@ -11,6 +11,7 @@
 import { readFile, writeFile } from 'node:fs/promises'
 import { setTimeout as sleep } from 'node:timers/promises'
 import type { Coords, Place } from '../src/place.ts'
+import { slug } from '../src/places.ts'
 import { parseCategories, parsePlaces, type ScrapedPlace } from './parse.ts'
 
 const SOURCE_URL = 'https://keruletkartya.budavar.hu/elfogadohelyek/elfogadohelyek-listaja'
@@ -160,14 +161,6 @@ function toPinFixes(json: unknown): Map<string, PinFix> {
 }
 
 // --- main --------------------------------------------------------------------
-
-const slug = (text: string) =>
-  text
-    .normalize('NFD')
-    .replace(/\p{M}/gu, '')
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-|-$/g, '')
 
 const force = process.argv.includes('--force')
 const previous = await readJson(PLACES_FILE)
