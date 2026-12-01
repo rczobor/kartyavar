@@ -199,7 +199,12 @@ export default function App() {
 
         <Sheet state={sheet} onStateChange={setSheet} pullUp={!desktop}>
           <div className="flex shrink-0 items-center justify-between gap-3 pr-4 pb-3 pl-5 md:pt-3">
-            <h2 className="font-display text-2xl font-bold tracking-tight whitespace-nowrap" aria-live="polite">
+            {/* The heading scales with the screen and phones drop the caret, so the two share
+                one line down to a 320px-wide phone. */}
+            <h2
+              className="font-display text-[clamp(1.125rem,5.6vw,1.5rem)] leading-8 font-bold tracking-tight whitespace-nowrap"
+              aria-live="polite"
+            >
               {places.length} elfogadóhely
             </h2>
             <label className="relative flex shrink-0 items-center">
@@ -210,7 +215,7 @@ export default function App() {
                 onChange={(event) => {
                   if (isSort(event.target.value)) changeSort(event.target.value)
                 }}
-                className="menu h-10 appearance-none items-center rounded-full border-0 bg-transparent pr-5 pl-7 text-base font-medium [field-sizing:content] md:text-sm"
+                className="menu h-10 appearance-none items-center rounded-full border-0 bg-transparent pr-1 pl-7 text-base font-medium [field-sizing:content] md:pr-5 md:text-sm"
               >
                 {SORTS.map(({ value, label }) => (
                   <option key={value} value={value}>
@@ -219,7 +224,11 @@ export default function App() {
                 ))}
               </select>
               <ArrowsDownUp aria-hidden="true" className="pointer-events-none absolute left-1.5 size-4 text-muted" />
-              <CaretDown aria-hidden="true" weight="bold" className="pointer-events-none absolute right-0 size-3" />
+              <CaretDown
+                aria-hidden="true"
+                weight="bold"
+                className="pointer-events-none absolute right-0 hidden size-3 md:block"
+              />
             </label>
           </div>
           {locationDenied && (
