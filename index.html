@@ -16,7 +16,9 @@
     <!-- The SVG follows light and dark; iPhones want a PNG for the home screen. -->
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <title>Kerületkártya elfogadóhelyek</title>
+    <!-- Lets browsers offer to install the site as an app. They need no service worker for that. -->
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <title>Kártyavár</title>
   </head>
   <body>
     <div id="root"></div>
