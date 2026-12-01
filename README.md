@@ -1,6 +1,8 @@
 # Kerületkártya elfogadóhelyek
 
-A faster search, filter and map for the places that accept the Budapest I. district card.
+A faster search, filter and map for the places that accept the Budapest I. district card:
+https://kartyavar.czobor94.workers.dev
+
 Unofficial; the data comes from
 https://keruletkartya.budavar.hu/elfogadohelyek/elfogadohelyek-listaja.
 
