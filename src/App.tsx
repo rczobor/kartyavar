@@ -266,7 +266,7 @@ export default function App() {
           )}
           {/* relative: the rows' screen-reader-only labels are absolutely positioned, and without
               a positioned scroller they escape it and make the whole page scrollable. */}
-          <div className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain">
+          <div className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain md:pb-[env(safe-area-inset-bottom,0px)]">
             <PlaceList
               places={places}
               selectedId={selected?.id ?? null}

@@ -30,6 +30,8 @@ export function Sheet({ state, onStateChange, pullUp, header, children }: Props)
   // not animate, or it would slide down when the page loads, and has no list, which would
   // scroll to a shared place as if all of the sheet were in view.
   const [placed, setPlaced] = useState(false)
+  // Turning a phone sideways can switch to the side panel, and turning it back makes a new drawer.
+  if (!pullUp && placed) setPlaced(false)
 
   if (!pullUp) {
     return (
@@ -52,7 +54,8 @@ export function Sheet({ state, onStateChange, pullUp, header, children }: Props)
       }}
       onOpenChangeComplete={() => setPlaced(true)}
       snapPoints={SNAP_POINT_LIST}
-      // One flick moves one step, so a quick swipe down from 'full' doesn't hide the list.
+      // A short flick moves one step, however fast, so flicking down from 'full' doesn't hide
+      // the list. A longer drag still rests at the height nearest to where it ends.
       snapToSequentialPoints
       snapPoint={SNAP_POINTS[state]}
       onSnapPointChange={(snapPoint, details) => {
