@@ -36,7 +36,12 @@ Rewrites `src/data/places.json` (about a minute; one extra second per new addres
 - How the source site works is described at the top of `scripts/scrape.ts`.
 
 `.github/workflows/refresh-data.yml` runs the scrape every Monday and commits the result.
-It can also be started by hand from the repository's Actions tab.
+It can also be started by hand from the repository's Actions tab, on `main` only.
+
+Only admins can update `main`, so the workflow pushes with the `Weekly data refresh` deploy
+key. Its private half is the `REFRESH_DEPLOY_KEY` secret in the `data-refresh` environment,
+which only accepts runs from `main`. An admin must add any replacement key, because GitHub
+treats the key's pushes as theirs.
 
 ## Deploy
 
