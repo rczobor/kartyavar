@@ -200,11 +200,13 @@ export function MapView({
     })
   }, [selected, topInset, bottomInset])
 
-  // Lie flat again once the place is closed. Apart from the effect above so that resizing
-  // the sheet with nothing open moves no camera: any move stops the map following the user.
+  // Lie flat again once the place is closed. Any camera move stops the map following the
+  // user, so this stays apart from the effect above, which also runs when the sheet
+  // resizes, and leaves a map that is already flat alone.
   const tilted = Boolean(selected?.coords)
   useEffect(() => {
-    if (!tilted) mapRef.current?.easeTo({ pitch: 0, duration: 600 })
+    const map = mapRef.current
+    if (!tilted && map && map.getPitch() !== 0) map.easeTo({ pitch: 0, duration: 600 })
   }, [tilted])
 
   // Light and dark are one style with a different time of day, so switching keeps the pins.
