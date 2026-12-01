@@ -1,0 +1,47 @@
+{
+  "1014 Budapest Várnegyed": {
+    "lat": 47.502305,
+    "lng": 19.0347,
+    "why": "Listed only as 'Várnegyed'; this is the Halászbástya itself on OpenStreetMap."
+  },
+  "1014 Budapest Halászbástya északi híradástorony": {
+    "lat": 47.502924,
+    "lng": 19.034702,
+    "why": "The restaurant's own OpenStreetMap entry, in the northern tower."
+  },
+  "1015 Budapest Kapisztrán tér 5.": {
+    "lat": 47.503788,
+    "lng": 19.028311,
+    "why": "The geocoder landed on the town hall at no. 1; this is the café's own OpenStreetMap entry."
+  },
+  "1013 Budapest Ybl Miklós tér 4.": {
+    "lat": 47.495523,
+    "lng": 19.041555,
+    "why": "The geocoder landed 270 m south at no. 8; this is the restaurant's own OpenStreetMap entry in the Várkert Bazár."
+  },
+  "1013 Budapest Vérmező": {
+    "lat": 47.5011,
+    "lng": 19.025279,
+    "why": "Listed only as 'Vérmező'; the geocoder picked Vérmező út, 700 m north. This is the restaurant's own OpenStreetMap entry."
+  },
+  "1014 Budapest Szent György u. 2. (Hunyadi Udvar)": {
+    "lat": 47.496018,
+    "lng": 19.038695,
+    "why": "The café's own OpenStreetMap entry in the Hunyadi court, 80 m from the building's address point."
+  },
+  "1015 Budapest Ostrom utca 33./Széna tér 1/a": {
+    "lat": 47.507603,
+    "lng": 19.027158,
+    "why": "Ostrom utca 33 is not on OpenStreetMap and the geocoder guessed; this is the Széna tér 1/a building, the same corner."
+  },
+  "1013 Budapest Krisztina krt. 31.": {
+    "lat": 47.49742,
+    "lng": 19.031129,
+    "why": "The official list says no. 31, which is 890 m away in district XII. The café is at Krisztina krt. 34 (its OpenStreetMap entry, confirmed by other listings)."
+  },
+  "1023 Budapest Apostol u. 13/b": {
+    "lat": 47.50216,
+    "lng": 19.031967,
+    "why": "The official list gives an address in district II, 1.8 km away. The café is at Országház u. 8 in the Castle (its OpenStreetMap entry, confirmed on Google Maps)."
+  }
+}
