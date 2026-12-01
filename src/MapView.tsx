@@ -38,24 +38,38 @@ const QUIET = {
   showTransitLabels: false,
   show3dObjects: false,
 }
+/** The style tints shopping, school, hospital and industrial areas; here they are all just land. */
+const land = (colour: string) => ({
+  colorLand: colour,
+  colorCommercial: colour,
+  colorEducation: colour,
+  colorMedical: colour,
+  colorIndustrial: colour,
+})
+/** One colour for every class of road, close to the land's, so the street grid stays quiet. */
+const roads = (colour: string) => ({ colorRoads: colour, colorMotorways: colour, colorTrunks: colour })
+
 const BASEMAP = {
   light: {
     ...QUIET,
     lightPreset: 'day',
-    colorLand: '#e8ebe5',
-    colorRoads: '#f9faf8',
-    colorWater: '#c3d9d8',
+    ...land('#e8ebe5'),
+    ...roads('#fbfcfa'),
+    colorBuildings: '#e1e5dd',
     colorGreenspace: '#cfe0c9',
+    colorWater: '#bcd6d8',
     colorRoadLabels: '#5f6a62',
   },
+  // The night preset dims whatever it is given, so these are lighter than they look on the
+  // map. It also picks the brightness of labels itself, so there is no label colour here.
   dark: {
     ...QUIET,
     lightPreset: 'night',
-    colorLand: '#5b6652',
-    colorRoads: '#8d9a8a',
-    colorWater: '#33636a',
-    colorGreenspace: '#4c7a50',
-    colorRoadLabels: '#98a59c',
+    ...land('#76826c'),
+    ...roads('#5f6a60'),
+    colorBuildings: '#9aa58f',
+    colorGreenspace: '#66a06a',
+    colorWater: '#4a8aa3',
   },
 }
 
