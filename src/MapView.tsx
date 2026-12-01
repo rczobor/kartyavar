@@ -11,6 +11,10 @@ const TOKEN = import.meta.env.VITE_MAPBOX_TOKEN
 // phone zooms out so far that the pins pile up.
 const START_VIEW = { longitude: 19.0345, latitude: 47.4995, zoom: 14 }
 
+// The map lies flat for browsing and leans back while a place is open, which is when the
+// 3D buildings show.
+const SELECTED_PITCH = 45
+
 // Map layers can't read CSS variables, so these repeat the colours in index.css.
 const THEMES = {
   light: {
@@ -20,6 +24,7 @@ const THEMES = {
     ring: '#ffffff',
     accent: '#0f6e56',
     onAccent: '#ffffff',
+    building: '#e8e8e8',
   },
   dark: {
     style: 'mapbox://styles/mapbox/dark-v11',
@@ -28,6 +33,7 @@ const THEMES = {
     ring: '#141a17',
     accent: '#5dcaa5',
     onAccent: '#04342c',
+    building: '#383838',
   },
 }
 type ThemeName = keyof typeof THEMES
@@ -122,10 +128,15 @@ export function MapView({ places, selected, onSelect, onLocate, dark, zoomButton
   // Bring the selected place into the part of the map that isn't covered.
   useEffect(() => {
     const map = mapRef.current
-    if (!map || !selected?.coords) return
+    if (!map) return
+    if (!selected?.coords) {
+      map.easeTo({ pitch: 0, duration: 600 })
+      return
+    }
     map.easeTo({
       center: [selected.coords.lng, selected.coords.lat],
       zoom: Math.max(map.getZoom(), 15.5),
+      pitch: SELECTED_PITCH,
       padding: { top: topInset, bottom: bottomInset, left: 0, right: 0 },
       duration: 600,
     })
@@ -154,7 +165,7 @@ export function MapView({ places, selected, onSelect, onLocate, dark, zoomButton
       initialViewState={{
         // Opened from a link to one place: start on it.
         ...(selected?.coords
-          ? { longitude: selected.coords.lng, latitude: selected.coords.lat, zoom: 16 }
+          ? { longitude: selected.coords.lng, latitude: selected.coords.lat, zoom: 16, pitch: SELECTED_PITCH }
           : START_VIEW),
         padding: { top: topInset, bottom: bottomInset, left: 0, right: 0 },
       }}
@@ -190,6 +201,24 @@ export function MapView({ places, selected, onSelect, onLocate, dark, zoomButton
         onGeolocate={({ coords }) => onLocate({ lat: coords.latitude, lng: coords.longitude })}
       />
       {zoomButtons && <NavigationControl position="top-right" showCompass={false} />}
+
+      {/* Quiet blocks from the heights already in the map data. They sit under the street
+          names and fade in with the style's own flat buildings. */}
+      <Layer
+        id="buildings-3d"
+        type="fill-extrusion"
+        source="composite"
+        source-layer="building"
+        beforeId="road-label-simple"
+        minzoom={15}
+        filter={['==', ['get', 'extrude'], 'true']}
+        paint={{
+          'fill-extrusion-color': theme.building,
+          'fill-extrusion-height': ['get', 'height'],
+          'fill-extrusion-base': ['get', 'min_height'],
+          'fill-extrusion-opacity': ['interpolate', ['linear'], ['zoom'], 15, 0, 16, 0.6],
+        }}
+      />
 
       <Source id="places" type="geojson" data={data}>
         {/* Every place is a dot; a discount pill sits on top wherever there is room,
