@@ -1,9 +1,10 @@
-# Kerületkártya elfogadóhelyek
+# Budavári Kerületkártya elfogadóhelyek
 
-A faster search, filter and map for the places that accept the Budapest I. district card:
+A faster search, filter and map for the places that accept the district card of Budapest's
+1st district (I. kerület, also called Budavár or the Castle District):
 https://kartyavar.czobor94.workers.dev
 
-Unofficial; the data comes from
+No other district's card is covered. Unofficial; the data comes from
 https://keruletkartya.budavar.hu/elfogadohelyek/elfogadohelyek-listaja.
 
 ## Develop
