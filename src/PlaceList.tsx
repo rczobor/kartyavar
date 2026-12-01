@@ -1,4 +1,4 @@
-import { EnvelopeSimple, GlobeSimple, GoogleLogo, NavigationArrow, ShareNetwork } from '@phosphor-icons/react'
+import { GlobeSimple, GoogleLogo, NavigationArrow, ShareNetwork } from '@phosphor-icons/react'
 import { useEffect, useRef, useState } from 'react'
 import { FAMILY_STYLE } from './family.tsx'
 import { writeLink } from './link.ts'
@@ -45,7 +45,7 @@ function ShareButton({ place }: { place: IndexedPlace }) {
 }
 
 function PlaceDetails({ place }: { place: IndexedPlace }) {
-  const { name, address, coords, web, email, discount, percent } = place
+  const { name, address, coords, web, discount, percent } = place
   // The row already shows a plain "10%"; anything longer needs spelling out.
   const discountNote = discount && discount !== `${percent}%` ? discount : undefined
   return (
@@ -89,12 +89,6 @@ function PlaceDetails({ place }: { place: IndexedPlace }) {
           >
             <GlobeSimple aria-hidden="true" className="size-4" />
             Honlap
-          </a>
-        )}
-        {email && (
-          <a className={actionClass} href={`mailto:${email}`}>
-            <EnvelopeSimple aria-hidden="true" className="size-4" />
-            E-mail
           </a>
         )}
         <ShareButton place={place} />
