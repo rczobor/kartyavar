@@ -35,11 +35,13 @@
     "why": "Ostrom utca 33 is not on OpenStreetMap and the geocoder guessed; this is the Széna tér 1/a building, the same corner."
   },
   "1013 Budapest Krisztina krt. 31.": {
+    "address": "1013 Budapest Krisztina krt. 34.",
     "lat": 47.49742,
     "lng": 19.031129,
     "why": "The official list says no. 31, which is 890 m away in district XII. The café is at Krisztina krt. 34 (its OpenStreetMap entry, confirmed by other listings)."
   },
   "1023 Budapest Apostol u. 13/b": {
+    "address": "1014 Budapest Országház u. 8.",
     "lat": 47.50216,
     "lng": 19.031967,
     "why": "The official list gives an address in district II, 1.8 km away. The café is at Országház u. 8 in the Castle (its OpenStreetMap entry, confirmed on Google Maps)."

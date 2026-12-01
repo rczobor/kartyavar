@@ -32,6 +32,7 @@ Rewrites `src/data/places.json` (about a minute; one extra second per new addres
   new addresses are looked up.
 - `data/pin-fixes.json` is where a wrong or missing pin is fixed by hand: add the address
   exactly as listed, with `lat`, `lng` and a `why`, and rerun. Fixes win over the geocoder.
+  An optional `address` replaces the listed address text when the official list has it wrong.
 - How the source site works is described at the top of `scripts/scrape.ts`.
 
 `.github/workflows/refresh-data.yml` runs the scrape every Monday and commits the result.

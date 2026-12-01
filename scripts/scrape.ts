@@ -20,8 +20,9 @@ const PLACES_FILE = new URL('../src/data/places.json', import.meta.url)
 const META_FILE = new URL('../src/data/meta.json', import.meta.url)
 // Address → coordinates as the geocoder found them, so only new addresses are looked up.
 const GEOCACHE_FILE = new URL('../data/geocache.json', import.meta.url)
-// Address → hand-checked coordinates plus the reason. These win over the geocoder, and
-// living in their own file means clearing the cache can't lose them.
+// Listed address → hand-checked coordinates plus the reason, and optionally a corrected
+// address to show. These win over the geocoder, and living in their own file means
+// clearing the cache can't lose them.
 const PIN_FIXES_FILE = new URL('../data/pin-fixes.json', import.meta.url)
 // A run that finds far fewer places than last time is more likely a broken or changed
 // source page than a real purge, so it must not replace good data.
@@ -134,15 +135,26 @@ function toGeocache(json: unknown): Map<string, Coords | null> {
   return cache
 }
 
-function toPinFixes(json: unknown): Map<string, Coords> {
-  const fixes = new Map<string, Coords>()
+/** `address` replaces the listed address text, for the cases where the source has it wrong. */
+type PinFix = { coords: Coords; address?: string }
+
+function toPinFixes(json: unknown): Map<string, PinFix> {
+  const fixes = new Map<string, PinFix>()
   if (json === undefined) return fixes
   if (!isRecord(json)) throw new Error('data/pin-fixes.json must be an object')
-  for (const [address, value] of Object.entries(json)) {
+  for (const [listedAddress, value] of Object.entries(json)) {
     const coords = toCoords(value)
-    if (!coords || !isRecord(value) || typeof value.why !== 'string')
-      throw new Error(`data/pin-fixes.json: "${address}" must be {"lat": number, "lng": number, "why": string}`)
-    fixes.set(address, coords)
+    const address = isRecord(value) ? value.address : undefined
+    if (
+      !coords ||
+      !isRecord(value) ||
+      typeof value.why !== 'string' ||
+      (address !== undefined && typeof address !== 'string')
+    )
+      throw new Error(
+        `data/pin-fixes.json: "${listedAddress}" must be {"lat": number, "lng": number, "why": string, "address"?: string}`,
+      )
+    fixes.set(listedAddress, { coords, address })
   }
   return fixes
 }
@@ -205,14 +217,14 @@ for (const place of scraped) {
       console.warn(`  geocode failed for ${address}:`, error)
     }
   }
-  const coords = fixed ?? ((address && geocache.get(address)) || undefined)
+  const coords = fixed?.coords ?? ((address && geocache.get(address)) || undefined)
 
   // Fixed key order keeps the JSON diff readable.
   places.push({
     id,
     name,
     categories: categoriesByPlace.get(placeKey(place)) ?? [],
-    address,
+    address: fixed?.address ?? address,
     service,
     discount,
     phone,
@@ -236,7 +248,7 @@ if (unmapped.length) {
   for (const place of unmapped) console.log(`  ${place.address}`)
 }
 // The source edits its address text now and then; a fix keyed on the old text silently stops applying.
-const listed = new Set(places.map((place) => place.address))
+const listed = new Set(scraped.map((place) => place.address))
 const unused = [...pinFixes.keys()].filter((address) => !listed.has(address))
 if (unused.length) {
   console.warn('Pin fixes that match no listed address any more (check data/pin-fixes.json):')
