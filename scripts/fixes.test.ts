@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises'
 import { expect, test } from 'vitest'
-import { placeStatus, toChecked, toPlaceFixes } from './fixes.ts'
-import { parseCategories } from './parse.ts'
+import { displacedFixes, placeStatus, toChecked, toPlaceFixes } from './fixes.ts'
+import { assignIds, parseCategories } from './parse.ts'
 
 const known = ['Étterem', 'Szolgáltatás', 'Élelmiszer']
 
@@ -33,6 +33,26 @@ test('a dead link can be dropped, and a doubtful place flagged', () => {
   )
   expect(fixes.get('halott-link')).toStrictEqual({ web: null })
   expect(fixes.get('talan-megszunt')).toStrictEqual({ unsure: true })
+})
+
+test('reports a fix or removal that a place with the same name would undo', () => {
+  const handFixes = toPlaceFixes(
+    {
+      'egy-kavezo': { why: 'wrong website', web: null },
+      'bezart-bolt': { why: 'closed for good', remove: true },
+      'nincs-a-listan': { why: 'no longer listed', remove: true },
+    },
+    known,
+  )
+  const listed = [
+    { name: 'Egy Kávézó', address: 'Fő utca 1.' },
+    { name: 'Bezárt Bolt', address: 'Fő utca 2.' },
+  ]
+  const displaced = (places: typeof listed) => displacedFixes(handFixes, new Set(assignIds(places)), places)
+  // A place the list has dropped has nothing left to undo.
+  expect(displaced(listed)).toStrictEqual([])
+  const newcomers = listed.map(({ name }) => ({ name, address: 'Úri utca 3.' }))
+  expect(displaced([...listed, ...newcomers])).toStrictEqual(['egy-kavezo', 'bezart-bolt'])
 })
 
 test('a place is new until it is checked or fixed', () => {

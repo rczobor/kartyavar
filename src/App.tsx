@@ -110,6 +110,12 @@ export default function App() {
     })
   }
 
+  function showLocationHint() {
+    setLocationDenied(true)
+    // The hint doesn't fit on the collapsed sheet.
+    setSheet((current) => (current === 'peek' ? 'half' : current))
+  }
+
   function changeSort(next: Sort) {
     if (next !== 'distance' || origin) return setSortChoice(next)
     // Sorting by distance needs a position first; switch only once there is one.
@@ -119,7 +125,7 @@ export default function App() {
         setLocationDenied(false)
         setSortChoice('distance')
       },
-      () => setLocationDenied(true),
+      showLocationHint,
     )
   }
 
@@ -139,7 +145,9 @@ export default function App() {
             setOrigin(coords)
             setLocationDenied(false)
           }}
-          onLocateError={() => setLocationDenied(true)}
+          // A temporary error can repeat while the map follows the position, so only a
+          // refusal, which ends that, may open the sheet.
+          onLocateError={(refused) => (refused ? showLocationHint() : setLocationDenied(true))}
           onFollowChange={setFollowing}
           dark={dark}
           zoomButtons={desktop}

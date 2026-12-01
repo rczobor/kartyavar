@@ -11,7 +11,8 @@
 import { readFile, writeFile } from 'node:fs/promises'
 import { setTimeout as sleep } from 'node:timers/promises'
 import type { Coords, Place } from '../src/place.ts'
-import { placeStatus, toChecked, toPlaceFixes } from './fixes.ts'
+import { slug } from '../src/places.ts'
+import { displacedFixes, placeStatus, toChecked, toPlaceFixes } from './fixes.ts'
 import { assignIds, cleanAddress, parseCategories, parsePlaces, type ScrapedPlace } from './parse.ts'
 
 const SOURCE_URL = 'https://keruletkartya.budavar.hu/elfogadohelyek/elfogadohelyek-listaja'
@@ -146,6 +147,15 @@ const idList = assignIds(scraped)
 const ids = new Set(idList)
 const repeated = idList.find((id, index) => idList.indexOf(id) !== index)
 if (repeated) throw new Error(`Two places ended up with the id "${repeated}"`)
+
+// Not even --force may publish past this: the fix has to move to the place's new id first.
+const displaced = displacedFixes({ fixes, removed }, ids, scraped)
+if (displaced.length) {
+  const now = scraped.flatMap(({ name }, index) => (displaced.includes(slug(name)) ? [idList[index]] : []))
+  throw new Error(
+    `Several places now share a name, so these ids in data/place-fixes.json match nothing: ${displaced.join(', ')}. Nothing was written; move each entry to the right one of the new ids: ${now.join(', ')}`,
+  )
+}
 
 // Compared like with like: the previous file holds only the places that were published,
 // so places removed by hand must not count towards this run either.

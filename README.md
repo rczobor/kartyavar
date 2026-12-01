@@ -49,8 +49,10 @@ Rewrites `src/data/places.json` (about a minute; one extra second per new addres
 - How the source site works is described at the top of `scripts/scrape.ts`.
 
 The official list is not well kept, so the refresh never overrides the two hand-kept files:
-it re-reads the list and reapplies them every time. An address fix also moves the pin,
-unless the fix gives `coords` itself.
+it re-reads the list and reapplies them every time. If a new place takes the name of one in
+`data/place-fixes.json`, both get new ids. The refresh then stops without writing anything
+until you move the fix to the right one, and the error lists the new ids. An address fix
+also moves the pin, unless the fix gives `coords` itself.
 
 `.github/workflows/refresh-data.yml` runs the scrape every Monday and commits the result.
 It can also be started by hand from the repository's Actions tab, on `main` only.

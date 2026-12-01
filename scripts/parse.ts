@@ -70,7 +70,7 @@ export function parseCategories(html: string): Category[] {
  * One id per place, in the order given. A name nobody else has gives a short id. Places
  * that share a name all get name-plus-address ids: hand fixes are keyed by id, so a
  * newcomer with an existing name must never take over the older place's id. It changes
- * both ids instead, which leaves the old fix matching nothing and gets reported.
+ * both ids instead, which leaves the old fix matching nothing and stops the scrape.
  * Exact duplicates, same name and address, are numbered in order.
  */
 export function assignIds(places: readonly Pick<ScrapedPlace, 'name' | 'address'>[]): string[] {
@@ -79,7 +79,9 @@ export function assignIds(places: readonly Pick<ScrapedPlace, 'name' | 'address'
 
   const used = new Map<string, number>()
   return places.map(({ name, address }) => {
-    const base = sameName.get(slug(name)) === 1 ? slug(name) : slug(`${name} ${address ?? ''}`)
+    // Without the filler, a place with no address, or just "-", would take the short id.
+    const base =
+      sameName.get(slug(name)) === 1 ? slug(name) : slug(`${name} ${slug(address ?? '') || 'no address'}`)
     const count = (used.get(base) ?? 0) + 1
     used.set(base, count)
     return count === 1 ? base : `${base}-${count}`

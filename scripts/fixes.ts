@@ -1,4 +1,5 @@
 import type { Coords, Place } from '../src/place.ts'
+import { slug } from '../src/places.ts'
 
 /** Hand corrections to one place's listed facts. Only the fields given are replaced. */
 export type PlaceFix = {
@@ -79,6 +80,20 @@ export function toPlaceFixes(json: unknown, knownCategories: readonly string[]):
     fixes.set(id, fix)
   }
   return { fixes, removed }
+}
+
+/**
+ * Ids in data/place-fixes.json that no longer match although their place's name is still
+ * listed. This happens when another place takes the same name, because assignIds then
+ * changes both ids. Publishing would undo the correction or bring the removed place back.
+ */
+export function displacedFixes(
+  { fixes, removed }: PlaceFixes,
+  ids: ReadonlySet<string>,
+  places: readonly Pick<Place, 'name'>[],
+): string[] {
+  const names = new Set(places.map(({ name }) => slug(name)))
+  return [...fixes.keys(), ...removed].filter((id) => !ids.has(id) && names.has(id))
 }
 
 /** Reads data/checked.json: the ids of places someone has looked at and found in order. */

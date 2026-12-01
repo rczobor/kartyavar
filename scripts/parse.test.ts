@@ -59,8 +59,16 @@ test('a newcomer with an existing name cannot take over the older place id', () 
     { name: 'Csészényi Kávézó', address: '1013 Budapest Krisztina krt. 31.' },
   ])
   expect(before).toStrictEqual(['cseszenyi-kavezo'])
-  // Fixes keyed on the old id now match nothing, which the scraper reports.
+  // Fixes keyed on the old id now match nothing, which stops the scrape (displacedFixes).
   expect(after).not.toContain('cseszenyi-kavezo')
+  // Not even one without a usable address.
+  for (const address of [undefined, '-']) {
+    const ids = assignIds([
+      { name: 'Csészényi Kávézó', address },
+      { name: 'Csészényi Kávézó', address: '1013 Budapest Krisztina krt. 31.' },
+    ])
+    expect(ids).not.toContain('cseszenyi-kavezo')
+  }
 })
 
 test('exact duplicates are numbered', () => {
