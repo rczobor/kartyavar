@@ -21,9 +21,9 @@ first.
   list it in `data/checked.json` once it is confirmed.
 - **The scrape calls live sites**: the district's and OpenStreetMap's geocoder.
   Run it for data changes. Test parser changes against `scripts/fixtures/`.
-- **Tests are `node:test` on plain `.ts` files.** Nothing renders components, so
-  move logic worth testing out of them, as `src/places.ts` does, instead of
-  adding a test framework.
+- **Tests are Vitest on plain `.ts` files.** Nothing renders components, so move
+  logic worth testing out of them, as `src/places.ts` does, instead of adding a
+  browser-like test environment.
 - **Colours live in two places.** `src/index.css` holds the `light-dark()`
   tokens, so components use no `dark:` variants. Map layers can't read CSS, so
   `THEMES` in `src/MapView.tsx` repeats the ones the map uses. Keep them in

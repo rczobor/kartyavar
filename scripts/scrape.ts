@@ -12,7 +12,7 @@ import { readFile, writeFile } from 'node:fs/promises'
 import { setTimeout as sleep } from 'node:timers/promises'
 import type { Coords, Place } from '../src/place.ts'
 import { placeStatus, toChecked, toPlaceFixes } from './fixes.ts'
-import { assignIds, parseCategories, parsePlaces, type ScrapedPlace } from './parse.ts'
+import { assignIds, cleanAddress, parseCategories, parsePlaces, type ScrapedPlace } from './parse.ts'
 
 const SOURCE_URL = 'https://keruletkartya.budavar.hu/elfogadohelyek/elfogadohelyek-listaja'
 const USER_AGENT = 'keruletkartya-kereso/1.0 (personal project)'
@@ -65,23 +65,6 @@ async function fetchPlaces(categoryId = ''): Promise<ScrapedPlace[]> {
 }
 
 // --- geocoding ---------------------------------------------------------------
-
-function cleanAddress(address: string): { postalcode: string; street: string } | null {
-  // Keep the first of several addresses and drop notes such as "(udvarban)" or a doorbell number.
-  const cleaned = address
-    .replace(/\(.*?\)/g, ' ')
-    .replace(/[–-]\s*\d+-es kapucsengő.*/, '')
-    .split('/')[0]
-    .split(/\s+és\s+/)[0]
-    .replace(/(^|\s)krt\.?(?=\s|$)/gi, '$1körút')
-    .replace(/(^|\s)rkp\.?(?=\s|$)/gi, '$1rakpart')
-    .replace(/(^|\s)u\.(?=\s|\d)/g, '$1utca ')
-    .replace(/(^|\s)őt(?=\s)/, '$1út')
-  const match = cleaned.match(/^(\d{4})\.?\s+Budapest,?\s+(.*?\d+(?:\/?[a-zA-Z])?)(?:\D|$)/)
-  const [, postalcode, street] = match ?? []
-  if (!postalcode || !street) return null
-  return { postalcode, street: street.replace(/\.$/, '').replace(/\s+/g, ' ').trim() }
-}
 
 async function nominatim(query: Record<string, string>): Promise<Coords | null> {
   const params = new URLSearchParams({ format: 'jsonv2', limit: '1', countrycodes: 'hu', ...query })
