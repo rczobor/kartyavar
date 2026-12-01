@@ -1,8 +1,10 @@
 # kartyavar
 
-An unofficial search and map for the places that accept the Budapest District I
-card. A static React site with no backend: a scraper writes the places to
-`src/data/` and the app ships them in its bundle. The repository is public.
+An unofficial search and map for the places that accept the district card of
+Budapest's 1st district (I. kerület, also called Budavár or the Castle
+District), and no other district's. A static React site with no backend: a
+scraper writes the places to `src/data/` and the app ships them in its bundle.
+The repository is public.
 
 [README.md](README.md) covers setup, the data refresh and deploying. Read it
 first.
