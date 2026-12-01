@@ -100,7 +100,11 @@ export function Sheet({ state, onStateChange, pullUp, header, children }: Props)
           </div>
         }
       >
-        {placed && children}
+        {/* At 'peek' the list is out of sight, so the keyboard and screen readers skip it. It
+            stays mounted to keep its scroll position. */}
+        <div inert={state === 'peek'} className="contents">
+          {placed && children}
+        </div>
       </DrawerContent>
     </Drawer>
   )

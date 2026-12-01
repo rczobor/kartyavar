@@ -267,7 +267,9 @@ export function MapView({
         ...(selected?.coords
           ? { longitude: selected.coords.lng, latitude: selected.coords.lat, zoom: 16, pitch: SELECTED_PITCH }
           : START_VIEW),
-        padding: { top: topInset, bottom: bottomInset, left: 0, right: 0 },
+        // Only opening a place changes this, so leave room for a half-open sheet even while it
+        // is closed. Otherwise opening it would cover the spot where the user's position shows.
+        padding: { top: topInset, bottom: desktop ? 0 : Math.round(window.innerHeight / 2), left: 0, right: 0 },
       }}
       cursor={hovering ? 'pointer' : undefined}
       interactiveLayerIds={PLACE_LAYERS}
