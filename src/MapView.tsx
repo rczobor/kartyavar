@@ -203,8 +203,6 @@ export function MapView({
     mapRef.current?.resize({ originalEvent: { type: 'resize' } })
   }, [panelOpen])
 
-  const tilted = Boolean(selected?.coords)
-
   // Bring the selected place into the part of the map that isn't covered. This also runs
   // when the sheet resizes, so it tilts only for a newly selected place: recentring must
   // not undo a tilt the user has since changed by hand. One move does both, because a
@@ -226,21 +224,10 @@ export function MapView({
     })
   }, [selected, topInset, bottomInset])
 
-  // With no place open, keep the map's centre in the part that isn't covered as the sheet
-  // resizes, or the user's position would end up behind it. Closing a place changes no inset,
-  // so this leaves the move below alone. The event's type keeps following, as above.
-  useEffect(() => {
-    const map = mapRef.current
-    if (!map || tilted || map.getPadding().bottom === bottomInset) return
-    map.easeTo(
-      { padding: { top: topInset, bottom: bottomInset, left: 0, right: 0 }, duration: 600 },
-      { originalEvent: { type: 'resize' } },
-    )
-  }, [tilted, topInset, bottomInset])
-
   // Lie flat again once the place is closed. Any camera move stops the map following the
   // user, so this stays apart from the effect above, which also runs when the sheet
   // resizes, and leaves a map that is already flat alone.
+  const tilted = Boolean(selected?.coords)
   useEffect(() => {
     const map = mapRef.current
     if (!tilted && map && map.getPitch() !== 0) map.easeTo({ pitch: 0, duration: 600 })
@@ -280,7 +267,9 @@ export function MapView({
         ...(selected?.coords
           ? { longitude: selected.coords.lng, latitude: selected.coords.lat, zoom: 16, pitch: SELECTED_PITCH }
           : START_VIEW),
-        padding: { top: topInset, bottom: bottomInset, left: 0, right: 0 },
+        // Only opening a place changes this, so leave room for a half-open sheet even while it
+        // is closed. Otherwise opening it would cover the spot where the user's position shows.
+        padding: { top: topInset, bottom: desktop ? 0 : Math.round(window.innerHeight / 2), left: 0, right: 0 },
       }}
       cursor={hovering ? 'pointer' : undefined}
       interactiveLayerIds={PLACE_LAYERS}
