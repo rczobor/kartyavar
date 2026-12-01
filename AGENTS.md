@@ -15,8 +15,10 @@ first.
   there stay optional. Run `pnpm test`, `pnpm lint` and `pnpm build` before
   handing work off.
 - **`src/data/` is generated.** Change it by running `pnpm scrape`, never by
-  hand: the weekly scrape overwrites it. To fix a wrong pin, add it to
-  `data/pin-fixes.json`, then scrape.
+  hand: the weekly scrape overwrites it. To fix a wrong pin, address, category
+  or website, or to remove a closed place, add it to `data/place-fixes.json`,
+  then scrape. A place nobody has checked yet is published as `status: "new"`;
+  list it in `data/checked.json` once it is confirmed.
 - **The scrape calls live sites**: the district's and OpenStreetMap's geocoder.
   Run it for data changes. Test parser changes against `scripts/fixtures/`.
 - **Tests are `node:test` on plain `.ts` files.** Nothing renders components, so

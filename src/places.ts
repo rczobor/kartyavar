@@ -25,6 +25,15 @@ export function slug(text: string): string {
     .replace(/^-|-$/g, '')
 }
 
+/**
+ * Narrows the status read from places.json, where TypeScript only sees a string.
+ * An unknown value means the scraper and the app have drifted apart.
+ */
+export function toStatus(value: unknown): Place['status'] {
+  if (value === undefined || value === 'new' || value === 'unsure') return value
+  throw new Error(`Unknown place status: ${JSON.stringify(value)}`)
+}
+
 /** "10%" → 10, "5-24%" → 24, "10% a napijegyek árából." → 10, no percentage → null. */
 export function discountPercent(discount: string | undefined): number | null {
   const percents = [...(discount ?? '').matchAll(/(\d+(?:[.,]\d+)?)\s*%/g)].map(([, number]) =>
