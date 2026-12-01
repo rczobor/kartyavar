@@ -159,9 +159,17 @@ const collator = new Intl.Collator('hu')
 const scraped = (await fetchPlaces()).sort(
   (a, b) => collator.compare(a.name, b.name) || collator.compare(a.address ?? '', b.address ?? ''),
 )
-if (!force && (scraped.length === 0 || scraped.length < previousCount * MIN_KEPT_SHARE)) {
+const idList = assignIds(scraped)
+const ids = new Set(idList)
+const repeated = idList.find((id, index) => idList.indexOf(id) !== index)
+if (repeated) throw new Error(`Two places ended up with the id "${repeated}"`)
+
+// Compared like with like: the previous file holds only the places that were published,
+// so places removed by hand must not count towards this run either.
+const publishCount = idList.filter((id) => !removed.has(id)).length
+if (!force && (publishCount === 0 || publishCount < previousCount * MIN_KEPT_SHARE)) {
   throw new Error(
-    `Found ${scraped.length} places, down from ${previousCount}. Nothing was written; rerun with --force if this is real.`,
+    `Found ${publishCount} places to publish, down from ${previousCount}. Nothing was written; rerun with --force if this is real.`,
   )
 }
 
@@ -171,11 +179,6 @@ for (const { id, label } of categories) {
   for (const member of members) categoriesByPlace.get(placeKey(member))?.push(label)
   console.log(`  ${label}: ${members.length}`)
 }
-
-const idList = assignIds(scraped)
-const ids = new Set(idList)
-const repeated = idList.find((id, index) => idList.indexOf(id) !== index)
-if (repeated) throw new Error(`Two places ended up with the id "${repeated}"`)
 
 const places: Place[] = []
 for (const [index, place] of scraped.entries()) {
