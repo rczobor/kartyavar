@@ -9,8 +9,9 @@ first.
 
 - **`main` is the live site.** Every push to it deploys to production. Say so
   before merging or pushing there.
-- **No CI runs on pull requests.** Run `pnpm test`, `pnpm lint` and `pnpm build`
-  before handing work off.
+- **No check gates `main`.** The weekly refresh pushes straight to it, so checks
+  there stay optional. Run `pnpm test`, `pnpm lint` and `pnpm build` before
+  handing work off.
 - **`src/data/` is generated.** Change it by running `pnpm scrape`, never by
   hand: the weekly scrape overwrites it. To fix a wrong pin, add it to
   `data/pin-fixes.json`, then scrape.
