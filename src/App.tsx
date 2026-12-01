@@ -5,7 +5,7 @@ import { readLink, writeLink } from './link.ts'
 import { MapView } from './MapView.tsx'
 import type { Coords, Place } from './place.ts'
 import { PlaceList } from './PlaceList.tsx'
-import { filterPlaces, indexPlace, type Sort, sortPlaces } from './places.ts'
+import { filterPlaces, indexPlace, nameMatchesFirst, type Sort, sortPlaces } from './places.ts'
 import { PEEK_HEIGHT, Sheet, type SheetState } from './Sheet.tsx'
 
 const SOURCE_URL = 'https://keruletkartya.budavar.hu/elfogadohelyek/elfogadohelyek-listaja'
@@ -63,7 +63,11 @@ export default function App() {
   const [allCategories, setAllCategories] = useState(false)
 
   const places = useMemo(
-    () => sortPlaces(filterPlaces(allPlaces, { query, categories: activeCategories }), sort, origin),
+    () =>
+      nameMatchesFirst(
+        sortPlaces(filterPlaces(allPlaces, { query, categories: activeCategories }), sort, origin),
+        query,
+      ),
     [query, activeCategories, sort, origin],
   )
   // A place hidden by the filters is no longer selected.
