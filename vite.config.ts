@@ -5,4 +5,8 @@ import { defineConfig } from 'vite'
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  build: {
+    // mapbox-gl is about 1.9 MB and already its own lazy chunk.
+    chunkSizeWarningLimit: 2000,
+  },
 })
