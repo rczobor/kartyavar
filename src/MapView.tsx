@@ -1,9 +1,10 @@
 import 'mapbox-gl/dist/mapbox-gl.css'
-import type { Map as MapboxMap, SymbolLayerSpecification } from 'mapbox-gl'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import type { ExpressionSpecification, GeolocateControl as MapboxGeolocate, Map as MapboxMap } from 'mapbox-gl'
+import { type Ref, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react'
 import MapGL, { GeolocateControl, Layer, type MapRef, NavigationControl, Source } from 'react-map-gl/mapbox'
+import { FAMILY_STYLE } from './family.tsx'
 import type { Coords } from './place.ts'
-import type { IndexedPlace } from './places.ts'
+import { FAMILIES, type Family, type IndexedPlace } from './places.ts'
 
 const TOKEN = import.meta.env.VITE_MAPBOX_TOKEN
 
@@ -14,70 +15,101 @@ const START_VIEW = { longitude: 19.0345, latitude: 47.4995, zoom: 14 }
 // Map layers can't read CSS variables, so these repeat the colours in index.css.
 const THEMES = {
   light: {
-    style: 'mapbox://styles/mapbox/light-v11',
-    pin: '#16211c',
-    onPin: '#ffffff',
-    ring: '#ffffff',
-    accent: '#0f6e56',
-    onAccent: '#ffffff',
+    ink: '#1b231e',
+    ring: '#fdfdfc',
+    onBadge: '#ffffff',
+    families: { food: '#c2552d', shop: '#b07a14', health: '#2c7a57', culture: '#5a55a3', service: '#7a4a35' },
   },
   dark: {
-    style: 'mapbox://styles/mapbox/dark-v11',
-    pin: '#e8efe9',
-    onPin: '#141a17',
-    ring: '#141a17',
-    accent: '#5dcaa5',
-    onAccent: '#04342c',
+    ink: '#e8eee8',
+    ring: '#161d19',
+    onBadge: '#141b17',
+    families: { food: '#ea7a52', shop: '#e6b03c', health: '#57bd8c', culture: '#a39ff0', service: '#c39378' },
   },
-}
+} satisfies Record<string, { ink: string; ring: string; onBadge: string; families: Record<Family, string> }>
 type ThemeName = keyof typeof THEMES
 const THEME_NAMES: ThemeName[] = ['light', 'dark']
 
-const PLACE_LAYERS = ['dots', 'pills']
-const pillId = (theme: ThemeName, selected: boolean) => `pill-${theme}${selected ? '-selected' : ''}`
+// The places are the only points of interest here, so the basemap keeps its own shops,
+// stations and 3D buildings out of the way.
+const QUIET = {
+  theme: 'faded',
+  showPointOfInterestLabels: false,
+  showTransitLabels: false,
+  show3dObjects: false,
+}
+const BASEMAP = {
+  light: {
+    ...QUIET,
+    lightPreset: 'day',
+    colorLand: '#e8ebe5',
+    colorRoads: '#f9faf8',
+    colorWater: '#c3d9d8',
+    colorGreenspace: '#cfe0c9',
+    colorRoadLabels: '#5f6a62',
+  },
+  dark: {
+    ...QUIET,
+    lightPreset: 'night',
+    colorLand: '#5b6652',
+    colorRoads: '#8d9a8a',
+    colorWater: '#33636a',
+    colorGreenspace: '#4c7a50',
+    colorRoadLabels: '#98a59c',
+  },
+}
 
-const PILL = { width: 24, height: 20, radius: 9, border: 1.5, scale: 2 }
+const PLACE_LAYERS = ['dots', 'badges']
+const badgeId = (theme: ThemeName, family: Family) => `badge-${theme}-${family}`
 
-/** A rounded rectangle whose middle stretches to fit the label ("5%" or "100%"). */
-function pillImage(fill: string, ring: string): ImageData | null {
-  const { width, height, radius, border, scale } = PILL
+// Drawn at four times its size so the selected pin, shown larger, stays sharp on phones.
+const BADGE = { radius: 11, ring: 1.75, glyph: 13, scale: 4 }
+
+/** A family's icon on a disc of its colour, with a ring that lifts it off the map. */
+function badgeImage(family: Family, theme: ThemeName): ImageData | null {
+  const { radius, ring, glyph, scale } = BADGE
+  const size = 2 * (radius + ring)
   const canvas = document.createElement('canvas')
-  canvas.width = width * scale
-  canvas.height = height * scale
+  canvas.width = canvas.height = size * scale
   const context = canvas.getContext('2d')
   if (!context) return null
+  const { ring: ringColour, onBadge, families } = THEMES[theme]
   context.scale(scale, scale)
-  context.fillStyle = ring
+  context.fillStyle = ringColour
   context.beginPath()
-  context.roundRect(0, 0, width, height, radius)
+  context.arc(size / 2, size / 2, radius + ring, 0, 2 * Math.PI)
   context.fill()
-  context.fillStyle = fill
+  context.fillStyle = families[family]
   context.beginPath()
-  context.roundRect(border, border, width - 2 * border, height - 2 * border, radius - border)
+  context.arc(size / 2, size / 2, radius, 0, 2 * Math.PI)
   context.fill()
+  // Phosphor's filled icons are a single path on a 256-unit square.
+  const path = / d="([^"]+)"/.exec(FAMILY_STYLE[family].svg)?.[1]
+  if (path) {
+    context.translate((size - glyph) / 2, (size - glyph) / 2)
+    context.scale(glyph / 256, glyph / 256)
+    context.fillStyle = onBadge
+    context.fill(new Path2D(path))
+  }
   return context.getImageData(0, 0, canvas.width, canvas.height)
 }
 
-// A style swap (light ↔ dark) drops added images, so this runs again after each one.
-function addPillImages(map: MapboxMap) {
-  const { width, height, radius, scale } = PILL
+function addBadgeImages(map: MapboxMap) {
   for (const theme of THEME_NAMES) {
-    for (const selected of [false, true]) {
-      const id = pillId(theme, selected)
+    for (const family of FAMILIES) {
+      const id = badgeId(theme, family)
       if (map.hasImage(id)) continue
-      const image = pillImage(selected ? THEMES[theme].accent : THEMES[theme].pin, THEMES[theme].ring)
-      if (!image) continue
-      map.addImage(id, image, {
-        pixelRatio: scale,
-        stretchX: [[radius * scale, (width - radius) * scale]],
-        stretchY: [[radius * scale, (height - radius) * scale]],
-        content: [7 * scale, 3 * scale, (width - 7) * scale, (height - 3) * scale],
-      })
+      const image = badgeImage(family, theme)
+      if (image) map.addImage(id, image, { pixelRatio: BADGE.scale })
     }
   }
 }
 
+/** What the rest of the app can ask the map to do. */
+export type MapHandle = { locate: () => void }
+
 type Props = {
+  ref?: Ref<MapHandle>
   places: readonly IndexedPlace[]
   selected: IndexedPlace | undefined
   onSelect: (id: string | null) => void
@@ -90,12 +122,15 @@ type Props = {
   bottomInset: number
 }
 
-export function MapView({ places, selected, onSelect, onLocate, dark, zoomButtons, topInset, bottomInset }: Props) {
+export function MapView({ ref, places, selected, onSelect, onLocate, dark, zoomButtons, topInset, bottomInset }: Props) {
   const mapRef = useRef<MapRef>(null)
-  const [imagesReady, setImagesReady] = useState(false)
+  const geolocateRef = useRef<MapboxGeolocate>(null)
+  const [loaded, setLoaded] = useState(false)
   const [hovering, setHovering] = useState(false)
   const themeName: ThemeName = dark ? 'dark' : 'light'
   const theme = THEMES[themeName]
+
+  useImperativeHandle(ref, () => ({ locate: () => geolocateRef.current?.trigger() }), [])
 
   const data = useMemo(
     () => ({
@@ -106,11 +141,7 @@ export function MapView({ places, selected, onSelect, onLocate, dark, zoomButton
               {
                 type: 'Feature' as const,
                 geometry: { type: 'Point' as const, coordinates: [place.coords.lng, place.coords.lat] },
-                properties: {
-                  id: place.id,
-                  label: place.percent === null ? '' : `${place.percent}%`,
-                  percent: place.percent ?? 0,
-                },
+                properties: { id: place.id, name: place.name, family: place.family },
               },
             ]
           : [],
@@ -131,6 +162,12 @@ export function MapView({ places, selected, onSelect, onLocate, dark, zoomButton
     })
   }, [selected, topInset, bottomInset])
 
+  // Light and dark are one style with a different time of day, so switching keeps the pins.
+  // The map is created with the scheme of that moment (below); this follows later changes.
+  useEffect(() => {
+    if (loaded) mapRef.current?.getMap().setConfig('basemap', BASEMAP[themeName])
+  }, [themeName, loaded])
+
   if (!TOKEN) {
     return (
       <div className="flex h-full items-center justify-center bg-raised p-8 text-center text-muted">
@@ -140,17 +177,20 @@ export function MapView({ places, selected, onSelect, onLocate, dark, zoomButton
   }
 
   const selectedId = selected?.id ?? ''
-  const pillLayout: NonNullable<SymbolLayerSpecification['layout']> = {
-    'text-field': ['get', 'label'],
-    'text-font': ['DIN Pro Medium', 'Arial Unicode MS Regular'],
-    'icon-text-fit': 'both',
-  }
+  const familyColour: ExpressionSpecification = [
+    'match',
+    ['get', 'family'],
+    ...FAMILIES.flatMap((family) => [family, theme.families[family]]),
+    theme.ink,
+  ]
+  const badgeIcon: ExpressionSpecification = ['concat', `badge-${themeName}-`, ['get', 'family']]
 
   return (
     <MapGL
       ref={mapRef}
       mapboxAccessToken={TOKEN}
-      mapStyle={theme.style}
+      mapStyle="mapbox://styles/mapbox/standard"
+      config={{ basemap: BASEMAP[themeName] }}
       initialViewState={{
         // Opened from a link to one place: start on it.
         ...(selected?.coords
@@ -163,10 +203,8 @@ export function MapView({ places, selected, onSelect, onLocate, dark, zoomButton
       onMouseEnter={() => setHovering(true)}
       onMouseLeave={() => setHovering(false)}
       onLoad={({ target }) => {
-        addPillImages(target)
-        target.on('style.load', () => addPillImages(target))
-        target.on('styleimagemissing', () => addPillImages(target))
-        setImagesReady(true)
+        addBadgeImages(target)
+        setLoaded(true)
       }}
       onClick={({ target, point }) => {
         // A finger-sized box around the tap, so small dots are still easy to hit.
@@ -184,6 +222,7 @@ export function MapView({ places, selected, onSelect, onLocate, dark, zoomButton
       }}
     >
       <GeolocateControl
+        ref={geolocateRef}
         position="top-right"
         positionOptions={{ enableHighAccuracy: true }}
         trackUserLocation
@@ -192,56 +231,40 @@ export function MapView({ places, selected, onSelect, onLocate, dark, zoomButton
       {zoomButtons && <NavigationControl position="top-right" showCompass={false} />}
 
       <Source id="places" type="geojson" data={data}>
-        {/* Every place is a dot; a discount pill sits on top wherever there is room,
-            biggest discounts first. Zooming in reveals the rest. */}
+        {/* Every place is a dot in its family's colour; a badge with the family's icon sits on
+            top wherever there is room. Zooming in reveals the rest. Emissive strength keeps
+            the colours true at night, when the basemap dims everything else. */}
         <Layer
           id="dots"
           type="circle"
           paint={{
-            'circle-radius': 5,
-            'circle-color': theme.pin,
+            'circle-radius': 4.5,
+            'circle-color': familyColour,
             'circle-stroke-width': 1.5,
             'circle-stroke-color': theme.ring,
+            'circle-emissive-strength': 1,
           }}
         />
-        {imagesReady && (
-          <Layer
-            id="pills"
-            type="symbol"
-            filter={['!=', ['get', 'label'], '']}
-            layout={{
-              ...pillLayout,
-              'icon-image': pillId(themeName, false),
-              'text-size': 12,
-              'symbol-sort-key': ['-', 0, ['get', 'percent']],
-            }}
-            paint={{ 'text-color': theme.onPin }}
-          />
+        {loaded && (
+          <Layer id="badges" type="symbol" layout={{ 'icon-image': badgeIcon, 'icon-padding': 4 }} />
         )}
-        <Layer
-          id="selected-dot"
-          type="circle"
-          filter={['==', ['get', 'id'], selectedId]}
-          paint={{
-            'circle-radius': 8,
-            'circle-color': theme.accent,
-            'circle-stroke-width': 2,
-            'circle-stroke-color': theme.ring,
-          }}
-        />
-        {imagesReady && (
+        {loaded && (
           <Layer
-            id="selected-pill"
+            id="selected"
             type="symbol"
-            filter={['all', ['==', ['get', 'id'], selectedId], ['!=', ['get', 'label'], '']]}
+            filter={['==', ['get', 'id'], selectedId]}
             layout={{
-              ...pillLayout,
-              'icon-image': pillId(themeName, true),
-              'text-size': 14,
+              'icon-image': badgeIcon,
+              'icon-size': 1.6,
               'icon-allow-overlap': true,
+              'text-field': ['get', 'name'],
+              'text-font': ['DIN Pro Bold', 'Arial Unicode MS Bold'],
+              'text-size': 13,
+              'text-anchor': 'top',
+              'text-offset': [0, 1.7],
               'text-allow-overlap': true,
             }}
-            paint={{ 'text-color': theme.onAccent }}
+            paint={{ 'text-color': theme.ink, 'text-halo-color': theme.ring, 'text-halo-width': 1.5 }}
           />
         )}
       </Source>

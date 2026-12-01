@@ -1,4 +1,6 @@
+import { EnvelopeSimple, GlobeSimple, GoogleLogo, NavigationArrow, ShareNetwork } from '@phosphor-icons/react'
 import { useEffect, useRef, useState } from 'react'
+import { FAMILY_STYLE } from './family.tsx'
 import { writeLink } from './link.ts'
 import type { Coords } from './place.ts'
 import { distanceKm, type IndexedPlace } from './places.ts'
@@ -9,15 +11,17 @@ function formatDistance(km: number): string {
   return km < 1 ? `${Math.round(km * 100) * 10} m` : `${oneDecimal.format(km)} km`
 }
 
-const actionClass =
-  'rounded-full border border-line px-3.5 py-2 text-sm font-medium transition-colors hover:bg-raised active:bg-raised'
+const actionShape = 'flex h-10 items-center gap-1.5 rounded-full pr-4 pl-3 text-sm font-semibold transition-colors'
+// Actions sit on a selected row, which is already 'raised'.
+const actionClass = `${actionShape} bg-surface hover:bg-line active:bg-line`
+const primaryActionClass = `${actionShape} bg-ink text-surface`
 
 /** Shares a link that opens the app on this place, whatever the sharer had filtered. */
 function ShareButton({ place }: { place: IndexedPlace }) {
   const [copied, setCopied] = useState(false)
 
   async function share() {
-    const link = writeLink({ query: '', categories: new Set(), sort: 'discount', selectedId: place.id })
+    const link = writeLink({ query: '', families: new Set(), sort: null, selectedId: place.id })
     const url = new URL(`?${link}`, location.href).href
     try {
       // Phones get their share sheet; with a mouse, copying the link is the useful thing.
@@ -34,17 +38,18 @@ function ShareButton({ place }: { place: IndexedPlace }) {
 
   return (
     <button type="button" className={actionClass} onClick={share}>
+      <ShareNetwork aria-hidden="true" className="size-4" />
       <span aria-live="polite">{copied ? 'Link másolva' : 'Megosztás'}</span>
     </button>
   )
 }
 
 function PlaceDetails({ place }: { place: IndexedPlace }) {
-  const { coords, phone, web, email, discount, percent } = place
-  // The stamp already shows a plain "10%"; anything longer needs spelling out.
+  const { name, address, coords, web, email, discount, percent } = place
+  // The row already shows a plain "10%"; anything longer needs spelling out.
   const discountNote = discount && discount !== `${percent}%` ? discount : undefined
   return (
-    <div className="px-4 pb-4">
+    <div className="px-3.5 pb-3.5">
       {discountNote && (
         <p className="text-sm">
           <span className="font-medium">Kedvezmény:</span> {discountNote}
@@ -54,20 +59,27 @@ function PlaceDetails({ place }: { place: IndexedPlace }) {
       <div className="mt-3 flex flex-wrap gap-2">
         {coords && (
           <a
-            className={`${actionClass} border-accent bg-accent text-on-accent hover:bg-accent active:bg-accent`}
+            className={primaryActionClass}
             href={`https://www.google.com/maps/dir/?api=1&destination=${coords.lat},${coords.lng}`}
             target="_blank"
             rel="noreferrer"
           >
+            <NavigationArrow aria-hidden="true" weight="fill" className="size-4" />
             Útvonal
           </a>
         )}
-        {phone && (
-          // Some entries add an extension after a slash; dial the main number.
-          <a className={actionClass} href={`tel:${phone.split('/')[0].replace(/[^\d+]/g, '')}`}>
-            Hívás
-          </a>
-        )}
+        {/* Google's page for the place has what the source lacks: opening hours, photos, reviews
+            and a number to call. */}
+        <a
+          className={actionClass}
+          href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([name, address].filter(Boolean).join(', '))}`}
+          target="_blank"
+          rel="noreferrer"
+          aria-label="Megnyitás a Google Térképen"
+        >
+          <GoogleLogo aria-hidden="true" weight="bold" className="size-4" />
+          Térkép
+        </a>
         {web && (
           <a
             className={actionClass}
@@ -75,11 +87,13 @@ function PlaceDetails({ place }: { place: IndexedPlace }) {
             target="_blank"
             rel="noreferrer"
           >
+            <GlobeSimple aria-hidden="true" className="size-4" />
             Honlap
           </a>
         )}
         {email && (
           <a className={actionClass} href={`mailto:${email}`}>
+            <EnvelopeSimple aria-hidden="true" className="size-4" />
             E-mail
           </a>
         )}
@@ -112,10 +126,14 @@ export function PlaceList({ places, selectedId, onSelect, origin, onClearFilters
 
   if (places.length === 0) {
     return (
-      <div className="px-4 py-10 text-center">
-        <p className="font-medium">Nincs ilyen elfogadóhely</p>
+      <div className="px-5 py-10 text-center">
+        <p className="font-semibold">Nincs ilyen elfogadóhely</p>
         <p className="mt-1 text-sm text-muted">Próbálj más keresőszót, vagy töröld a szűrőket.</p>
-        <button type="button" className={`${actionClass} mt-4`} onClick={onClearFilters}>
+        <button
+          type="button"
+          className={`${actionShape} mx-auto mt-4 bg-raised pl-4 hover:bg-line active:bg-line`}
+          onClick={onClearFilters}
+        >
           Szűrők törlése
         </button>
       </div>
@@ -123,28 +141,42 @@ export function PlaceList({ places, selectedId, onSelect, origin, onClearFilters
   }
 
   return (
-    <ul className="divide-y divide-line">
+    <ul className="px-1.5">
       {places.map((place) => {
         const selected = place.id === selectedId
+        const { Icon, text, tint } = FAMILY_STYLE[place.family]
         const street = place.address?.replace(/^\d{4,5}\.?\s+Budapest,?\s*/, '')
         const distance = origin && place.coords ? formatDistance(distanceKm(origin, place.coords)) : undefined
         return (
-          <li key={place.id} ref={selected ? selectedRef : undefined} className={selected ? 'bg-raised' : undefined}>
+          <li
+            key={place.id}
+            ref={selected ? selectedRef : undefined}
+            className={`rounded-2xl ${selected ? 'bg-raised' : ''}`}
+          >
             <button
               type="button"
               aria-expanded={selected}
-              className="flex w-full items-center gap-3 px-4 py-3 text-left transition-colors hover:bg-raised active:bg-raised"
+              className="flex w-full items-center gap-3 rounded-2xl px-3.5 py-2.5 text-left transition-colors hover:bg-raised active:bg-raised"
               onClick={() => onSelect(selected ? null : place.id)}
             >
+              <span className={`flex size-10 shrink-0 items-center justify-center rounded-xl ${tint}`}>
+                <Icon aria-hidden="true" weight="fill" className={`size-5.5 ${text}`} />
+              </span>
               <span className="min-w-0 flex-1">
-                <span className="block font-medium leading-snug">{place.name}</span>
+                <span className="block font-semibold leading-snug">{place.name}</span>
                 <span className="block truncate text-sm text-muted">
-                  {[street, distance].filter(Boolean).join(' · ') || place.service}
+                  {[place.category, street].filter(Boolean).join(', ') || place.service}
                 </span>
               </span>
-              {place.percent !== null && (
-                <span className="shrink-0 text-xl font-semibold tabular-nums text-accent">{place.percent}%</span>
-              )}
+              {/* Which places take the card is the point; the size of the discount comes second. */}
+              <span className="flex shrink-0 flex-col items-end gap-0.5 tabular-nums">
+                {place.percent !== null && (
+                  <span className="text-sm font-semibold">
+                    {place.percent}%<span className="sr-only"> kedvezmény</span>
+                  </span>
+                )}
+                {distance && <span className="text-xs text-muted">{distance}</span>}
+              </span>
             </button>
             {selected && <PlaceDetails place={place} />}
           </li>
