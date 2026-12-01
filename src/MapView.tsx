@@ -258,9 +258,6 @@ export function MapView({
         // A finger-sized box around the tap, so small dots are still easy to hit.
         const reach = 14
         const [hit] = [
-          // What is drawn exactly there comes first. Only this looks for the selected place
-          // and its name: in the box they would win over the pins around them.
-          ...target.queryRenderedFeatures(point, { layers: onMap([...PLACE_LAYERS, 'selected']) }),
           ...target.queryRenderedFeatures(
             [
               [point.x - reach, point.y - reach],
@@ -268,6 +265,8 @@ export function MapView({
             ],
             { layers: onMap(PLACE_LAYERS) },
           ),
+          // Only then the selected place's name, which can cover its neighbours' dots.
+          ...target.queryRenderedFeatures(point, { layers: onMap(['selected']) }),
         ]
         const id: unknown = hit?.properties?.id
         onSelect(typeof id === 'string' ? id : null)
