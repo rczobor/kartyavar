@@ -40,7 +40,7 @@ test('a place takes the family of its first specific category', () => {
   assert.equal(place({ name: 'D' }).family, 'service')
 })
 
-test('family filter keeps places in any of the chosen families', () => {
+test('family filter keeps places whose main family is one of the chosen', () => {
   const places = [
     place({ name: 'A', categories: ['Étterem', 'Vendéglátás'] }),
     place({ name: 'B', categories: ['Könyv'] }),
@@ -49,8 +49,10 @@ test('family filter keeps places in any of the chosen families', () => {
   ]
   const filter = (...families: Family[]) => names(filterPlaces(places, { query: '', families: new Set(families) }))
   assert.deepEqual(filter('shop', 'food'), ['A', 'B'])
-  // Shown under health, still found under the catch-all it also carries.
-  assert.deepEqual(filter('service'), ['D'])
+  assert.deepEqual(filter('health'), ['C', 'D'])
+  // The optician also carries the catch-all category, but shows the health icon, so the
+  // service chip leaves it out.
+  assert.deepEqual(filter('service'), [])
 })
 
 test('reads the largest percentage out of free-text discounts', () => {
