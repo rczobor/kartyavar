@@ -146,7 +146,10 @@ export default function App() {
           Desktop: both stack in a panel on the left. */}
       <div className="pointer-events-none absolute inset-0 flex flex-col md:pointer-events-auto md:right-auto md:w-[26rem] md:border-r md:border-line md:bg-surface">
         <header className="pointer-events-auto shrink-0 pt-[calc(env(safe-area-inset-top,0px)+0.75rem)] pb-2 md:border-b md:border-line md:pt-5 md:pb-3">
-          <h1 className="sr-only px-5 font-display text-2xl font-bold tracking-tight md:not-sr-only md:mb-4 md:px-5">
+          <h1 className="sr-only px-5 font-display text-2xl font-bold tracking-tight md:not-sr-only md:mb-4 md:flex md:items-center md:gap-2.5 md:px-5">
+            {/* The favicon's castle on the round shape of a map pin. The file follows light and
+                dark by itself. */}
+            <img src="/mark.svg" alt="" className="size-8 shrink-0" />
             Kerületkártya elfogadóhelyek
           </h1>
           {/* Both float on the map on phones, so they need a shadow there; on desktop the search
