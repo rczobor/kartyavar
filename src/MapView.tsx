@@ -1,6 +1,6 @@
 import 'mapbox-gl/dist/mapbox-gl.css'
 import type { ExpressionSpecification, GeolocateControl as MapboxGeolocate, Map as MapboxMap } from 'mapbox-gl'
-import { type Ref, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react'
+import { type Ref, useEffect, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import MapGL, { GeolocateControl, Layer, type MapRef, NavigationControl, Source } from 'react-map-gl/mapbox'
 import { FAMILY_STYLE } from './family.tsx'
 import type { Coords } from './place.ts'
@@ -142,6 +142,8 @@ type Props = {
   dark: boolean
   /** Shows zoom buttons; phones pinch instead. */
   zoomButtons: boolean
+  /** Whether the desktop side panel takes its share of the width; the map resizes when it changes. */
+  panelOpen: boolean
   /** Pixels of the map hidden under the search bar and the list sheet. */
   topInset: number
   bottomInset: number
@@ -157,6 +159,7 @@ export function MapView({
   onFollowChange,
   dark,
   zoomButtons,
+  panelOpen,
   topInset,
   bottomInset,
 }: Props) {
@@ -186,6 +189,13 @@ export function MapView({
     }),
     [places],
   )
+
+  // Mapbox only notices the window resizing, not its container. This has to run before the
+  // move below, which would otherwise centre a place on the old width. Without the event's
+  // type, the locate control takes the resize for a drag and stops following the user.
+  useLayoutEffect(() => {
+    mapRef.current?.resize({ originalEvent: { type: 'resize' } })
+  }, [panelOpen])
 
   // Bring the selected place into the part of the map that isn't covered. This also runs
   // when the sheet resizes, so it tilts only for a newly selected place: recentring must

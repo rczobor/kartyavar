@@ -1,4 +1,4 @@
-import { ArrowsDownUp, CaretDown, CrosshairSimple, MagnifyingGlass } from '@phosphor-icons/react'
+import { ArrowsDownUp, CaretDown, CrosshairSimple, MagnifyingGlass, SidebarSimple } from '@phosphor-icons/react'
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import meta from './data/meta.json'
 import placesJson from './data/places.json'
@@ -66,6 +66,8 @@ export default function App() {
   const [locationDenied, setLocationDenied] = useState(false)
   const [following, setFollowing] = useState(false)
   const [sheet, setSheet] = useState<SheetState>('half')
+  // Desktop only, as 'sheet' is for phones. Both are set together, whichever one is showing.
+  const [panelOpen, setPanelOpen] = useState(true)
   const mapRef = useRef<MapHandle>(null)
 
   // Until the user picks an order: nearest first once their position is known, by name before.
@@ -98,8 +100,10 @@ export default function App() {
 
   function select(id: string | null) {
     setSelectedId(id)
+    if (!id) return
     // Half height shows the place's details and leaves its pin visible above.
-    if (id) setSheet('half')
+    setSheet('half')
+    setPanelOpen(true)
   }
 
   function toggleFamily(family: Family) {
@@ -114,6 +118,7 @@ export default function App() {
     setLocationDenied(true)
     // The hint doesn't fit on the collapsed sheet.
     setSheet((current) => (current === 'peek' ? 'half' : current))
+    setPanelOpen(true)
   }
 
   function changeSort(next: Sort) {
@@ -129,11 +134,13 @@ export default function App() {
     )
   }
 
+  const panelLabel = panelOpen ? 'Oldalsáv elrejtése' : 'Oldalsáv megjelenítése'
+
   return (
     <div className="relative h-dvh overflow-hidden">
       {/* isolate keeps the map's own z-indexed buttons underneath the panels drawn over it. */}
       <div
-        className="absolute inset-0 isolate md:left-[26rem]"
+        className={`absolute inset-0 isolate ${panelOpen ? 'md:left-[26rem]' : ''}`}
         style={{ '--map-bottom-inset': desktop ? '0px' : `calc(${bottomInset}px + env(safe-area-inset-bottom, 0px))` }}
       >
         <MapView
@@ -146,21 +153,45 @@ export default function App() {
             setLocationDenied(false)
           }}
           // A temporary error can repeat while the map follows the position, so only a
-          // refusal, which ends that, may open the sheet.
+          // refusal, which ends that, may open the sheet or the panel.
           onLocateError={(refused) => (refused ? showLocationHint() : setLocationDenied(true))}
           onFollowChange={setFollowing}
           dark={dark}
           zoomButtons={desktop}
+          panelOpen={panelOpen}
           topInset={topInset}
           bottomInset={bottomInset}
         />
       </div>
 
+      {/* Sits at the end of the panel's title row, or on the map once the panel is hidden. It
+          stays outside the panel so it is one button throughout and keeps the keyboard focus. */}
+      <button
+        type="button"
+        aria-label={panelLabel}
+        title={panelLabel}
+        onClick={() => setPanelOpen(!panelOpen)}
+        className={`absolute top-4 z-10 hidden size-10 items-center justify-center rounded-xl transition-colors md:flex ${
+          // Open, its right edge lines up with the search bar's: 1rem in from the panel's border.
+          panelOpen
+            ? 'left-[calc(26rem-1px-3.5rem)] bg-raised hover:bg-line'
+            : 'left-4 bg-surface shadow-md hover:bg-raised'
+        }`}
+      >
+        <SidebarSimple aria-hidden="true" className="size-5.5" />
+      </button>
+
       {/* Phone: search floats over the map and the list is a pull-up sheet.
-          Desktop: both stack in a panel on the left. */}
-      <div className="pointer-events-none absolute inset-0 flex flex-col md:pointer-events-auto md:right-auto md:w-[26rem] md:border-r md:border-line md:bg-surface">
+          Desktop: both stack in a panel on the left. Hidden, it is invisible rather than
+          removed, which keeps the list's scroll position but takes it out of the tab order. */}
+      <div
+        className={`pointer-events-none absolute inset-0 flex flex-col md:pointer-events-auto md:right-auto md:w-[26rem] md:border-r md:border-line md:bg-surface ${
+          panelOpen ? '' : 'md:invisible'
+        }`}
+      >
         <header className="pointer-events-auto shrink-0 pt-[calc(env(safe-area-inset-top,0px)+0.75rem)] pb-2 md:border-b md:border-line md:pt-5 md:pb-3">
-          <h1 className="sr-only px-5 font-display text-2xl font-bold tracking-tight md:not-sr-only md:mb-4 md:flex md:items-center md:gap-2.5 md:px-5">
+          {/* The space on the right is for the button that hides the panel. */}
+          <h1 className="sr-only font-display text-xl font-bold tracking-tight md:not-sr-only md:mb-4 md:flex md:items-center md:gap-2.5 md:pr-18 md:pl-5">
             {/* The favicon's castle on the round shape of a map pin. The file follows light and
                 dark by itself. */}
             <img src="/mark.svg" alt="" className="size-8 shrink-0" />

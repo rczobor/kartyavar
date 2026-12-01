@@ -136,6 +136,25 @@ test('the phone sheet expands for a search, resizes by its title and never close
   await expect(handle).toHaveAccessibleName('Lista kisebbre')
 })
 
+test('the desktop side panel hides and comes back as it was', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'On phones the list is a pull-up sheet.')
+  const hide = page.getByRole('button', { name: 'Oldalsáv elrejtése' })
+  const show = page.getByRole('button', { name: 'Oldalsáv megjelenítése' })
+  await search(page).fill('a')
+  const last = rows(page).last()
+  await last.scrollIntoViewIfNeeded()
+
+  await hide.click()
+  await expect(search(page)).toBeHidden()
+  await expect(last).toBeHidden()
+  await expect(show).toBeFocused()
+
+  await show.click()
+  await expect(hide).toBeVisible()
+  await expect(search(page)).toHaveValue('a')
+  await expect(last).toBeInViewport()
+})
+
 test('coming back after a while loads a new version, but not under someone using the page', async ({ page }) => {
   await search(page).fill('a')
   await expect(page).toHaveURL('/?q=a')
