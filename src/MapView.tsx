@@ -12,6 +12,10 @@ const TOKEN = import.meta.env.VITE_MAPBOX_TOKEN
 // phone zooms out so far that the pins pile up.
 const START_VIEW = { longitude: 19.0345, latitude: 47.4995, zoom: 14 }
 
+// The map lies flat for browsing and leans back while a place is open, which is when the
+// 3D buildings show.
+const SELECTED_PITCH = 45
+
 // Map layers can't read CSS variables, so these repeat the colours in index.css.
 const THEMES = {
   light: {
@@ -31,12 +35,12 @@ type ThemeName = keyof typeof THEMES
 const THEME_NAMES: ThemeName[] = ['light', 'dark']
 
 // The places are the only points of interest here, so the basemap keeps its own shops,
-// stations and 3D buildings out of the way.
+// stations and trees out of the way. Its 3D buildings stay, for the tilted view.
 const QUIET = {
   theme: 'faded',
   showPointOfInterestLabels: false,
   showTransitLabels: false,
-  show3dObjects: false,
+  show3dTrees: false,
 }
 /** The style tints shopping, school, hospital and industrial areas; here they are all just land. */
 const land = (colour: string) => ({
@@ -190,10 +194,20 @@ export function MapView({
     map.easeTo({
       center: [selected.coords.lng, selected.coords.lat],
       zoom: Math.max(map.getZoom(), 15.5),
+      pitch: SELECTED_PITCH,
       padding: { top: topInset, bottom: bottomInset, left: 0, right: 0 },
       duration: 600,
     })
   }, [selected, topInset, bottomInset])
+
+  // Lie flat again once the place is closed. Any camera move stops the map following the
+  // user, so this stays apart from the effect above, which also runs when the sheet
+  // resizes, and leaves a map that is already flat alone.
+  const tilted = Boolean(selected?.coords)
+  useEffect(() => {
+    const map = mapRef.current
+    if (!tilted && map && map.getPitch() !== 0) map.easeTo({ pitch: 0, duration: 600 })
+  }, [tilted])
 
   // Light and dark are one style with a different time of day, so switching keeps the pins.
   // The map is created with the scheme of that moment (below); this follows later changes.
@@ -227,7 +241,7 @@ export function MapView({
       initialViewState={{
         // Opened from a link to one place: start on it.
         ...(selected?.coords
-          ? { longitude: selected.coords.lng, latitude: selected.coords.lat, zoom: 16 }
+          ? { longitude: selected.coords.lng, latitude: selected.coords.lat, zoom: 16, pitch: SELECTED_PITCH }
           : START_VIEW),
         padding: { top: topInset, bottom: bottomInset, left: 0, right: 0 },
       }}
