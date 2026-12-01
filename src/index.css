@@ -144,16 +144,8 @@
   }
 }
 
-/* Phones have their own locate button beside the search bar, and pinch to zoom. The map's
-   button stays in the page, hidden, because the app's one works through it. The extra class
-   outranks Mapbox's stylesheet, which loads later. */
-@media (width < 48rem) {
-  .mapboxgl-map .mapboxgl-ctrl-top-right {
-    display: none;
-  }
-}
-
-/* Keep the map's logo and attribution clear of the sheet that floats over it on phones. */
+/* Keep the map's logo and attribution clear of the sheet that floats over it on phones. The
+   extra class outranks Mapbox's stylesheet, which loads later. */
 .mapboxgl-map .mapboxgl-ctrl-bottom-left,
 .mapboxgl-map .mapboxgl-ctrl-bottom-right {
   bottom: var(--map-bottom-inset, 0px);

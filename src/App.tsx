@@ -1,9 +1,10 @@
-import { ArrowsDownUp, CaretDown, CrosshairSimple, MagnifyingGlass, SidebarSimple } from '@phosphor-icons/react'
+import { ArrowsDownUp, CaretDown, MagnifyingGlass, SidebarSimple } from '@phosphor-icons/react'
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import meta from './data/meta.json'
 import placesJson from './data/places.json'
 import { FAMILY_STYLE } from './family.tsx'
 import { readLink, writeLink } from './link.ts'
+import { LocateButton, type LocateState } from './MapButtons.tsx'
 import { type MapHandle, MapView } from './MapView.tsx'
 import type { Coords, Place } from './place.ts'
 import { PlaceList } from './PlaceList.tsx'
@@ -63,12 +64,37 @@ export default function App() {
   const [sortChoice, setSortChoice] = useState(opened.sort)
   const [selectedId, setSelectedId] = useState(opened.selectedId)
   const [origin, setOrigin] = useState<Coords | null>(null)
-  const [locationDenied, setLocationDenied] = useState(false)
+  // Blocked is the browser's setting, which the locate button shows. Failed is the last try,
+  // which a message explains.
+  const [locationBlocked, setLocationBlocked] = useState(false)
+  const [locationFailed, setLocationFailed] = useState(false)
   const [following, setFollowing] = useState(false)
   const [sheet, setSheet] = useState<SheetState>('half')
   // Desktop only, as 'sheet' is for phones. Both are set together, whichever one is showing.
   const [panelOpen, setPanelOpen] = useState(true)
   const mapRef = useRef<MapHandle>(null)
+  const locateState: LocateState = locationBlocked ? 'blocked' : following ? 'following' : 'off'
+
+  // Shows a block before the first try, and clears it once it is lifted.
+  useEffect(() => {
+    const controller = new AbortController()
+    const { signal } = controller
+    // Not in older browsers; there the first failed try shows the block.
+    navigator.permissions?.query({ name: 'geolocation' }).then(
+      (permission) => {
+        if (signal.aborted) return
+        const update = () => {
+          const blocked = permission.state === 'denied'
+          setLocationBlocked(blocked)
+          if (!blocked) setLocationFailed(false)
+        }
+        update()
+        permission.addEventListener('change', update, { signal })
+      },
+      () => {},
+    )
+    return () => controller.abort()
+  }, [])
 
   // Until the user picks an order: nearest first once their position is known, by name before.
   const sort = sortChoice ?? (origin ? 'distance' : 'name')
@@ -114,8 +140,16 @@ export default function App() {
     })
   }
 
-  function showLocationHint() {
-    setLocationDenied(true)
+  function located(coords: Coords) {
+    setOrigin(coords)
+    setLocationBlocked(false)
+    setLocationFailed(false)
+  }
+
+  function locateFailed(refused: boolean, showHint: boolean) {
+    setLocationBlocked(refused)
+    setLocationFailed(true)
+    if (!showHint) return
     // The hint doesn't fit on the collapsed sheet.
     setSheet((current) => (current === 'peek' ? 'half' : current))
     setPanelOpen(true)
@@ -126,11 +160,10 @@ export default function App() {
     // Sorting by distance needs a position first; switch only once there is one.
     navigator.geolocation.getCurrentPosition(
       ({ coords }) => {
-        setOrigin({ lat: coords.latitude, lng: coords.longitude })
-        setLocationDenied(false)
+        located({ lat: coords.latitude, lng: coords.longitude })
         setSortChoice('distance')
       },
-      showLocationHint,
+      ({ code }) => locateFailed(code === 1, true),
     )
   }
 
@@ -148,16 +181,15 @@ export default function App() {
           places={places}
           selected={selected}
           onSelect={select}
-          onLocate={(coords) => {
-            setOrigin(coords)
-            setLocationDenied(false)
-          }}
-          // A temporary error can repeat while the map follows the position, so only a
-          // refusal, which ends that, may open the sheet or the panel.
-          onLocateError={(refused) => (refused ? showLocationHint() : setLocationDenied(true))}
+          onLocate={located}
+          // A temporary error can repeat while the map follows the position, so it opens the
+          // sheet or the panel only as a search's first result. A refusal ends that, so it
+          // always may.
+          onLocateError={(refused, firstResult) => locateFailed(refused, refused || firstResult)}
           onFollowChange={setFollowing}
           dark={dark}
-          zoomButtons={desktop}
+          locateState={locateState}
+          desktop={desktop}
           panelOpen={panelOpen}
           topInset={topInset}
           bottomInset={bottomInset}
@@ -198,7 +230,7 @@ export default function App() {
             Kerületkártya elfogadóhelyek
           </h1>
           {/* Both float on the map on phones, so they need a shadow there; on desktop the search
-              sits in the panel and the map keeps its own locate button. */}
+              sits in the panel and the locate button moves over to the map's other buttons. */}
           <div className="mx-3 flex gap-2 md:mx-4">
             <label className="flex h-12 min-w-0 flex-1 items-center gap-2.5 rounded-full bg-surface px-4 shadow-md focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ink md:bg-raised md:shadow-none">
               <MagnifyingGlass aria-hidden="true" className="size-5 shrink-0 text-muted" />
@@ -214,19 +246,7 @@ export default function App() {
                 className="min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-muted"
               />
             </label>
-            {/* Pressed while the map follows the position. Like the map's own button, a second
-                tap stops following, so the state has to show. */}
-            <button
-              type="button"
-              aria-label="Saját helyzetem"
-              aria-pressed={following}
-              onClick={() => mapRef.current?.locate()}
-              className={`flex size-12 shrink-0 items-center justify-center rounded-full shadow-md transition-colors md:hidden ${
-                following ? 'bg-ink text-surface' : 'bg-surface active:bg-raised'
-              }`}
-            >
-              <CrosshairSimple aria-hidden="true" className="size-5.5" />
-            </button>
+            {!desktop && <LocateButton state={locateState} onClick={() => mapRef.current?.locate()} />}
           </div>
           <div className="no-scrollbar mt-2.5 flex gap-2 overflow-x-auto px-3 pb-1 md:flex-wrap md:px-4">
             {FAMILIES.map((family) => {
@@ -290,9 +310,11 @@ export default function App() {
             </div>
           }
         >
-          {locationDenied && (
+          {locationFailed && (
             <p role="status" className="shrink-0 px-5 pb-2 text-sm text-muted">
-              A távolság szerinti rendezéshez engedélyezd a helymeghatározást.
+              {locationBlocked
+                ? 'A helyzetedhez engedélyezd a helymeghatározást a böngésződben.'
+                : 'Most nem sikerült megállapítani a helyzetedet.'}
             </p>
           )}
           {/* relative: the rows' screen-reader-only labels are absolutely positioned, and without
