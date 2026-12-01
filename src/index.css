@@ -71,6 +71,76 @@
   scrollbar-width: none;
 }
 
+/* The sort menu is the browser's own <select>, restyled where browsers allow it (Chrome 135,
+   Safari 27). Elsewhere these rules are ignored and it opens the plain system menu, which
+   works the same. Each rule stands alone because one unknown selector voids a whole list. */
+.menu {
+  appearance: base-select;
+}
+
+/* The app draws its own caret. */
+.menu::picker-icon {
+  display: none;
+}
+
+.menu::picker(select) {
+  appearance: base-select;
+  /* Below the button, right edges aligned. */
+  position-area: block-end span-inline-start;
+  margin-top: 0.375rem;
+  padding: 0.375rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.08),
+    0 8px 24px rgb(0 0 0 / 0.16);
+}
+
+.menu option {
+  gap: 0.5rem;
+  padding: 0.625rem 0.875rem 0.625rem 0.625rem;
+  border-radius: 0.625rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.menu option:hover,
+.menu option:focus-visible {
+  background: var(--raised);
+  outline: none;
+}
+
+.menu option:checked {
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .menu::picker(select) {
+    opacity: 0;
+    translate: 0 -0.25rem;
+    transition:
+      opacity 120ms ease-out,
+      translate 120ms ease-out,
+      display 120ms allow-discrete,
+      overlay 120ms allow-discrete;
+  }
+
+  .menu:open::picker(select) {
+    opacity: 1;
+    translate: 0;
+  }
+
+  @starting-style {
+    .menu:open::picker(select) {
+      opacity: 0;
+      translate: 0 -0.25rem;
+    }
+  }
+}
+
 /* Phones have their own locate button beside the search bar, and pinch to zoom. The map's
    button stays in the page, hidden, because the app's one works through it. The extra class
    outranks Mapbox's stylesheet, which loads later. */

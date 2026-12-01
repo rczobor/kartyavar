@@ -1,4 +1,4 @@
-import { CaretDown, CrosshairSimple, MagnifyingGlass } from '@phosphor-icons/react'
+import { ArrowsDownUp, CaretDown, CrosshairSimple, MagnifyingGlass } from '@phosphor-icons/react'
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import meta from './data/meta.json'
 import placesJson from './data/places.json'
@@ -35,10 +35,11 @@ const allPlaces = scraped.map(indexPlace)
 /** The view the page was opened with, when someone followed a shared link. */
 const opened = readLink(location.search, { placeIds: new Set(allPlaces.map((place) => place.id)) })
 
+// One word each: the longest has to fit beside the heading on a phone.
 const SORTS: { value: Sort; label: string }[] = [
-  { value: 'distance', label: 'Legközelebbi' },
-  { value: 'name', label: 'Név szerint' },
-  { value: 'discount', label: 'Legnagyobb kedvezmény' },
+  { value: 'distance', label: 'Távolság' },
+  { value: 'name', label: 'Név' },
+  { value: 'discount', label: 'Kedvezmény' },
 ]
 const isSort = (value: string): value is Sort => SORTS.some((sort) => sort.value === value)
 
@@ -198,10 +199,10 @@ export default function App() {
 
         <Sheet state={sheet} onStateChange={setSheet} pullUp={!desktop}>
           <div className="flex shrink-0 items-center justify-between gap-3 pr-4 pb-3 pl-5 md:pt-3">
-            <h2 className="font-display text-2xl font-bold tracking-tight" aria-live="polite">
+            <h2 className="font-display text-2xl font-bold tracking-tight whitespace-nowrap" aria-live="polite">
               {places.length} elfogadóhely
             </h2>
-            <label className="relative flex items-center">
+            <label className="relative flex shrink-0 items-center">
               <span className="sr-only">Rendezés</span>
               {/* 16px text on phones, or iOS zooms the page when the menu opens. */}
               <select
@@ -209,7 +210,7 @@ export default function App() {
                 onChange={(event) => {
                   if (isSort(event.target.value)) changeSort(event.target.value)
                 }}
-                className="h-10 appearance-none rounded-full bg-transparent pr-5 pl-2 text-right text-base font-medium [field-sizing:content] md:text-sm"
+                className="menu h-10 appearance-none items-center rounded-full border-0 bg-transparent pr-5 pl-7 text-base font-medium [field-sizing:content] md:text-sm"
               >
                 {SORTS.map(({ value, label }) => (
                   <option key={value} value={value}>
@@ -217,6 +218,7 @@ export default function App() {
                   </option>
                 ))}
               </select>
+              <ArrowsDownUp aria-hidden="true" className="pointer-events-none absolute left-1.5 size-4 text-muted" />
               <CaretDown aria-hidden="true" weight="bold" className="pointer-events-none absolute right-0 size-3" />
             </label>
           </div>
