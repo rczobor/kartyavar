@@ -34,10 +34,8 @@ export type IndexedPlace = Place & {
   /** The category shown for the place: its first specific one, because many places also
       carry the catch-all "Szolgáltatás". */
   category: string | undefined
-  /** Family of that category; decides the place's icon and colour. */
+  /** Family of that category; decides the place's icon and colour, and which chip lists it. */
   family: Family
-  /** Every family the place belongs to, for the filter chips. */
-  families: Family[]
   /** Largest percentage named in the discount text, for sorting. */
   percent: number | null
   /** Lower-cased, accent-free text that search runs against. */
@@ -85,13 +83,15 @@ export function indexPlace(place: Place): IndexedPlace {
     ...place,
     category,
     family: category ? familyOf(category) : 'service',
-    families: [...new Set(categories.map(familyOf))],
     percent: discountPercent(place.discount),
     searchText: fold([name, service, address, description, ...categories].filter(Boolean).join(' ')),
   }
 }
 
-/** Every word of the query must appear somewhere in the place; families are OR-ed. */
+/**
+ * Every word of the query must appear somewhere in the place; families are OR-ed. A place
+ * is only in its main family, so a chip lists exactly the places that show its colour.
+ */
 export function filterPlaces(
   places: readonly IndexedPlace[],
   { query, families }: { query: string; families: ReadonlySet<Family> },
@@ -100,7 +100,7 @@ export function filterPlaces(
   return places.filter(
     (place) =>
       words.every((word) => place.searchText.includes(word)) &&
-      (families.size === 0 || place.families.some((family) => families.has(family))),
+      (families.size === 0 || families.has(place.family)),
   )
 }
 
