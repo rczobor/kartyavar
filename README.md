@@ -65,7 +65,8 @@ treats the key's pushes as theirs.
 ## Pull request reviews
 
 `.github/workflows/claude-review.yml` has Claude review each ready pull request and every
-later push to it, except Renovate's and those from forks. It is paid for by the
+later push to it, except Renovate's and those from forks. GitHub does not start it while
+a pull request has merge conflicts; the push that resolves them does. It is paid for by the
 `ANTHROPIC_API_KEY` repository secret and stops itself at about $3 a review. If the
 credits run out the check fails, which blocks nothing. To use API credits that come with a
 Claude plan, the key must be from the Console organization linked to that plan.
