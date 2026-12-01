@@ -74,7 +74,14 @@ function CompassButton({ map }: { map: MapRef }) {
   if (!Math.round(bearing) && !Math.round(pitch)) return null
 
   return (
-    <MapButton label="Forgatás és döntés visszaállítása" onClick={() => map.resetNorthPitch()}>
+    <MapButton
+      label="Forgatás és döntés visszaállítása"
+      onClick={() => {
+        // The button then hides, which would send the keyboard focus back to the page's start.
+        map.getCanvas().focus()
+        map.resetNorthPitch()
+      }}
+    >
       <svg
         aria-hidden="true"
         viewBox="0 0 24 24"
