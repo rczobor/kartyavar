@@ -132,6 +132,9 @@ type Props = {
   selected: IndexedPlace | undefined
   onSelect: (id: string | null) => void
   onLocate: (coords: Coords) => void
+  onLocateError: () => void
+  /** Whether the map is following the user's position; the app's own locate button shows it. */
+  onFollowChange: (following: boolean) => void
   dark: boolean
   /** Shows zoom buttons; phones pinch instead. */
   zoomButtons: boolean
@@ -140,7 +143,19 @@ type Props = {
   bottomInset: number
 }
 
-export function MapView({ ref, places, selected, onSelect, onLocate, dark, zoomButtons, topInset, bottomInset }: Props) {
+export function MapView({
+  ref,
+  places,
+  selected,
+  onSelect,
+  onLocate,
+  onLocateError,
+  onFollowChange,
+  dark,
+  zoomButtons,
+  topInset,
+  bottomInset,
+}: Props) {
   const mapRef = useRef<MapRef>(null)
   const geolocateRef = useRef<MapboxGeolocate>(null)
   const [loaded, setLoaded] = useState(false)
@@ -245,6 +260,13 @@ export function MapView({ ref, places, selected, onSelect, onLocate, dark, zoomB
         positionOptions={{ enableHighAccuracy: true }}
         trackUserLocation
         onGeolocate={({ coords }) => onLocate({ lat: coords.latitude, lng: coords.longitude })}
+        onError={({ code }) => {
+          // A refused permission (code 1) switches the control off without its "end" event.
+          if (code === 1) onFollowChange(false)
+          onLocateError()
+        }}
+        onTrackUserLocationStart={() => onFollowChange(true)}
+        onTrackUserLocationEnd={() => onFollowChange(false)}
       />
       {zoomButtons && <NavigationControl position="top-right" showCompass={false} />}
 

@@ -64,6 +64,7 @@ export default function App() {
   const [selectedId, setSelectedId] = useState(opened.selectedId)
   const [origin, setOrigin] = useState<Coords | null>(null)
   const [locationDenied, setLocationDenied] = useState(false)
+  const [following, setFollowing] = useState(false)
   const [sheet, setSheet] = useState<SheetState>('half')
   const mapRef = useRef<MapHandle>(null)
 
@@ -134,7 +135,12 @@ export default function App() {
           places={places}
           selected={selected}
           onSelect={select}
-          onLocate={setOrigin}
+          onLocate={(coords) => {
+            setOrigin(coords)
+            setLocationDenied(false)
+          }}
+          onLocateError={() => setLocationDenied(true)}
+          onFollowChange={setFollowing}
           dark={dark}
           zoomButtons={desktop}
           topInset={topInset}
@@ -169,11 +175,16 @@ export default function App() {
                 className="min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-muted"
               />
             </label>
+            {/* Pressed while the map follows the position. Like the map's own button, a second
+                tap stops following, so the state has to show. */}
             <button
               type="button"
               aria-label="Saját helyzetem"
+              aria-pressed={following}
               onClick={() => mapRef.current?.locate()}
-              className="flex size-12 shrink-0 items-center justify-center rounded-full bg-surface shadow-md transition-colors active:bg-raised md:hidden"
+              className={`flex size-12 shrink-0 items-center justify-center rounded-full shadow-md transition-colors md:hidden ${
+                following ? 'bg-ink text-surface' : 'bg-surface active:bg-raised'
+              }`}
             >
               <CrosshairSimple aria-hidden="true" className="size-5.5" />
             </button>
