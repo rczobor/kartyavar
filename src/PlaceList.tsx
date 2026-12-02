@@ -39,7 +39,14 @@ function ShareButton({ place }: { place: IndexedPlace }) {
   return (
     <button type="button" className={actionClass} onClick={share}>
       <ShareNetwork aria-hidden="true" className="size-4" />
-      <span aria-live="polite">{copied ? 'Link másolva' : 'Megosztás'}</span>
+      {/* As wide as the longer label from the start, so the confirmation doesn't widen the
+          button and push it onto a new line, which would move the list below. */}
+      <span className="grid justify-items-center *:col-start-1 *:row-start-1">
+        <span aria-hidden="true" className="invisible">
+          Link másolva
+        </span>
+        <span aria-live="polite">{copied ? 'Link másolva' : 'Megosztás'}</span>
+      </span>
     </button>
   )
 }

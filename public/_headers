@@ -1,0 +1,6 @@
+# Fonts have a hash of their contents in their names, so a copy never goes stale. Without
+# this, every visit asks again for each, and Inter, which is only used if it is ready at once,
+# would not be. Only fonts: a missing script answers with the page itself, which must never
+# be kept.
+/assets/*.woff2
+  Cache-Control: public, max-age=31536000, immutable

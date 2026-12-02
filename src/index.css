@@ -34,9 +34,102 @@
 }
 
 @theme {
-  --font-sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-sans: 'Inter Variable', 'Inter Arial', 'Inter Roboto', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   /* Headings only. */
-  --font-display: 'Bricolage Grotesque Variable', var(--font-sans);
+  --font-display:
+    'Bricolage Grotesque Variable', 'Bricolage Arial', 'Bricolage Roboto', var(--font-sans);
+}
+
+/* Inter, declared here rather than imported from its package so it can be optional: a visitor
+   whose copy hasn't arrived by first paint keeps the stand-in below for that visit and gets
+   Inter on the next. Swapping it in later would re-wrap some place names, as a stand-in can
+   match its width on average but not for every name. Only the subsets Hungarian needs. */
+@font-face {
+  font-family: 'Inter Variable';
+  font-style: normal;
+  font-display: optional;
+  font-weight: 100 900;
+  src: url('@fontsource-variable/inter/files/inter-latin-ext-wght-normal.woff2') format('woff2-variations');
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF,
+    U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Inter Variable';
+  font-style: normal;
+  font-display: optional;
+  font-weight: 100 900;
+  src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2-variations');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F,
+    U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Stand-ins: system fonts resized to take up the same room as the web fonts, drawn until they
+   arrive, or for the whole visit when Inter is late. The headings' font still swaps in, so
+   their stand-in keeps that from moving the page. Arial (or its metric twin Liberation Sans) is
+   on Windows, Apple systems and most Linux; Android has Roboto. A missing one is skipped.
+   size-adjust is the web font's average width over the app's own text in Chrome, between its
+   regular and medium; the overrides are the web font's ascent and descent divided by it.
+   Semibold and up use the wider bold face. The display faces are set a little narrow,
+   because the desktop title fits on one line with 2px to spare and must not wrap here. */
+@font-face {
+  font-family: 'Inter Arial';
+  src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('LiberationSans');
+  font-weight: 100 549;
+  size-adjust: 105%;
+  ascent-override: 92.26%;
+  descent-override: 22.97%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Inter Arial';
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('LiberationSans-Bold');
+  font-weight: 550 900;
+  size-adjust: 100.5%;
+  ascent-override: 96.39%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Inter Roboto';
+  src: local('Roboto'), local('Roboto-Regular');
+  font-weight: 100 549;
+  size-adjust: 106%;
+  ascent-override: 91.39%;
+  descent-override: 22.76%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Inter Roboto';
+  src: local('Roboto Bold'), local('Roboto-Bold');
+  font-weight: 550 900;
+  size-adjust: 105.5%;
+  ascent-override: 91.82%;
+  descent-override: 22.86%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Bricolage Arial';
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('LiberationSans-Bold');
+  size-adjust: 101%;
+  ascent-override: 92.08%;
+  descent-override: 26.73%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Bricolage Roboto';
+  src: local('Roboto Bold'), local('Roboto-Bold');
+  size-adjust: 107%;
+  ascent-override: 86.92%;
+  descent-override: 25.23%;
+  line-gap-override: 0%;
 }
 
 /* In the base layer so utilities such as outline-none can override these. */
