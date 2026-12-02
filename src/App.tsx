@@ -50,6 +50,9 @@ const SORTS: { value: Sort; label: string }[] = [
   { value: 'discount', label: 'Kedvezmény' },
 ]
 const isSort = (value: string): value is Sort => SORTS.some((sort) => sort.value === value)
+// The sort menu's padding and text, which the labels that size it repeat. 16px text on phones,
+// or iOS zooms the page when the menu opens.
+const SORT_TEXT = 'pr-1 pl-7 text-base font-medium md:pr-5 md:text-sm'
 
 function useMediaQuery(query: string): boolean {
   return useSyncExternalStore(
@@ -294,20 +297,26 @@ export default function App() {
               {/* The heading scales with the screen and phones drop the caret, so the two share
                   one line down to a 320px-wide phone. */}
               <h2
-                className="font-display text-[clamp(1.125rem,5.6vw,1.5rem)] leading-8 font-bold tracking-tight whitespace-nowrap"
+                className="font-display text-[clamp(1.125rem,5.6vw,1.5rem)] leading-8 font-bold tracking-tight whitespace-nowrap tabular-nums"
                 aria-live="polite"
               >
                 {places.length} elfogadóhely
               </h2>
-              <label className="relative flex shrink-0 items-center">
+              <label className="relative grid shrink-0 items-center *:col-start-1 *:row-start-1">
                 <span className="sr-only">Rendezés</span>
-                {/* 16px text on phones, or iOS zooms the page when the menu opens. */}
+                {/* Every label, unseen, so the menu is as wide as the longest whichever is picked.
+                    Sized to its own choice, it would move under the pointer after each pick. */}
+                {SORTS.map(({ value, label }) => (
+                  <span key={value} aria-hidden="true" className={`invisible h-0 overflow-hidden ${SORT_TEXT}`}>
+                    {label}
+                  </span>
+                ))}
                 <select
                   value={sort}
                   onChange={(event) => {
                     if (isSort(event.target.value)) changeSort(event.target.value)
                   }}
-                  className="menu h-10 appearance-none items-center rounded-full border-0 bg-transparent pr-1 pl-7 text-base font-medium [field-sizing:content] md:pr-5 md:text-sm"
+                  className={`menu h-10 appearance-none items-center rounded-full border-0 bg-transparent ${SORT_TEXT}`}
                 >
                   {SORTS.map(({ value, label }) => (
                     <option key={value} value={value}>
