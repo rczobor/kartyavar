@@ -116,6 +116,7 @@
 
 @font-face {
   font-family: 'Bricolage Arial';
+  font-weight: 100 900;
   src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('LiberationSans-Bold');
   size-adjust: 101%;
   ascent-override: 92.08%;
@@ -125,6 +126,7 @@
 
 @font-face {
   font-family: 'Bricolage Roboto';
+  font-weight: 100 900;
   src: local('Roboto Bold'), local('Roboto-Bold');
   size-adjust: 107%;
   ascent-override: 86.92%;
