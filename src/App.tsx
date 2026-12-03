@@ -1,5 +1,5 @@
 import { ArrowsDownUp, CaretDown, MagnifyingGlass, SidebarSimple } from '@phosphor-icons/react'
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import meta from './data/meta.json'
 import placesJson from './data/places.json'
 import { FAMILY_STYLE } from './family.tsx'
@@ -65,9 +65,21 @@ function useMediaQuery(query: string): boolean {
   )
 }
 
+/** Read through a subscription, because React Compiler would cache a plain read of it. */
+function useWindowHeight(): number {
+  return useSyncExternalStore(
+    (onChange) => {
+      addEventListener('resize', onChange)
+      return () => removeEventListener('resize', onChange)
+    },
+    () => window.innerHeight,
+  )
+}
+
 export default function App() {
   const desktop = useMediaQuery('(width >= 48rem)')
   const dark = useMediaQuery('(prefers-color-scheme: dark)')
+  const windowHeight = useWindowHeight()
 
   const [query, setQuery] = useState(opened.query)
   const [activeFamilies, setActiveFamilies] = useState(opened.families)
@@ -111,13 +123,9 @@ export default function App() {
   // Until the user picks an order: nearest first once their position is known, by name before.
   const sort = sortChoice ?? (origin ? 'distance' : 'name')
 
-  const places = useMemo(
-    () =>
-      nameMatchesFirst(
-        sortPlaces(filterPlaces(allPlaces, { query, families: activeFamilies }), sort, origin),
-        query,
-      ),
-    [query, activeFamilies, sort, origin],
+  const places = nameMatchesFirst(
+    sortPlaces(filterPlaces(allPlaces, { query, families: activeFamilies }), sort, origin),
+    query,
   )
   // A place hidden by the filters is no longer selected.
   const selected = places.find((place) => place.id === selectedId)
@@ -140,7 +148,7 @@ export default function App() {
   // How much of the map the search bar and the sheet cover on a phone. At 'full' the map is
   // hidden anyway, so it keeps the 'half' value rather than jumping.
   const topInset = desktop ? 0 : 120
-  const bottomInset = desktop ? 0 : sheet === 'peek' ? PEEK_HEIGHT : Math.round(window.innerHeight / 2)
+  const bottomInset = desktop ? 0 : sheet === 'peek' ? PEEK_HEIGHT : Math.round(windowHeight / 2)
 
   function select(id: string | null) {
     setSelectedId(id)

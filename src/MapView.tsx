@@ -1,6 +1,6 @@
 import 'mapbox-gl/dist/mapbox-gl.css'
 import type { ExpressionSpecification, GeolocateControl as MapboxGeolocate, Map as MapboxMap } from 'mapbox-gl'
-import { type Ref, useEffect, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { type Ref, useEffect, useImperativeHandle, useLayoutEffect, useRef, useState } from 'react'
 import MapGL, { GeolocateControl, Layer, type MapRef, Source } from 'react-map-gl/mapbox'
 import { FAMILY_STYLE } from './family.tsx'
 import { type LocateState, MapButtons } from './MapButtons.tsx'
@@ -178,23 +178,20 @@ export function MapView({
   const locate = () => geolocateRef.current?.trigger()
   useImperativeHandle(ref, () => ({ locate }), [])
 
-  const data = useMemo(
-    () => ({
-      type: 'FeatureCollection' as const,
-      features: places.flatMap((place) =>
-        place.coords
-          ? [
-              {
-                type: 'Feature' as const,
-                geometry: { type: 'Point' as const, coordinates: [place.coords.lng, place.coords.lat] },
-                properties: { id: place.id, name: place.name, family: place.family },
-              },
-            ]
-          : [],
-      ),
-    }),
-    [places],
-  )
+  const data = {
+    type: 'FeatureCollection' as const,
+    features: places.flatMap((place) =>
+      place.coords
+        ? [
+            {
+              type: 'Feature' as const,
+              geometry: { type: 'Point' as const, coordinates: [place.coords.lng, place.coords.lat] },
+              properties: { id: place.id, name: place.name, family: place.family },
+            },
+          ]
+        : [],
+    ),
+  }
 
   // Mapbox only notices the window resizing, not its container. This has to run before the
   // move below, which would otherwise centre a place on the old width. Without the event's
@@ -306,7 +303,9 @@ export function MapView({
         // The browser's own, plus a note of each new search. The control's start event can't
         // tell: it also fires when a tap only recentres the map.
         geolocation={{
-          getCurrentPosition: (...args) => navigator.geolocation.getCurrentPosition(...args),
+          // Arguments named, not (...args): that crashes React Compiler 1.0 in this component.
+          getCurrentPosition: (success, error, options) =>
+            navigator.geolocation.getCurrentPosition(success, error, options),
           clearWatch: (id) => navigator.geolocation.clearWatch(id),
           watchPosition: (...args) => {
             awaitingLocation.current = true

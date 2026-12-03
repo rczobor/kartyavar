@@ -1,5 +1,5 @@
 import { GlobeSimple, GoogleLogo, NavigationArrow, ShareNetwork } from '@phosphor-icons/react'
-import { useEffect, useRef, useState } from 'react'
+import { type Ref, useEffect, useRef, useState } from 'react'
 import { FAMILY_STYLE } from './family.tsx'
 import { writeLink } from './link.ts'
 import type { Coords } from './place.ts'
@@ -23,9 +23,11 @@ function ShareButton({ place }: { place: IndexedPlace }) {
   async function share() {
     const link = writeLink({ query: '', families: new Set(), sort: null, selectedId: place.id })
     const url = new URL(`?${link}`, location.href).href
+    // Phones get their share sheet; with a mouse, copying the link is the useful thing.
+    // Decided before the try: React Compiler can't yet compile a condition inside one.
+    const shareSheet = typeof navigator.share === 'function' && matchMedia('(pointer: coarse)').matches
     try {
-      // Phones get their share sheet; with a mouse, copying the link is the useful thing.
-      if (typeof navigator.share === 'function' && matchMedia('(pointer: coarse)').matches) {
+      if (shareSheet) {
         await navigator.share({ title: place.name, url })
       } else {
         await navigator.clipboard.writeText(url)
@@ -104,6 +106,52 @@ function PlaceDetails({ place }: { place: IndexedPlace }) {
   )
 }
 
+type RowProps = {
+  ref?: Ref<HTMLLIElement>
+  place: IndexedPlace
+  selected: boolean
+  onSelect: (id: string | null) => void
+  origin: Coords | null
+}
+
+/** Its own component so React Compiler can skip the rows that didn't change. */
+function PlaceRow({ ref, place, selected, onSelect, origin }: RowProps) {
+  const { Icon, text, tint } = FAMILY_STYLE[place.family]
+  const street = place.address?.replace(/^\d{4,5}\.?\s+Budapest,?\s*/, '')
+  const distance = origin && place.coords ? formatDistance(distanceKm(origin, place.coords)) : undefined
+  return (
+    <li ref={ref} className={`rounded-2xl ${selected ? 'bg-raised' : ''}`}>
+      <button
+        type="button"
+        aria-expanded={selected}
+        className="flex w-full items-center gap-3 rounded-2xl px-3.5 py-2.5 text-left transition-colors hover:bg-raised active:bg-raised"
+        onClick={() => onSelect(selected ? null : place.id)}
+      >
+        <span className={`flex size-10 shrink-0 items-center justify-center rounded-xl ${tint}`}>
+          <Icon aria-hidden="true" weight="fill" className={`size-5.5 ${text}`} />
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="block font-semibold leading-snug">{place.name}</span>
+          <span className="block truncate text-sm text-muted">
+            {[place.category, street].filter(Boolean).join(', ') || place.service}
+          </span>
+        </span>
+        {/* Which places take the card is the point; the size of the discount comes second. */}
+        <span className="flex shrink-0 flex-col items-end gap-0.5 tabular-nums">
+          {(place.partialDiscount || place.percent !== null) && (
+            <span className={place.partialDiscount ? 'text-xs text-muted' : 'text-sm font-semibold'}>
+              {place.partialDiscount ? 'részleges' : `${place.percent}%`}
+              <span className="sr-only"> kedvezmény</span>
+            </span>
+          )}
+          {distance && <span className="text-xs text-muted">{distance}</span>}
+        </span>
+      </button>
+      {selected && <PlaceDetails place={place} />}
+    </li>
+  )
+}
+
 type Props = {
   places: readonly IndexedPlace[]
   selectedId: string | null
@@ -145,43 +193,15 @@ export function PlaceList({ places, selectedId, onSelect, origin, onClearFilters
     <ul className="px-1.5">
       {places.map((place) => {
         const selected = place.id === selectedId
-        const { Icon, text, tint } = FAMILY_STYLE[place.family]
-        const street = place.address?.replace(/^\d{4,5}\.?\s+Budapest,?\s*/, '')
-        const distance = origin && place.coords ? formatDistance(distanceKm(origin, place.coords)) : undefined
         return (
-          <li
+          <PlaceRow
             key={place.id}
             ref={selected ? selectedRef : undefined}
-            className={`rounded-2xl ${selected ? 'bg-raised' : ''}`}
-          >
-            <button
-              type="button"
-              aria-expanded={selected}
-              className="flex w-full items-center gap-3 rounded-2xl px-3.5 py-2.5 text-left transition-colors hover:bg-raised active:bg-raised"
-              onClick={() => onSelect(selected ? null : place.id)}
-            >
-              <span className={`flex size-10 shrink-0 items-center justify-center rounded-xl ${tint}`}>
-                <Icon aria-hidden="true" weight="fill" className={`size-5.5 ${text}`} />
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="block font-semibold leading-snug">{place.name}</span>
-                <span className="block truncate text-sm text-muted">
-                  {[place.category, street].filter(Boolean).join(', ') || place.service}
-                </span>
-              </span>
-              {/* Which places take the card is the point; the size of the discount comes second. */}
-              <span className="flex shrink-0 flex-col items-end gap-0.5 tabular-nums">
-                {(place.partialDiscount || place.percent !== null) && (
-                  <span className={place.partialDiscount ? 'text-xs text-muted' : 'text-sm font-semibold'}>
-                    {place.partialDiscount ? 'részleges' : `${place.percent}%`}
-                    <span className="sr-only"> kedvezmény</span>
-                  </span>
-                )}
-                {distance && <span className="text-xs text-muted">{distance}</span>}
-              </span>
-            </button>
-            {selected && <PlaceDetails place={place} />}
-          </li>
+            place={place}
+            selected={selected}
+            onSelect={onSelect}
+            origin={origin}
+          />
         )
       })}
     </ul>
