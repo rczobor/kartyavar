@@ -65,9 +65,21 @@ function useMediaQuery(query: string): boolean {
   )
 }
 
+/** Read through a subscription, because React Compiler would cache a plain read of it. */
+function useWindowHeight(): number {
+  return useSyncExternalStore(
+    (onChange) => {
+      addEventListener('resize', onChange)
+      return () => removeEventListener('resize', onChange)
+    },
+    () => window.innerHeight,
+  )
+}
+
 export default function App() {
   const desktop = useMediaQuery('(width >= 48rem)')
   const dark = useMediaQuery('(prefers-color-scheme: dark)')
+  const windowHeight = useWindowHeight()
 
   const [query, setQuery] = useState(opened.query)
   const [activeFamilies, setActiveFamilies] = useState(opened.families)
@@ -136,7 +148,7 @@ export default function App() {
   // How much of the map the search bar and the sheet cover on a phone. At 'full' the map is
   // hidden anyway, so it keeps the 'half' value rather than jumping.
   const topInset = desktop ? 0 : 120
-  const bottomInset = desktop ? 0 : sheet === 'peek' ? PEEK_HEIGHT : Math.round(window.innerHeight / 2)
+  const bottomInset = desktop ? 0 : sheet === 'peek' ? PEEK_HEIGHT : Math.round(windowHeight / 2)
 
   function select(id: string | null) {
     setSelectedId(id)
