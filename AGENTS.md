@@ -28,6 +28,10 @@ first.
   site. Keep it small: add one only for behaviour that needs a browser. The
   weekly refresh changes the data, so never write a place's name or the number
   of places into a test. The map isn't covered; check it by hand.
+- **React Compiler memoizes every component and hook**, so write no `useMemo`,
+  `useCallback` or `memo`. To keep a list cheap, give its row a component of its own,
+  as `PlaceRow` does. The build fails on code the compiler can't handle; restructure it
+  rather than opting out with `'use no memo'`.
 - **Colours live in two places.** `src/index.css` holds the `light-dark()`
   tokens, so components use no `dark:` variants. Map layers can't read CSS, so
   `THEMES` in `src/MapView.tsx` repeats the ones the map uses. Keep them in

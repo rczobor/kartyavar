@@ -1,5 +1,5 @@
 import { Gps, GpsFix, GpsSlash, Minus, Plus } from '@phosphor-icons/react'
-import { type ComponentProps, useCallback, useSyncExternalStore } from 'react'
+import { type ComponentProps, useSyncExternalStore } from 'react'
 import { type MapRef, useMap } from 'react-map-gl/mapbox'
 
 /** Sized for a finger on phones and a mouse on desktop. */
@@ -38,16 +38,15 @@ export function LocateButton({ state, onClick }: { state: LocateState; onClick: 
 /** Reads a value off the map's camera. It re-renders only when that value changes, so
     turning or zooming the map updates the buttons and not the pins. */
 function useCamera<T extends number | boolean>(map: MapRef, read: (map: MapRef) => T): T {
-  const subscribe = useCallback(
-    (onChange: () => void) => {
+  return useSyncExternalStore(
+    (onChange) => {
       map.on('move', onChange)
       return () => {
         map.off('move', onChange)
       }
     },
-    [map],
+    () => read(map),
   )
-  return useSyncExternalStore(subscribe, () => read(map))
 }
 
 function ZoomButtons({ map }: { map: MapRef }) {

@@ -1,5 +1,5 @@
 import { ArrowsDownUp, CaretDown, MagnifyingGlass, SidebarSimple } from '@phosphor-icons/react'
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import meta from './data/meta.json'
 import placesJson from './data/places.json'
 import { FAMILY_STYLE } from './family.tsx'
@@ -111,13 +111,9 @@ export default function App() {
   // Until the user picks an order: nearest first once their position is known, by name before.
   const sort = sortChoice ?? (origin ? 'distance' : 'name')
 
-  const places = useMemo(
-    () =>
-      nameMatchesFirst(
-        sortPlaces(filterPlaces(allPlaces, { query, families: activeFamilies }), sort, origin),
-        query,
-      ),
-    [query, activeFamilies, sort, origin],
+  const places = nameMatchesFirst(
+    sortPlaces(filterPlaces(allPlaces, { query, families: activeFamilies }), sort, origin),
+    query,
   )
   // A place hidden by the filters is no longer selected.
   const selected = places.find((place) => place.id === selectedId)
