@@ -176,6 +176,8 @@ test('the desktop side panel hides, comes back as it was and stays hidden after 
   const hide = page.getByRole('button', { name: 'Oldalsáv elrejtése' })
   const show = page.getByRole('button', { name: 'Oldalsáv megjelenítése' })
   await search(page).fill('a')
+  // The address follows the search after a short delay, and the refresh below reads it.
+  await expect(page).toHaveURL('/?q=a')
   const last = rows(page).last()
   await last.scrollIntoViewIfNeeded()
 
