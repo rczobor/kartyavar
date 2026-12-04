@@ -2,6 +2,7 @@
 import { createHash } from 'node:crypto'
 import { readdirSync, readFileSync } from 'node:fs'
 import { expect, test } from 'vitest'
+import { placesWrittenIn } from './source-text.ts'
 
 const root = new URL('../', import.meta.url)
 const read = (path: string) => readFileSync(new URL(path, root), 'utf8')
@@ -53,10 +54,9 @@ test('logic tests run in Node, without a browser-like environment', () => {
 test('e2e tests read places from the data, since the weekly refresh changes them', () => {
   const places: { name: string }[] = JSON.parse(read('src/data/places.json'))
   for (const file of files('e2e', /\.ts$/)) {
-    const source = read(file)
-    const named = places.filter(({ name }) => name.length >= 4 && source.includes(name)).map(({ name }) => name)
-    expect(named, `${file} names a place`).toEqual([])
-    expect(source, `${file} writes the number of places`).not.toMatch(new RegExp(`\\b${places.length}\\b`))
+    const { names, count } = placesWrittenIn(read(file), places)
+    expect(names, `${file} names a place`).toEqual([])
+    expect(count, `${file} writes the number of places`).toBe(false)
   }
 })
 
