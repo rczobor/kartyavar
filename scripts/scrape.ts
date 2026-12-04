@@ -8,6 +8,7 @@
 //  - Entries print no category, so each category's list is fetched and entries are tagged by membership.
 //  - Entries have no coordinates, so addresses are geocoded with OpenStreetMap Nominatim.
 
+import { createHash } from 'node:crypto'
 import { readFile, writeFile } from 'node:fs/promises'
 import { setTimeout as sleep } from 'node:timers/promises'
 import type { Coords, Place } from '../src/place.ts'
@@ -35,6 +36,7 @@ const MIN_KEPT_SHARE = 0.8
 
 const decoder = new TextDecoder('iso-8859-2')
 const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null
+const sha256 = (text: string) => createHash('sha256').update(text).digest('hex')
 const placeKey = (place: ScrapedPlace) => `${place.name}|${place.address ?? ''}`
 
 async function fetchList(form?: Record<string, string>): Promise<string> {
@@ -214,10 +216,13 @@ for (const [index, place] of scraped.entries()) {
 }
 
 await writeFile(GEOCACHE_FILE, `${JSON.stringify(Object.fromEntries(geocache), null, 2)}\n`)
-await writeFile(PLACES_FILE, `${JSON.stringify(places, null, 2)}\n`)
-// Shown in the app's footer. It changes on every successful run, even when the places
-// don't, so the weekly job always has something to commit.
-await writeFile(META_FILE, `${JSON.stringify({ checkedAt: new Date().toISOString().slice(0, 10) }, null, 2)}\n`)
+const placesJson = `${JSON.stringify(places, null, 2)}\n`
+await writeFile(PLACES_FILE, placesJson)
+// checkedAt is shown in the app's footer. It changes on every successful run, even when the
+// places don't, so the weekly job always has something to commit. The hash lets a test catch
+// a hand edit of places.json, which the next refresh would silently undo.
+const meta = { checkedAt: new Date().toISOString().slice(0, 10), placesSha256: sha256(placesJson) }
+await writeFile(META_FILE, `${JSON.stringify(meta, null, 2)}\n`)
 
 const unmapped = places.filter((place) => place.address && !place.coords)
 console.log(`Wrote ${places.length} places, ${places.filter((place) => place.coords).length} with coordinates.`)

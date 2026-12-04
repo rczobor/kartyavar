@@ -33,6 +33,9 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm test
       - run: pnpm scrape
+      # Some tests read the data, so a refresh that would fail them must not be committed:
+      # every later refresh would then stop at the first `pnpm test`.
+      - run: pnpm test
       # The fresh data must still fit the app's types, or the deploy would fail instead.
       - run: pnpm typecheck
       # Only admins may update main, so the built-in token cannot push here. GitHub treats a
