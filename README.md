@@ -19,7 +19,7 @@ The map needs a public Mapbox token (it starts with `pk.`) in `.env.local`, whic
 The token ships to every visitor's browser, so restrict it to the site's address in the
 Mapbox account settings. Without a token the list still works and the map area says so.
 
-`pnpm test`, `pnpm typecheck` and `pnpm lint` are the quick checks. `pnpm test:e2e` builds the
+`pnpm test`, `pnpm typecheck` and `pnpm lint` are the quick checks, and `pnpm check` runs everything. `pnpm test:e2e` builds the
 site without a map token and tests it in Chromium, at phone and desktop sizes. It needs a
 browser, installed once and again after a Playwright update:
 

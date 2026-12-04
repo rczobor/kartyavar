@@ -94,10 +94,9 @@ jobs:
 
             - bugs, and broken callers of changed code
             - a data refresh that could lose or overwrite good places, hand fixes or
-              checked places, or src/data/ edited by hand
+              checked places
             - security problems, including workflow permissions and secrets
-            - map behaviour, such as selection, following the user, or map colours that no
-              longer match src/index.css
+            - map behaviour, such as selection or following the user
             - a layout that breaks on a phone or on a desktop
             - broken accessibility basics
             - interface text that is not informal Hungarian

@@ -15,7 +15,8 @@
     "preview": "vite preview",
     "scrape": "node scripts/scrape.ts",
     "test": "vitest run --exclude 'e2e/**'",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "check": "pnpm lint && pnpm test && pnpm build && pnpm test:e2e"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

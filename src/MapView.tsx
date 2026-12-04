@@ -6,6 +6,7 @@ import { FAMILY_STYLE } from './family.tsx'
 import { type LocateState, MapButtons } from './MapButtons.tsx'
 import type { Coords } from './place.ts'
 import { FAMILIES, type Family, type IndexedPlace } from './places.ts'
+import { THEME_NAMES, THEMES, type ThemeName } from './theme.ts'
 
 const TOKEN = import.meta.env.VITE_MAPBOX_TOKEN
 
@@ -16,24 +17,6 @@ const START_VIEW = { longitude: 19.0345, latitude: 47.4995, zoom: 14 }
 // The map lies flat for browsing and leans back while a place is open, which is when the
 // 3D buildings show.
 const SELECTED_PITCH = 45
-
-// Map layers can't read CSS variables, so these repeat the colours in index.css.
-const THEMES = {
-  light: {
-    ink: '#1b231e',
-    ring: '#fdfdfc',
-    onBadge: '#ffffff',
-    families: { food: '#c2552d', shop: '#b07a14', health: '#2c7a57', culture: '#5a55a3', service: '#7a4a35' },
-  },
-  dark: {
-    ink: '#e8eee8',
-    ring: '#161d19',
-    onBadge: '#141b17',
-    families: { food: '#ea7a52', shop: '#e6b03c', health: '#57bd8c', culture: '#a39ff0', service: '#c39378' },
-  },
-} satisfies Record<string, { ink: string; ring: string; onBadge: string; families: Record<Family, string> }>
-type ThemeName = keyof typeof THEMES
-const THEME_NAMES: ThemeName[] = ['light', 'dark']
 
 // The places are the only points of interest here, so the basemap keeps its own shops,
 // stations and trees out of the way. Its 3D buildings stay, for the tilted view.
