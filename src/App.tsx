@@ -196,7 +196,7 @@ export default function App() {
   const panelLabel = panelOpen ? 'Oldalsáv elrejtése' : 'Oldalsáv megjelenítése'
 
   return (
-    <div className="relative h-dvh overflow-hidden">
+    <main className="relative h-dvh overflow-hidden">
       {/* isolate keeps the map's own z-indexed buttons underneath the panels drawn over it. */}
       <div
         className={`absolute inset-0 isolate ${panelOpen ? 'md:left-[26rem]' : ''}`}
@@ -373,6 +373,6 @@ export default function App() {
           </div>
         </Sheet>
       </div>
-    </div>
+    </main>
   )
 }

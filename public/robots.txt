@@ -1,0 +1,3 @@
+# Without this file the host answers /robots.txt with the app's page, which crawlers can't read.
+User-agent: *
+Disallow:
