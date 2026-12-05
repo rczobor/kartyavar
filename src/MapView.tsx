@@ -14,8 +14,7 @@ const TOKEN = import.meta.env.VITE_MAPBOX_TOKEN
 // phone zooms out so far that the pins pile up.
 const START_VIEW = { longitude: 19.0345, latitude: 47.4995, zoom: 14 }
 
-// The map lies flat for browsing and leans back while a place is open, which is when the
-// 3D buildings show.
+// The map lies flat for browsing and leans back while a place is open.
 const SELECTED_PITCH = 45
 
 // The places are the only points of interest here, so the basemap keeps its own shops,
@@ -60,6 +59,9 @@ const BASEMAP = {
     colorWater: '#4a8aa3',
   },
 }
+
+/** The basemap's whole config: setting it replaces every value it leaves out with the default. */
+const basemap = (theme: ThemeName, show3d: boolean) => ({ ...BASEMAP[theme], show3dObjects: show3d })
 
 const PLACE_LAYERS = ['dots', 'badges']
 /** Zoom from which badges show their place's name; further out there are too many to read.
@@ -155,6 +157,10 @@ export function MapView({
   const awaitingLocation = useRef(false)
   const [loaded, setLoaded] = useState(false)
   const [hovering, setHovering] = useState(false)
+  // Seen from straight above, 3D buildings look like their flat footprints, yet they are
+  // megabytes of models that keep a phone busy for seconds. So they load only while the map
+  // is tilted, by opening a place or by hand.
+  const [pitched, setPitched] = useState(Boolean(selected?.coords))
   const themeName: ThemeName = dark ? 'dark' : 'light'
   const theme = THEMES[themeName]
 
@@ -214,10 +220,11 @@ export function MapView({
   }, [tilted])
 
   // Light and dark are one style with a different time of day, so switching keeps the pins.
-  // The map is created with the scheme of that moment (below); this follows later changes.
+  // The map is created with the config of that moment (below); this follows later changes to
+  // the theme and the tilt.
   useEffect(() => {
-    if (loaded) mapRef.current?.getMap().setConfig('basemap', BASEMAP[themeName])
-  }, [themeName, loaded])
+    if (loaded) mapRef.current?.getMap().setConfig('basemap', basemap(themeName, pitched))
+  }, [themeName, pitched, loaded])
 
   if (!TOKEN) {
     return (
@@ -241,7 +248,7 @@ export function MapView({
       ref={mapRef}
       mapboxAccessToken={TOKEN}
       mapStyle="mapbox://styles/mapbox/standard"
-      config={{ basemap: BASEMAP[themeName] }}
+      config={{ basemap: basemap(themeName, pitched) }}
       initialViewState={{
         // Opened from a link to one place: start on it.
         ...(selected?.coords
@@ -255,6 +262,9 @@ export function MapView({
       interactiveLayerIds={PLACE_LAYERS}
       onMouseEnter={() => setHovering(true)}
       onMouseLeave={() => setHovering(false)}
+      // On as the tilt starts, so the buildings load while the camera is still moving.
+      onPitchStart={() => setPitched(true)}
+      onPitchEnd={({ target }) => setPitched(target.getPitch() > 0)}
       onLoad={({ target }) => {
         addBadgeImages(target)
         setLoaded(true)
