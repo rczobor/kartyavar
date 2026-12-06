@@ -11,6 +11,15 @@ export type SheetState = keyof typeof SNAP_POINTS
 const STATES: SheetState[] = ['peek', 'half', 'full']
 const SNAP_POINT_LIST = STATES.map((state) => SNAP_POINTS[state])
 
+/** Where a key on the handle takes the sheet: the arrows step and stop at the ends, Home and End jump there. */
+function stateForKey(key: string, state: SheetState): SheetState | undefined {
+  const index = STATES.indexOf(state)
+  if (key === 'ArrowUp') return STATES[index + 1]
+  if (key === 'ArrowDown') return STATES[index - 1]
+  if (key === 'Home') return STATES[0]
+  if (key === 'End') return STATES.at(-1)
+}
+
 type Props = {
   state: SheetState
   onStateChange: (state: SheetState) => void
@@ -93,6 +102,13 @@ export function Sheet({ state, onStateChange, pullUp, header, children }: Props)
               aria-label={state === 'full' ? 'Lista kisebbre' : 'Lista nagyobbra'}
               aria-expanded={state !== 'peek'}
               className="mx-auto flex h-9 w-16 items-center justify-center"
+              onKeyDown={(event) => {
+                const next = stateForKey(event.key, state)
+                if (!next) return
+                // Or the arrows would also scroll whatever is behind.
+                event.preventDefault()
+                onStateChange(next)
+              }}
             >
               <span className="h-1.25 w-10 rounded-full bg-line" />
             </button>

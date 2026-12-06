@@ -62,7 +62,8 @@ test('search and categories narrow the list, and an empty result can be cleared'
 
 test('a place opens to show its details and closes again', async ({ page }) => {
   const place = rows(page).first()
-  const toggle = place.getByRole('button').first()
+  // A heading, so a screen reader can jump from place to place.
+  const toggle = place.getByRole('heading').getByRole('button')
   const details = place.getByRole('link', { name: 'Megnyitás a Google Térképen' })
 
   await toggle.click()
@@ -140,6 +141,20 @@ test('the phone sheet expands for a search, resizes by its title and never close
   await expect.poll(top).toBe(half)
 
   await handle.press('Enter')
+  await expect(handle).toHaveAccessibleName('Lista kisebbre')
+
+  // The arrow keys step through the three heights and stop at the ends; Home and End jump there.
+  await handle.press('ArrowDown')
+  await expect(handle).toHaveAccessibleName('Lista nagyobbra')
+  await expect.poll(top).toBe(half)
+  await handle.press('ArrowDown')
+  await expect(handle).toHaveAttribute('aria-expanded', 'false')
+  await handle.press('ArrowDown')
+  await handle.press('ArrowUp')
+  await expect.poll(top).toBe(half)
+  await handle.press('Home')
+  await expect(handle).toHaveAttribute('aria-expanded', 'false')
+  await handle.press('End')
   await expect(handle).toHaveAccessibleName('Lista kisebbre')
 })
 
