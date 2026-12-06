@@ -121,32 +121,35 @@ function PlaceRow({ ref, place, selected, onSelect, origin }: RowProps) {
   const distance = origin && place.coords ? formatDistance(distanceKm(origin, place.coords)) : undefined
   return (
     <li ref={ref} className={`rounded-2xl ${selected ? 'bg-raised' : ''}`}>
-      <button
-        type="button"
-        aria-expanded={selected}
-        className="flex w-full items-center gap-3 rounded-2xl px-3.5 py-2.5 text-left transition-colors hover:bg-raised active:bg-raised"
-        onClick={() => onSelect(selected ? null : place.id)}
-      >
-        <span className={`flex size-10 shrink-0 items-center justify-center rounded-xl ${tint}`}>
-          <Icon aria-hidden="true" weight="fill" className={`size-5.5 ${text}`} />
-        </span>
-        <span className="min-w-0 flex-1">
-          <span className="block font-semibold leading-snug">{place.name}</span>
-          <span className="block truncate text-sm text-muted">
-            {[place.category, street].filter(Boolean).join(', ') || place.service}
+      {/* A heading, so a screen reader can jump from place to place. */}
+      <h3>
+        <button
+          type="button"
+          aria-expanded={selected}
+          className="flex w-full items-center gap-3 rounded-2xl px-3.5 py-2.5 text-left transition-colors hover:bg-raised active:bg-raised"
+          onClick={() => onSelect(selected ? null : place.id)}
+        >
+          <span className={`flex size-10 shrink-0 items-center justify-center rounded-xl ${tint}`}>
+            <Icon aria-hidden="true" weight="fill" className={`size-5.5 ${text}`} />
           </span>
-        </span>
-        {/* Which places take the card is the point; the size of the discount comes second. */}
-        <span className="flex shrink-0 flex-col items-end gap-0.5 tabular-nums">
-          {(place.partialDiscount || place.percent !== null) && (
-            <span className={place.partialDiscount ? 'text-xs text-muted' : 'text-sm font-semibold'}>
-              {place.partialDiscount ? 'részleges' : `${place.percent}%`}
-              <span className="sr-only"> kedvezmény</span>
+          <span className="min-w-0 flex-1">
+            <span className="block font-semibold leading-snug">{place.name}</span>
+            <span className="block truncate text-sm text-muted">
+              {[place.category, street].filter(Boolean).join(', ') || place.service}
             </span>
-          )}
-          {distance && <span className="text-xs text-muted">{distance}</span>}
-        </span>
-      </button>
+          </span>
+          {/* Which places take the card is the point; the size of the discount comes second. */}
+          <span className="flex shrink-0 flex-col items-end gap-0.5 tabular-nums">
+            {(place.partialDiscount || place.percent !== null) && (
+              <span className={place.partialDiscount ? 'text-xs text-muted' : 'text-sm font-semibold'}>
+                {place.partialDiscount ? 'részleges' : `${place.percent}%`}
+                <span className="sr-only"> kedvezmény</span>
+              </span>
+            )}
+            {distance && <span className="text-xs text-muted">{distance}</span>}
+          </span>
+        </button>
+      </h3>
       {selected && <PlaceDetails place={place} />}
     </li>
   )
