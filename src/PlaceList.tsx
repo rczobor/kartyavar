@@ -2,7 +2,7 @@ import { GlobeSimple, GoogleLogo, NavigationArrow, ShareNetwork } from '@phospho
 import { type Ref, useEffect, useRef, useState } from 'react'
 import { FAMILY_STYLE } from './family.tsx'
 import { writeLink } from './link.ts'
-import type { Coords } from './place.ts'
+import type { Coords, Place } from './place.ts'
 import { distanceKm, type IndexedPlace } from './places.ts'
 
 const oneDecimal = new Intl.NumberFormat('hu', { maximumFractionDigits: 1 })
@@ -106,6 +106,12 @@ function PlaceDetails({ place }: { place: IndexedPlace }) {
   )
 }
 
+/** Said of a place the list can't vouch for: the weekly refresh adds places nobody has checked yet. */
+const STATUS_NOTE = { new: 'új, még nem ellenőrzött', unsure: 'lehet, hogy bezárt' } satisfies Record<
+  NonNullable<Place['status']>,
+  string
+>
+
 type RowProps = {
   ref?: Ref<HTMLLIElement>
   place: IndexedPlace
@@ -137,6 +143,7 @@ function PlaceRow({ ref, place, selected, onSelect, origin }: RowProps) {
             <span className="block truncate text-sm text-muted">
               {[place.category, street].filter(Boolean).join(', ') || place.service}
             </span>
+            {place.status && <span className="block text-xs text-muted">{STATUS_NOTE[place.status]}</span>}
           </span>
           {/* Which places take the card is the point; the size of the discount comes second. */}
           <span className="flex shrink-0 flex-col items-end gap-0.5 tabular-nums">

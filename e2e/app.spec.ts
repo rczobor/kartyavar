@@ -76,6 +76,14 @@ test('a place opens to show its details and closes again', async ({ page }) => {
   await expect(details).toBeHidden()
 })
 
+test('a place nobody has checked, or that may have closed, says so', async ({ page }) => {
+  const notes = { new: 'új, még nem ellenőrzött', unsure: 'lehet, hogy bezárt' }
+  for (const [status, note] of Object.entries(notes)) {
+    const flagged = places.filter((place) => place.status === status)
+    await expect(rows(page).filter({ hasText: note })).toHaveCount(flagged.length)
+  }
+})
+
 test('the address follows the view, and opening it restores the view', async ({ page }) => {
   const food = page.getByRole('button', { name: 'Étel és ital', exact: true })
   await food.click()
