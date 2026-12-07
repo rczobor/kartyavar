@@ -6,15 +6,19 @@ import { FAMILY_STYLE } from './family.tsx'
 import { type LocateState, MapButtons } from './MapButtons.tsx'
 import type { Coords } from './place.ts'
 import { FAMILIES, type Family, type IndexedPlace } from './places.ts'
+import washDark from './assets/map-wash-dark.webp?inline'
+import washLight from './assets/map-wash-light.webp?inline'
 import { THEME_NAMES, THEMES, type ThemeName } from './theme.ts'
 
 const TOKEN = import.meta.env.VITE_MAPBOX_TOKEN
 
-// PREVIEW ONLY, to be removed before merge. "?slow" holds the map engine back five seconds,
-// so the wait is easy to see on a fast connection. "?loader=pin" swaps the stand-in pins for
-// the logo.
+// PREVIEW ONLY, to be removed before merge. "?loader=" picks what shows while the map loads:
+// "quiet" (pins that pop in once, the default), "blur" (a blurred picture of the map under
+// them), "spinner" (a loading chip) or "none". "?slow" holds the map engine back five seconds,
+// so the wait is easy to see on a fast connection.
 const DEMO = new URLSearchParams(location.search)
-const DEMO_PIN = DEMO.get('loader') === 'pin'
+const LOADERS = ['quiet', 'blur', 'spinner', 'none'] as const
+const LOADER = LOADERS.find((name) => name === DEMO.get('loader')) ?? 'quiet'
 const DEMO_SLOW_MAP = DEMO.has('slow')
   ? new Promise<typeof import('mapbox-gl')>((resolve) => setTimeout(() => resolve(import('mapbox-gl')), 5000))
   : undefined
@@ -137,22 +141,14 @@ type StartView = {
   padding: { top: number; bottom: number; left: number; right: number }
 }
 
+// The blurred picture covers this much of the map at the opening zoom, around its centre.
+const WASH = { width: 3200, height: 2000 }
+
 /**
- * Shown until the map has drawn itself: the places as the dots the map will draw, each where
- * the map will draw it, and a ring spreading from the middle to say the rest is on its way.
- * It lies over the map, which fills in underneath, and lets every touch through.
+ * Lies under the map until it has drawn itself and fades in over this: the places as the dots
+ * the map will draw, each where the map will draw it.
  */
-function Arriving({
-  places,
-  start,
-  leaving,
-  onLeft,
-}: {
-  places: readonly IndexedPlace[]
-  start: StartView
-  leaving: boolean
-  onLeft: () => void
-}) {
+function Arriving({ places, start, dark }: { places: readonly IndexedPlace[]; start: StartView; dark: boolean }) {
   const centre = project({ lng: start.longitude, lat: start.latitude }, start.zoom)
   const dots = places.flatMap((place) => {
     if (!place.coords) return []
@@ -162,30 +158,41 @@ function Arriving({
     return start.pitch && (dot.x || dot.y) ? [] : [dot]
   })
   return (
-    <div
-      aria-hidden="true"
-      className={`pointer-events-none absolute inset-0 overflow-hidden transition-opacity duration-300 ${
-        leaving ? 'opacity-0' : ''
-      }`}
-      onTransitionEnd={onLeft}
-    >
+    <div className="pointer-events-none absolute inset-0 overflow-hidden">
       {/* The middle of the part of the map that the search bar and the sheet leave free,
           which is where the map puts its centre. */}
       <div
         className="absolute left-1/2"
         style={{ top: `calc(50% + ${(start.padding.top - start.padding.bottom) / 2}px)` }}
       >
-        <div className="map-ring" />
-        <div className="map-ring [animation-delay:1.3s]" />
-        {DEMO_PIN ? (
-          <img src="/mark.svg" alt="" className="map-mark absolute -top-5.5 -left-5.5 size-11 max-w-none" />
+        {LOADER === 'blur' && !start.pitch && (
+          <img
+            src={dark ? washDark : washLight}
+            alt=""
+            className="absolute max-w-none"
+            style={{ ...WASH, left: -WASH.width / 2, top: -WASH.height / 2 }}
+          />
+        )}
+        {LOADER === 'spinner' ? (
+          <p role="status" className="map-chip">
+            <span className="map-spinner" />
+            Térkép betöltése…
+          </p>
         ) : (
-          // The map's own dot: a radius of 4.5 in the family's colour and a ring of 1.5 outside it.
-          <svg className="absolute overflow-visible" width="1" height="1" stroke="var(--surface)" strokeWidth={1.5}>
-            {dots.map(({ id, family, x, y }) => (
-              <circle key={id} cx={x} cy={y} r={5.25} fill={`var(--${family})`} />
-            ))}
-          </svg>
+          dots.map(({ id, family, x, y }) => (
+            <i
+              key={id}
+              aria-hidden="true"
+              className="map-dot"
+              style={{
+                left: x,
+                top: y,
+                background: `var(--${family})`,
+                // Nearer the middle first, so they spread outwards.
+                animationDelay: `${Math.round(Math.hypot(x, y) / 2)}ms`,
+              }}
+            />
+          ))
         )}
       </div>
     </div>
@@ -235,10 +242,12 @@ export function MapView({
   // From the start of a search for the position until its first result.
   const awaitingLocation = useRef(false)
   const [loaded, setLoaded] = useState(false)
-  // The stand-in pins sit where the opening view puts them, so they go when the camera first
-  // moves as well, and leave the page once they have faded.
+  // The map stays unseen until it has drawn itself, then fades in over the stand-in pins as one
+  // piece. They sit where the opening view puts them, so the first move of the camera shows
+  // the map as well. Once it has faded in, they leave the page.
   const [moved, setMoved] = useState(false)
-  const [arrived, setArrived] = useState(false)
+  const [arrived, setArrived] = useState(LOADER === 'none')
+  const shown = loaded || moved || LOADER === 'none'
   // The view the map opens on. Kept from the first render, because the map reads it only
   // then and the stand-in pins have to match it.
   const [start] = useState<StartView>(() => ({
@@ -339,7 +348,12 @@ export function MapView({
 
   return (
     // The colour of the basemap's land, so the map fills in over it instead of flashing in.
-    <div className="relative h-full bg-land">
+    <div
+      className={`map relative h-full bg-land ${shown ? '' : 'map-unseen'}`}
+      // The fade is the canvas's; buttons on the map have transitions of their own.
+      onTransitionEnd={({ target }) => target instanceof HTMLCanvasElement && setArrived(true)}
+    >
+      {!arrived && <Arriving places={places} start={start} dark={dark} />}
       <MapGL
         ref={mapRef}
         mapLib={DEMO_SLOW_MAP}
@@ -472,9 +486,6 @@ export function MapView({
           )}
         </Source>
       </MapGL>
-      {!arrived && (
-        <Arriving places={places} start={start} leaving={loaded || moved} onLeft={() => setArrived(true)} />
-      )}
     </div>
   )
 }

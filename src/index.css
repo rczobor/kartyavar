@@ -260,56 +260,81 @@
   }
 }
 
-/* The ring that spreads from the middle of the map while it loads. It changes only its
-   transform and opacity, which browsers animate off the main thread, so it keeps moving
-   while the map engine starts up. It gives up after half a minute: a map that has not come
-   by then, say offline, is not coming. */
-.map-ring {
-  position: absolute;
-  --size: min(28rem, 92vmin);
-  top: calc(var(--size) / -2);
-  left: calc(var(--size) / -2);
-  width: var(--size);
-  height: var(--size);
-  border-radius: 50%;
-  /* A band that is soft on both sides; a hard rim would read as a disc. */
-  background: radial-gradient(
-    closest-side,
-    transparent 76%,
-    color-mix(in oklab, var(--ink) 14%, transparent) 89%,
-    transparent
-  );
+/* The map is unseen until it has drawn itself, then fades in as one piece, not tile by tile.
+   Only its drawing: its buttons and its attribution show from the start. */
+.map .mapboxgl-canvas {
+  transition: opacity 500ms ease-out;
+}
+
+.map-unseen .mapboxgl-canvas {
   opacity: 0;
 }
 
-@keyframes map-ring {
+/* A stand-in for a pin, the size of the map's own dot: 4.5 in the family's colour and a ring
+   of 1.5 around it. */
+.map-dot {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  margin: -4.5px 0 0 -4.5px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1.5px var(--surface);
+}
+
+@keyframes map-dot {
   from {
-    opacity: 1;
-    scale: 0.08;
-  }
-  60% {
-    opacity: 0.7;
-  }
-  to {
     opacity: 0;
-    scale: 1;
+    scale: 0;
   }
 }
 
-/* PREVIEW ONLY: the logo that "?loader=pin" shows in place of the pins. */
-@keyframes map-mark {
-  50% {
-    scale: 1.08;
+/* PREVIEW ONLY: the chip that "?loader=spinner" shows. It waits a moment, so a map that
+   comes at once never flashes it. */
+.map-chip {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.625rem 1.125rem 0.625rem 0.875rem;
+  border-radius: 9999px;
+  background: var(--surface);
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.08),
+    0 4px 12px rgb(0 0 0 / 0.12);
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+  translate: -50% -50%;
+  animation: map-chip 200ms 300ms ease-out backwards;
+}
+
+@keyframes map-chip {
+  from {
+    opacity: 0;
+  }
+}
+
+.map-spinner {
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid var(--line);
+  border-top-color: var(--ink);
+  border-radius: 50%;
+}
+
+@keyframes map-spinner {
+  to {
+    rotate: 1turn;
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .map-ring {
-    animation: map-ring 2.6s cubic-bezier(0.2, 0.6, 0.35, 1) 12;
+  .map-dot {
+    animation: map-dot 420ms cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
   }
 
-  .map-mark {
-    animation: map-mark 2.6s ease-in-out 12;
+  .map-spinner {
+    animation: map-spinner 800ms linear infinite;
   }
 }
 
