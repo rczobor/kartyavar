@@ -132,7 +132,7 @@ type StartView = {
  * Lies under the map until it has drawn itself and fades in over this: the places as the dots
  * the map will draw, each where the map will draw it, and a note that the map is loading.
  */
-function Arriving({ places, start }: { places: readonly IndexedPlace[]; start: StartView }) {
+function Arriving({ places, start, loading }: { places: readonly IndexedPlace[]; start: StartView; loading: boolean }) {
   const centre = project({ lng: start.longitude, lat: start.latitude }, start.zoom)
   const dots = places.flatMap((place) => {
     if (!place.coords) return []
@@ -164,10 +164,12 @@ function Arriving({ places, start }: { places: readonly IndexedPlace[]; start: S
           />
         ))}
       </div>
-      <p role="status" className="map-chip">
-        <span className="map-spinner" />
-        Térkép betöltése…
-      </p>
+      {loading && (
+        <p role="status" className="map-chip">
+          <span className="map-spinner" />
+          Térkép betöltése…
+        </p>
+      )}
     </div>
   )
 }
@@ -215,12 +217,8 @@ export function MapView({
   // From the start of a search for the position until its first result.
   const awaitingLocation = useRef(false)
   const [loaded, setLoaded] = useState(false)
-  // The map stays unseen until it has drawn itself, then fades in over the stand-in pins as one
-  // piece. They sit where the opening view puts them, so the first move of the camera shows
-  // the map as well. Once it has faded in, they leave the page.
-  const [moved, setMoved] = useState(false)
+  // Keep the stand-in pins behind the map until the canvas has faded in.
   const [arrived, setArrived] = useState(false)
-  const shown = loaded || moved
   // The view the map opens on. Kept from the first render, because the map reads it only
   // then and the stand-in pins have to match it.
   const [start] = useState<StartView>(() => ({
@@ -322,11 +320,11 @@ export function MapView({
   return (
     // The colour of the basemap's land, so the map fills in over it instead of flashing in.
     <div
-      className={`map relative h-full bg-land ${shown ? '' : 'map-unseen'}`}
+      className={`map relative h-full bg-land ${loaded ? '' : 'map-unseen'}`}
       // The fade is the canvas's; buttons on the map have transitions of their own.
       onTransitionEnd={({ target }) => target instanceof HTMLCanvasElement && setArrived(true)}
     >
-      {!arrived && <Arriving places={places} start={start} />}
+      {!arrived && <Arriving places={places} start={start} loading={!loaded} />}
       <MapGL
         ref={mapRef}
         mapboxAccessToken={TOKEN}
@@ -337,7 +335,6 @@ export function MapView({
         interactiveLayerIds={PLACE_LAYERS}
         onMouseEnter={() => setHovering(true)}
         onMouseLeave={() => setHovering(false)}
-        onMoveStart={() => setMoved(true)}
         // On as the tilt starts, so the buildings load while the camera is still moving.
         onPitchStart={() => setPitched(true)}
         onPitchEnd={({ target }) => setPitched(target.getPitch() > 0)}
