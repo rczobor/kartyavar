@@ -10,12 +10,6 @@ import { THEME_NAMES, THEMES, type ThemeName } from './theme.ts'
 
 const TOKEN = import.meta.env.VITE_MAPBOX_TOKEN
 
-// PREVIEW ONLY, to be removed before merge. "?slow" holds the map engine back five seconds,
-// so the wait is easy to see on a fast connection.
-const DEMO_SLOW_MAP = new URLSearchParams(location.search).has('slow')
-  ? new Promise<typeof import('mapbox-gl')>((resolve) => setTimeout(() => resolve(import('mapbox-gl')), 5000))
-  : undefined
-
 // Castle Hill and Krisztinaváros, where most places are. Fitting the whole district on a
 // phone zooms out so far that the pins pile up.
 const START_VIEW = { longitude: 19.0345, latitude: 47.4995, zoom: 14 }
@@ -335,7 +329,6 @@ export function MapView({
       {!arrived && <Arriving places={places} start={start} />}
       <MapGL
         ref={mapRef}
-        mapLib={DEMO_SLOW_MAP}
         mapboxAccessToken={TOKEN}
         mapStyle="mapbox://styles/mapbox/standard"
         config={{ basemap: basemap(themeName, pitched) }}
