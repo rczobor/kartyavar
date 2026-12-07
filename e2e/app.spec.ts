@@ -124,6 +124,11 @@ test('the phone sheet expands for a search, resizes by its title and never close
   await expect(handle).toHaveAccessibleName('Lista kisebbre')
   await expect.poll(top).toBeLessThan(half)
 
+  // A close request, which Android's back gesture also makes, is not the sheet's to take:
+  // back must leave the site. Escape makes one here, and this phone is an Android one.
+  await search(page).press('Escape')
+  await expect(handle).toHaveAccessibleName('Lista kisebbre')
+
   await title.tap()
   await expect(handle).toHaveAccessibleName('Lista nagyobbra')
   await expect.poll(top).toBe(half)

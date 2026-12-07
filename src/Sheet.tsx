@@ -11,6 +11,13 @@ export type SheetState = keyof typeof SNAP_POINTS
 const STATES: SheetState[] = ['peek', 'half', 'full']
 const SNAP_POINT_LIST = STATES.map((state) => SNAP_POINTS[state])
 
+// On Android, Base UI gives an open drawer a CloseWatcher, so the back gesture closes it
+// instead of leaving the page. This drawer opens with the page and never closes, so it would
+// swallow the first back press, even as a strip, and then leave nothing to watch the next
+// ones. Base UI has no option for that, and this is the app's only drawer, so the browser
+// feature is hidden from it.
+Reflect.deleteProperty(window, 'CloseWatcher')
+
 /** Where a key on the handle takes the sheet: the arrows step and stop at the ends, Home and End jump there. */
 function stateForKey(key: string, state: SheetState): SheetState | undefined {
   const index = STATES.indexOf(state)
@@ -56,8 +63,7 @@ export function Sheet({ state, onStateChange, pullUp, header, children }: Props)
       open
       modal={false}
       disablePointerDismissal
-      // Escape belongs to the search field and the sort menu. Android's back gesture also asks
-      // to close; left alone, Base UI answers by going to the first snap point, 'peek'.
+      // Escape belongs to the search field and the sort menu.
       onOpenChange={(_open, details) => {
         if (details.reason === 'escape-key') details.cancel()
       }}
