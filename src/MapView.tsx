@@ -271,14 +271,15 @@ export function MapView({
   // when the sheet resizes, so it tilts only for a newly selected place: recentring must
   // not undo a tilt the user has since changed by hand. One move does both, because a
   // second would cancel the first.
-  const tiltedForId = useRef<string>(undefined)
+  // A shared place gets its initial tilt from the opening view. Later selections are applied
+  // once the map can draw, including any made while the engine was downloading.
+  const tiltedForId = useRef(selected?.id)
   useEffect(() => {
-    const newlySelected = selected?.id !== tiltedForId.current
-    // Recorded even while the map is still loading: a place opened from a link gets its
-    // tilt from the opening view.
-    tiltedForId.current = selected?.id
     const map = mapRef.current
-    if (!map || !selected?.coords) return
+    if (!loaded || !map) return
+    const newlySelected = selected?.id !== tiltedForId.current
+    tiltedForId.current = selected?.id
+    if (!selected?.coords) return
     map.easeTo({
       center: [selected.coords.lng, selected.coords.lat],
       zoom: Math.max(map.getZoom(), 15.5),
@@ -286,7 +287,7 @@ export function MapView({
       padding: { top: topInset, bottom: bottomInset, left: 0, right: 0 },
       duration: 600,
     })
-  }, [selected, topInset, bottomInset])
+  }, [loaded, selected, topInset, bottomInset])
 
   // Lie flat again once the place is closed. Any camera move stops the map following the
   // user, so this stays apart from the effect above, which also runs when the sheet
@@ -294,8 +295,8 @@ export function MapView({
   const tilted = Boolean(selected?.coords)
   useEffect(() => {
     const map = mapRef.current
-    if (!tilted && map && map.getPitch() !== 0) map.easeTo({ pitch: 0, duration: 600 })
-  }, [tilted])
+    if (loaded && !tilted && map && map.getPitch() !== 0) map.easeTo({ pitch: 0, duration: 600 })
+  }, [loaded, tilted])
 
   // Light and dark are one style with a different time of day, so switching keeps the pins.
   // The map is created with the config of that moment (below); this follows later changes to
