@@ -186,6 +186,8 @@ type Props = {
   desktop: boolean
   /** Whether the desktop side panel takes its share of the width; the map resizes when it changes. */
   panelOpen: boolean
+  /** The full phone sheet covers the map status and its refresh button. */
+  showLoadingStatus: boolean
   /** Pixels of the map hidden under the search bar and the list sheet. */
   topInset: number
   bottomInset: number
@@ -203,6 +205,7 @@ export function MapView({
   locateState,
   desktop,
   panelOpen,
+  showLoadingStatus,
   topInset,
   bottomInset,
 }: Props) {
@@ -326,7 +329,7 @@ export function MapView({
       onTransitionEnd={({ target }) => target instanceof HTMLCanvasElement && setArrived(true)}
     >
       {!arrived && <Arriving places={places} start={start} />}
-      {!loaded && (
+      {!loaded && showLoadingStatus && (
         <div className={`map-chip pointer-events-none ${timedOut ? 'z-10' : 'map-chip-waiting'}`}>
           {!timedOut && <span aria-hidden="true" className="map-spinner" />}
           <span role="status">{timedOut ? 'Még nem töltött be a térkép.' : 'Térkép betöltése…'}</span>

@@ -217,6 +217,7 @@ export default function App() {
           locateState={locateState}
           desktop={desktop}
           panelOpen={panelOpen}
+          showLoadingStatus={desktop || sheet !== 'full'}
           topInset={topInset}
           bottomInset={bottomInset}
         />
