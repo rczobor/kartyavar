@@ -288,10 +288,12 @@
   }
 }
 
-/* PREVIEW ONLY: the chip that "?loader=spinner" shows. It waits a moment, so a map that
-   comes at once never flashes it. */
+/* Says the map is loading, above the map's logo and whatever covers the bottom of the map. It
+   waits a moment, so a map that comes at once never flashes it. */
 .map-chip {
   position: absolute;
+  bottom: calc(var(--map-bottom-inset, 0px) + 3rem);
+  left: 50%;
   display: flex;
   align-items: center;
   gap: 0.625rem;
@@ -304,7 +306,7 @@
   font-size: 0.875rem;
   font-weight: 500;
   white-space: nowrap;
-  translate: -50% -50%;
+  translate: -50%;
   animation: map-chip 200ms 300ms ease-out backwards;
 }
 
