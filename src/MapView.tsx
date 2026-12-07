@@ -130,9 +130,9 @@ type StartView = {
 
 /**
  * Lies under the map until it has drawn itself and fades in over this: the places as the dots
- * the map will draw, each where the map will draw it, and a note that the map is loading.
+ * the map will draw, each where the map will draw it.
  */
-function Arriving({ places, start, loading }: { places: readonly IndexedPlace[]; start: StartView; loading: boolean }) {
+function Arriving({ places, start }: { places: readonly IndexedPlace[]; start: StartView }) {
   const centre = project({ lng: start.longitude, lat: start.latitude }, start.zoom)
   const dots = places.flatMap((place) => {
     if (!place.coords) return []
@@ -164,12 +164,6 @@ function Arriving({ places, start, loading }: { places: readonly IndexedPlace[];
           />
         ))}
       </div>
-      {loading && (
-        <p role="status" className="map-chip">
-          <span className="map-spinner" />
-          Térkép betöltése…
-        </p>
-      )}
     </div>
   )
 }
@@ -217,6 +211,13 @@ export function MapView({
   // From the start of a search for the position until its first result.
   const awaitingLocation = useRef(false)
   const [loaded, setLoaded] = useState(false)
+  const [timedOut, setTimedOut] = useState(false)
+  useEffect(() => {
+    if (!TOKEN || loaded) return
+    // Startup can fail without a load event. Offer a refresh while still letting a slow map finish.
+    const timer = window.setTimeout(() => setTimedOut(true), 15_000)
+    return () => window.clearTimeout(timer)
+  }, [loaded])
   // Keep the stand-in pins behind the map until the canvas has faded in.
   const [arrived, setArrived] = useState(false)
   // The view the map opens on. Kept from the first render, because the map reads it only
@@ -324,7 +325,22 @@ export function MapView({
       // The fade is the canvas's; buttons on the map have transitions of their own.
       onTransitionEnd={({ target }) => target instanceof HTMLCanvasElement && setArrived(true)}
     >
-      {!arrived && <Arriving places={places} start={start} loading={!loaded} />}
+      {!arrived && <Arriving places={places} start={start} />}
+      {!loaded && (
+        <div className={`map-chip pointer-events-none ${timedOut ? 'z-10' : 'map-chip-waiting'}`}>
+          {!timedOut && <span aria-hidden="true" className="map-spinner" />}
+          <span role="status">{timedOut ? 'Még nem töltött be a térkép.' : 'Térkép betöltése…'}</span>
+          {timedOut && (
+            <button
+              type="button"
+              className="pointer-events-auto rounded-full bg-raised px-3 py-1.5 font-semibold"
+              onClick={() => location.reload()}
+            >
+              Frissítés
+            </button>
+          )}
+        </div>
+      )}
       <MapGL
         ref={mapRef}
         mapboxAccessToken={TOKEN}

@@ -288,12 +288,13 @@
   }
 }
 
-/* Says the map is loading, above the map's logo and whatever covers the bottom of the map. It
-   waits a moment, so a map that comes at once never flashes it. */
+/* Keep the map status above the logo and the sheet. */
 .map-chip {
   position: absolute;
   bottom: calc(var(--map-bottom-inset, 0px) + 3rem);
   left: 50%;
+  width: max-content;
+  max-width: calc(100% - 1.5rem);
   display: flex;
   align-items: center;
   gap: 0.625rem;
@@ -305,8 +306,11 @@
     0 4px 12px rgb(0 0 0 / 0.12);
   font-size: 0.875rem;
   font-weight: 500;
-  white-space: nowrap;
   translate: -50%;
+}
+
+/* Wait a moment, so a map that comes at once never flashes the loading status. */
+.map-chip-waiting {
   animation: map-chip 200ms 300ms ease-out backwards;
 }
 
