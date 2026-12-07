@@ -113,6 +113,61 @@ function addBadgeImages(map: MapboxMap) {
   }
 }
 
+/** Web Mercator as Mapbox lays it out: pixels on a square world, 512 wide at zoom 0. */
+function project({ lng, lat }: Coords, zoom: number) {
+  const size = 512 * 2 ** zoom
+  const sin = Math.sin((lat * Math.PI) / 180)
+  return { x: size * (lng / 360 + 0.5), y: size * (0.5 - Math.log((1 + sin) / (1 - sin)) / (4 * Math.PI)) }
+}
+
+type StartView = {
+  longitude: number
+  latitude: number
+  zoom: number
+  pitch: number
+  padding: { top: number; bottom: number; left: number; right: number }
+}
+
+/**
+ * Lies under the map until it has drawn itself and fades in over this: the places as the dots
+ * the map will draw, each where the map will draw it.
+ */
+function Arriving({ places, start }: { places: readonly IndexedPlace[]; start: StartView }) {
+  const centre = project({ lng: start.longitude, lat: start.latitude }, start.zoom)
+  const dots = places.flatMap((place) => {
+    if (!place.coords) return []
+    const at = project(place.coords, start.zoom)
+    const dot = { id: place.id, family: place.family, x: at.x - centre.x, y: at.y - centre.y }
+    // A tilted view moves everything but its centre, so it only gets the place it opened on.
+    return start.pitch && (dot.x || dot.y) ? [] : [dot]
+  })
+  return (
+    <div className="pointer-events-none absolute inset-0 overflow-hidden">
+      {/* The middle of the part of the map that the search bar and the sheet leave free,
+          which is where the map puts its centre. */}
+      <div
+        aria-hidden="true"
+        className="absolute left-1/2"
+        style={{ top: `calc(50% + ${(start.padding.top - start.padding.bottom) / 2}px)` }}
+      >
+        {dots.map(({ id, family, x, y }) => (
+          <i
+            key={id}
+            className="map-dot"
+            style={{
+              left: x,
+              top: y,
+              background: `var(--${family})`,
+              // Nearer the middle first, so they spread outwards.
+              animationDelay: `${Math.round(Math.hypot(x, y) / 2)}ms`,
+            }}
+          />
+        ))}
+      </div>
+    </div>
+  )
+}
+
 /** What the rest of the app can ask the map to do. */
 export type MapHandle = { locate: () => void }
 
@@ -131,6 +186,8 @@ type Props = {
   desktop: boolean
   /** Whether the desktop side panel takes its share of the width; the map resizes when it changes. */
   panelOpen: boolean
+  /** The full phone sheet covers the map status and its refresh button. */
+  showLoadingStatus: boolean
   /** Pixels of the map hidden under the search bar and the list sheet. */
   topInset: number
   bottomInset: number
@@ -148,6 +205,7 @@ export function MapView({
   locateState,
   desktop,
   panelOpen,
+  showLoadingStatus,
   topInset,
   bottomInset,
 }: Props) {
@@ -156,6 +214,26 @@ export function MapView({
   // From the start of a search for the position until its first result.
   const awaitingLocation = useRef(false)
   const [loaded, setLoaded] = useState(false)
+  const [timedOut, setTimedOut] = useState(false)
+  useEffect(() => {
+    if (!TOKEN || loaded) return
+    // Startup can fail without a load event. Offer a refresh while still letting a slow map finish.
+    const timer = window.setTimeout(() => setTimedOut(true), 15_000)
+    return () => window.clearTimeout(timer)
+  }, [loaded])
+  // Keep the stand-in pins behind the map until the canvas has faded in.
+  const [arrived, setArrived] = useState(false)
+  // The view the map opens on. Kept from the first render, because the map reads it only
+  // then and the stand-in pins have to match it.
+  const [start] = useState<StartView>(() => ({
+    // Opened from a link to one place: start on it.
+    ...(selected?.coords
+      ? { longitude: selected.coords.lng, latitude: selected.coords.lat, zoom: 16, pitch: SELECTED_PITCH }
+      : { ...START_VIEW, pitch: 0 }),
+    // Only opening a place changes this, so leave room for a half-open sheet even while it
+    // is closed. Otherwise opening it would cover the spot where the user's position shows.
+    padding: { top: topInset, bottom: desktop ? 0 : Math.round(window.innerHeight / 2), left: 0, right: 0 },
+  }))
   const [hovering, setHovering] = useState(false)
   // Seen from straight above, 3D buildings look like their flat footprints, yet they are
   // megabytes of models that keep a phone busy for seconds. So they load only while the map
@@ -193,14 +271,15 @@ export function MapView({
   // when the sheet resizes, so it tilts only for a newly selected place: recentring must
   // not undo a tilt the user has since changed by hand. One move does both, because a
   // second would cancel the first.
-  const tiltedForId = useRef<string>(undefined)
+  // A shared place gets its initial tilt from the opening view. Later selections are applied
+  // once the map can draw, including any made while the engine was downloading.
+  const tiltedForId = useRef(selected?.id)
   useEffect(() => {
-    const newlySelected = selected?.id !== tiltedForId.current
-    // Recorded even while the map is still loading: a place opened from a link gets its
-    // tilt from the initial view below.
-    tiltedForId.current = selected?.id
     const map = mapRef.current
-    if (!map || !selected?.coords) return
+    if (!loaded || !map) return
+    const newlySelected = selected?.id !== tiltedForId.current
+    tiltedForId.current = selected?.id
+    if (!selected?.coords) return
     map.easeTo({
       center: [selected.coords.lng, selected.coords.lat],
       zoom: Math.max(map.getZoom(), 15.5),
@@ -208,7 +287,7 @@ export function MapView({
       padding: { top: topInset, bottom: bottomInset, left: 0, right: 0 },
       duration: 600,
     })
-  }, [selected, topInset, bottomInset])
+  }, [loaded, selected, topInset, bottomInset])
 
   // Lie flat again once the place is closed. Any camera move stops the map following the
   // user, so this stays apart from the effect above, which also runs when the sheet
@@ -216,8 +295,8 @@ export function MapView({
   const tilted = Boolean(selected?.coords)
   useEffect(() => {
     const map = mapRef.current
-    if (!tilted && map && map.getPitch() !== 0) map.easeTo({ pitch: 0, duration: 600 })
-  }, [tilted])
+    if (loaded && !tilted && map && map.getPitch() !== 0) map.easeTo({ pitch: 0, duration: 600 })
+  }, [loaded, tilted])
 
   // Light and dark are one style with a different time of day, so switching keeps the pins.
   // The map is created with the config of that moment (below); this follows later changes to
@@ -244,143 +323,158 @@ export function MapView({
   const badgeIcon: ExpressionSpecification = ['concat', `badge-${themeName}-`, ['get', 'family']]
 
   return (
-    <MapGL
-      ref={mapRef}
-      mapboxAccessToken={TOKEN}
-      mapStyle="mapbox://styles/mapbox/standard"
-      config={{ basemap: basemap(themeName, pitched) }}
-      initialViewState={{
-        // Opened from a link to one place: start on it.
-        ...(selected?.coords
-          ? { longitude: selected.coords.lng, latitude: selected.coords.lat, zoom: 16, pitch: SELECTED_PITCH }
-          : START_VIEW),
-        // Only opening a place changes this, so leave room for a half-open sheet even while it
-        // is closed. Otherwise opening it would cover the spot where the user's position shows.
-        padding: { top: topInset, bottom: desktop ? 0 : Math.round(window.innerHeight / 2), left: 0, right: 0 },
-      }}
-      cursor={hovering ? 'pointer' : undefined}
-      interactiveLayerIds={PLACE_LAYERS}
-      onMouseEnter={() => setHovering(true)}
-      onMouseLeave={() => setHovering(false)}
-      // On as the tilt starts, so the buildings load while the camera is still moving.
-      onPitchStart={() => setPitched(true)}
-      onPitchEnd={({ target }) => setPitched(target.getPitch() > 0)}
-      onLoad={({ target }) => {
-        addBadgeImages(target)
-        setLoaded(true)
-      }}
-      onClick={({ target, point }) => {
-        const onMap = (layers: string[]) => layers.filter((layer) => target.getLayer(layer))
-        // A finger-sized box around the tap, so small dots are still easy to hit.
-        const reach = 14
-        const [hit] = [
-          ...target.queryRenderedFeatures(
-            [
-              [point.x - reach, point.y - reach],
-              [point.x + reach, point.y + reach],
-            ],
-            { layers: onMap(PLACE_LAYERS) },
-          ),
-          // Only then the selected place's name, which can cover its neighbours' dots.
-          ...target.queryRenderedFeatures(point, { layers: onMap(['selected']) }),
-        ]
-        const id: unknown = hit?.properties?.id
-        onSelect(typeof id === 'string' ? id : null)
-      }}
+    // The colour of the basemap's land, so the map fills in over it instead of flashing in.
+    <div
+      className={`map relative h-full bg-land ${loaded ? '' : 'map-unseen'}`}
+      // The fade is the canvas's; buttons on the map have transitions of their own.
+      onTransitionEnd={({ target }) => target instanceof HTMLCanvasElement && setArrived(true)}
     >
-      {/* Finds and follows the position and draws the blue dot. The app's own locate button
-          works through it, so its button stays hidden. */}
-      <GeolocateControl
-        ref={geolocateRef}
-        showButton={false}
-        // The browser's own, plus a note of each new search. The control's start event can't
-        // tell: it also fires when a tap only recentres the map.
-        geolocation={{
-          // Arguments named, not (...args): that crashes React Compiler 1.0 in this component.
-          getCurrentPosition: (success, error, options) =>
-            navigator.geolocation.getCurrentPosition(success, error, options),
-          clearWatch: (id) => navigator.geolocation.clearWatch(id),
-          watchPosition: (...args) => {
-            awaitingLocation.current = true
-            return navigator.geolocation.watchPosition(...args)
-          },
+      {!arrived && <Arriving places={places} start={start} />}
+      {!loaded && showLoadingStatus && (
+        <div className={`map-chip pointer-events-none ${timedOut ? 'z-10' : 'map-chip-waiting'}`}>
+          {!timedOut && <span aria-hidden="true" className="map-spinner" />}
+          <span role="status">{timedOut ? 'Még nem töltött be a térkép.' : 'Térkép betöltése…'}</span>
+          {timedOut && (
+            <button
+              type="button"
+              className="pointer-events-auto rounded-full bg-raised px-3 py-1.5 font-semibold"
+              onClick={() => location.reload()}
+            >
+              Frissítés
+            </button>
+          )}
+        </div>
+      )}
+      <MapGL
+        ref={mapRef}
+        mapboxAccessToken={TOKEN}
+        mapStyle="mapbox://styles/mapbox/standard"
+        config={{ basemap: basemap(themeName, pitched) }}
+        initialViewState={start}
+        cursor={hovering ? 'pointer' : undefined}
+        interactiveLayerIds={PLACE_LAYERS}
+        onMouseEnter={() => setHovering(true)}
+        onMouseLeave={() => setHovering(false)}
+        // On as the tilt starts, so the buildings load while the camera is still moving.
+        onPitchStart={() => setPitched(true)}
+        onPitchEnd={({ target }) => setPitched(target.getPitch() > 0)}
+        onLoad={({ target }) => {
+          addBadgeImages(target)
+          setLoaded(true)
         }}
-        positionOptions={{ enableHighAccuracy: true }}
-        trackUserLocation
-        onGeolocate={({ coords }) => {
-          awaitingLocation.current = false
-          onLocate({ lat: coords.latitude, lng: coords.longitude })
+        onClick={({ target, point }) => {
+          const onMap = (layers: string[]) => layers.filter((layer) => target.getLayer(layer))
+          // A finger-sized box around the tap, so small dots are still easy to hit.
+          const reach = 14
+          const [hit] = [
+            ...target.queryRenderedFeatures(
+              [
+                [point.x - reach, point.y - reach],
+                [point.x + reach, point.y + reach],
+              ],
+              { layers: onMap(PLACE_LAYERS) },
+            ),
+            // Only then the selected place's name, which can cover its neighbours' dots.
+            ...target.queryRenderedFeatures(point, { layers: onMap(['selected']) }),
+          ]
+          const id: unknown = hit?.properties?.id
+          onSelect(typeof id === 'string' ? id : null)
         }}
-        onError={({ code }) => {
-          // A refused permission (code 1) switches the control off without its "end" event.
-          const refused = code === 1
-          if (refused) onFollowChange(false)
-          onLocateError(refused, awaitingLocation.current)
-          awaitingLocation.current = false
-        }}
-        onTrackUserLocationStart={() => onFollowChange(true)}
-        onTrackUserLocationEnd={() => onFollowChange(false)}
-      />
-      <MapButtons desktop={desktop} locateState={locateState} onLocateClick={locate} topInset={topInset} />
-
-      <Source id="places" type="geojson" data={data}>
-        {/* Every place is a dot in its family's colour; a badge with the family's icon sits on
-            top wherever there is room. Zooming in reveals the rest. Emissive strength keeps
-            the colours true at night, when the basemap dims everything else. */}
-        <Layer
-          id="dots"
-          type="circle"
-          paint={{
-            'circle-radius': 4.5,
-            'circle-color': familyColour,
-            'circle-stroke-width': 1.5,
-            'circle-stroke-color': theme.ring,
-            'circle-emissive-strength': 1,
+      >
+        {/* Finds and follows the position and draws the blue dot. The app's own locate button
+            works through it, so its button stays hidden. */}
+        <GeolocateControl
+          ref={geolocateRef}
+          showButton={false}
+          // The browser's own, plus a note of each new search. The control's start event can't
+          // tell: it also fires when a tap only recentres the map.
+          geolocation={{
+            // Arguments named, not (...args): that crashes React Compiler 1.0 in this component.
+            getCurrentPosition: (success, error, options) =>
+              navigator.geolocation.getCurrentPosition(success, error, options),
+            clearWatch: (id) => navigator.geolocation.clearWatch(id),
+            watchPosition: (...args) => {
+              awaitingLocation.current = true
+              return navigator.geolocation.watchPosition(...args)
+            },
           }}
+          positionOptions={{ enableHighAccuracy: true }}
+          trackUserLocation
+          onGeolocate={({ coords }) => {
+            awaitingLocation.current = false
+            onLocate({ lat: coords.latitude, lng: coords.longitude })
+          }}
+          onError={({ code }) => {
+            // A refused permission (code 1) switches the control off without its "end" event.
+            const refused = code === 1
+            if (refused) onFollowChange(false)
+            onLocateError(refused, awaitingLocation.current)
+            awaitingLocation.current = false
+          }}
+          onTrackUserLocationStart={() => onFollowChange(true)}
+          onTrackUserLocationEnd={() => onFollowChange(false)}
         />
-        {loaded && (
-          // From street level each badge also carries the place's name, on whichever side has
-          // room. A name that would overlap something is dropped and its badge stays. The
-          // selected place is left to the layer below, or its name would be drawn twice.
+        <MapButtons desktop={desktop} locateState={locateState} onLocateClick={locate} topInset={topInset} />
+
+        <Source id="places" type="geojson" data={data}>
+          {/* Every place is a dot in its family's colour; a badge with the family's icon sits on
+              top wherever there is room. Zooming in reveals the rest. Emissive strength keeps
+              the colours true at night, when the basemap dims everything else. */}
           <Layer
-            id="badges"
-            type="symbol"
-            filter={['!=', ['get', 'id'], selectedId]}
-            layout={{
-              'icon-image': badgeIcon,
-              'icon-padding': 4,
-              'text-field': ['step', ['zoom'], '', LABEL_ZOOM, ['get', 'name']],
-              'text-optional': true,
-              'text-font': ['DIN Pro Medium', 'Arial Unicode MS Regular'],
-              'text-size': 12,
-              'text-max-width': 8,
-              'text-variable-anchor': ['left', 'right', 'top', 'bottom'],
-              'text-radial-offset': 1.3,
-              'text-justify': 'auto',
+            id="dots"
+            type="circle"
+            paint={{
+              'circle-radius': 4.5,
+              'circle-color': familyColour,
+              'circle-stroke-width': 1.5,
+              'circle-stroke-color': theme.ring,
+              'circle-emissive-strength': 1,
             }}
-            paint={{ 'text-color': theme.ink, 'text-halo-color': theme.ring, 'text-halo-width': 1.5 }}
           />
-        )}
-        {loaded && (
-          <Layer
-            id="selected"
-            type="symbol"
-            filter={['==', ['get', 'id'], selectedId]}
-            layout={{
-              'icon-image': badgeIcon,
-              'icon-size': 1.6,
-              'icon-allow-overlap': true,
-              'text-field': ['get', 'name'],
-              'text-font': ['DIN Pro Bold', 'Arial Unicode MS Bold'],
-              'text-size': 13,
-              'text-anchor': 'top',
-              'text-offset': [0, 1.7],
-              'text-allow-overlap': true,
-            }}
-            paint={{ 'text-color': theme.ink, 'text-halo-color': theme.ring, 'text-halo-width': 1.5 }}
-          />
-        )}
-      </Source>
-    </MapGL>
+          {loaded && (
+            // From street level each badge also carries the place's name, on whichever side has
+            // room. A name that would overlap something is dropped and its badge stays. The
+            // selected place is left to the layer below, or its name would be drawn twice.
+            <Layer
+              id="badges"
+              type="symbol"
+              filter={['!=', ['get', 'id'], selectedId]}
+              layout={{
+                'icon-image': badgeIcon,
+                'icon-padding': 4,
+                'text-field': ['step', ['zoom'], '', LABEL_ZOOM, ['get', 'name']],
+                'text-optional': true,
+                'text-font': ['DIN Pro Medium', 'Arial Unicode MS Regular'],
+                'text-size': 12,
+                'text-max-width': 8,
+                'text-variable-anchor': ['left', 'right', 'top', 'bottom'],
+                'text-radial-offset': 1.3,
+                'text-justify': 'auto',
+              }}
+              paint={{ 'text-color': theme.ink, 'text-halo-color': theme.ring, 'text-halo-width': 1.5 }}
+            />
+          )}
+          {loaded && (
+            <Layer
+              id="selected"
+              type="symbol"
+              filter={['==', ['get', 'id'], selectedId]}
+              layout={{
+                'icon-image': badgeIcon,
+                'icon-size': 1.6,
+                'icon-allow-overlap': true,
+                'text-field': ['get', 'name'],
+                'text-font': ['DIN Pro Bold', 'Arial Unicode MS Bold'],
+                'text-size': 13,
+                'text-anchor': 'top',
+                'text-offset': [0, 1.7],
+                'text-allow-overlap': true,
+              }}
+              paint={{ 'text-color': theme.ink, 'text-halo-color': theme.ring, 'text-halo-width': 1.5 }}
+            />
+          )}
+        </Source>
+      </MapGL>
+    </div>
   )
 }

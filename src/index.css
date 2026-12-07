@@ -8,6 +8,9 @@
   --ink: light-dark(#1b231e, #e8eee8);
   --muted: light-dark(#5f6a62, #98a59c);
   --line: light-dark(#dde2da, #2b372f);
+  /* The basemap's land as the map draws it, read off a screenshot of each scheme. Its lighting
+     shifts the colours MapView.tsx gives it, so this is not one of those. */
+  --land: light-dark(#f1f3f0, #283038);
   /* Colour means category and nothing else: one per family, after the glazed roof tiles
      of Matthias Church. Controls stay ink on surface. */
   --food: light-dark(#c2552d, #ea7a52);
@@ -23,6 +26,7 @@
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-line: var(--line);
+  --color-land: var(--land);
   /* The names shadcn's drawer uses. */
   --color-popover: var(--surface);
   --color-popover-foreground: var(--ink);
@@ -236,6 +240,107 @@
       opacity: 0;
       translate: 0 -0.25rem;
     }
+  }
+}
+
+/* Until the app's code arrives the page is empty, so this stands in for it: the land where
+   the map will be and, on desktop, the panel beside it. */
+#root:empty {
+  position: fixed;
+  inset: 0;
+  background: var(--land);
+
+  @media (width >= 48rem) {
+    background: linear-gradient(
+      to right,
+      var(--surface) calc(26rem - 1px),
+      var(--line) calc(26rem - 1px) 26rem,
+      var(--land) 26rem
+    );
+  }
+}
+
+/* The map is unseen until it has drawn itself, then fades in as one piece, not tile by tile.
+   Only its drawing: its buttons and its attribution show from the start. */
+.map .mapboxgl-canvas {
+  transition: opacity 500ms ease-out;
+}
+
+.map-unseen .mapboxgl-canvas {
+  opacity: 0;
+}
+
+/* A stand-in for a pin, the size of the map's own dot: 4.5 in the family's colour and a ring
+   of 1.5 around it. */
+.map-dot {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  margin: -4.5px 0 0 -4.5px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1.5px var(--surface);
+}
+
+@keyframes map-dot {
+  from {
+    opacity: 0;
+    scale: 0;
+  }
+}
+
+/* Keep the map status above the logo and the sheet. */
+.map-chip {
+  position: absolute;
+  bottom: calc(var(--map-bottom-inset, 0px) + 3rem);
+  left: 50%;
+  width: max-content;
+  max-width: calc(100% - 1.5rem);
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.625rem 1.125rem 0.625rem 0.875rem;
+  border-radius: 9999px;
+  background: var(--surface);
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.08),
+    0 4px 12px rgb(0 0 0 / 0.12);
+  font-size: 0.875rem;
+  font-weight: 500;
+  translate: -50%;
+}
+
+/* Wait a moment, so a map that comes at once never flashes the loading status. */
+.map-chip-waiting {
+  animation: map-chip 200ms 300ms ease-out backwards;
+}
+
+@keyframes map-chip {
+  from {
+    opacity: 0;
+  }
+}
+
+.map-spinner {
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid var(--line);
+  border-top-color: var(--ink);
+  border-radius: 50%;
+}
+
+@keyframes map-spinner {
+  to {
+    rotate: 1turn;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .map-dot {
+    animation: map-dot 420ms cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+  }
+
+  .map-spinner {
+    animation: map-spinner 800ms linear infinite;
   }
 }
 
