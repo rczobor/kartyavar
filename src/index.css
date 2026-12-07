@@ -8,6 +8,9 @@
   --ink: light-dark(#1b231e, #e8eee8);
   --muted: light-dark(#5f6a62, #98a59c);
   --line: light-dark(#dde2da, #2b372f);
+  /* The basemap's land as the map draws it, read off a screenshot of each scheme. Its lighting
+     shifts the colours MapView.tsx gives it, so this is not one of those. */
+  --land: light-dark(#f1f3f0, #283038);
   /* Colour means category and nothing else: one per family, after the glazed roof tiles
      of Matthias Church. Controls stay ink on surface. */
   --food: light-dark(#c2552d, #ea7a52);
@@ -23,6 +26,7 @@
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-line: var(--line);
+  --color-land: var(--land);
   /* The names shadcn's drawer uses. */
   --color-popover: var(--surface);
   --color-popover-foreground: var(--ink);
@@ -236,6 +240,76 @@
       opacity: 0;
       translate: 0 -0.25rem;
     }
+  }
+}
+
+/* Until the app's code arrives the page is empty, so this stands in for it: the land where
+   the map will be and, on desktop, the panel beside it. */
+#root:empty {
+  position: fixed;
+  inset: 0;
+  background: var(--land);
+
+  @media (width >= 48rem) {
+    background: linear-gradient(
+      to right,
+      var(--surface) calc(26rem - 1px),
+      var(--line) calc(26rem - 1px) 26rem,
+      var(--land) 26rem
+    );
+  }
+}
+
+/* The ring that spreads from the middle of the map while it loads. It changes only its
+   transform and opacity, which browsers animate off the main thread, so it keeps moving
+   while the map engine starts up. It gives up after half a minute: a map that has not come
+   by then, say offline, is not coming. */
+.map-ring {
+  position: absolute;
+  --size: min(28rem, 92vmin);
+  top: calc(var(--size) / -2);
+  left: calc(var(--size) / -2);
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  /* A band that is soft on both sides; a hard rim would read as a disc. */
+  background: radial-gradient(
+    closest-side,
+    transparent 76%,
+    color-mix(in oklab, var(--ink) 14%, transparent) 89%,
+    transparent
+  );
+  opacity: 0;
+}
+
+@keyframes map-ring {
+  from {
+    opacity: 1;
+    scale: 0.08;
+  }
+  60% {
+    opacity: 0.7;
+  }
+  to {
+    opacity: 0;
+    scale: 1;
+  }
+}
+
+/* PREVIEW ONLY: the logo that "?loader=pin" shows in place of the pins. */
+@keyframes map-mark {
+  50% {
+    scale: 1.08;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .map-ring {
+    animation: map-ring 2.6s cubic-bezier(0.2, 0.6, 0.35, 1) 12;
+  }
+
+  .map-mark {
+    animation: map-mark 2.6s ease-in-out 12;
   }
 }
 

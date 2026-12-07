@@ -18,9 +18,12 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- Lets browsers offer to install the site as an app. They need no service worker for that. -->
     <link rel="manifest" href="/manifest.webmanifest" />
+    <!-- The map's style and tiles come from here once its engine has loaded. -->
+    <link rel="preconnect" href="https://api.mapbox.com" crossorigin />
     <title>Kártyavár</title>
   </head>
   <body>
+    <!-- Keep this empty, without even a space: index.css draws the page while it is. -->
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
