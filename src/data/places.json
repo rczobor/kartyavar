@@ -594,24 +594,6 @@
     }
   },
   {
-    "id": "hagyomanyok-haza",
-    "name": "Hagyományok Háza",
-    "categories": [
-      "Kultúra"
-    ],
-    "address": "1011 Budapest Corvin tér 8.",
-    "service": "Népművészet",
-    "discount": "25%",
-    "phone": "+36 1 225 6000",
-    "email": "hhinfo@hagyomanyokhaza.hu",
-    "web": "www.hagyomanyokhaza.hu",
-    "description": "A Hagyományok Háza küldetése a Kárpát-medence népi kultúrájának a továbbéltetése. Szervezésében a Magyar Állami Népi Együttes illetve más magyarországi és határon túli néptáncegyüttesek előadásai, koncertek, gyermekprogramok, akkreditált képzések és képzőművészeti szakkörök zajlanak. A Magyar Népi Iparművészeti Múzeum időszaki kiállításain pedig a legkiválóbb mesterek munkái láthatók.",
-    "coords": {
-      "lat": 47.503087,
-      "lng": 19.038179
-    }
-  },
-  {
     "id": "halaszbastya",
     "name": "Halászbástya",
     "categories": [
