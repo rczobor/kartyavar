@@ -22,14 +22,18 @@ function useDrawer() {
 }
 
 function Drawer({
-  modal = true,
-  showSwipeHandle = false,
+  modal: modalProp,
+  showSwipeHandle: showSwipeHandleProp,
   snapPoints,
-  swipeDirection = "down",
+  swipeDirection: swipeDirectionProp,
   ...props
 }: DrawerPrimitive.Root.Props & {
   showSwipeHandle?: boolean
 }) {
+  // Keep prop defaults outside destructuring for React Compiler on Babel 8.
+  const modal = modalProp === undefined ? true : modalProp
+  const showSwipeHandle = showSwipeHandleProp === undefined ? false : showSwipeHandleProp
+  const swipeDirection = swipeDirectionProp === undefined ? "down" : swipeDirectionProp
   const hasSnapPoints = snapPoints != null && snapPoints.length > 0
   return (
     <DrawerContext.Provider
